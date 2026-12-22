@@ -241,3 +241,38 @@ data/raw/athletic_sources/novahoops/images/
 data/raw/athletic_sources/hatfield/pdf/
 # Census SAIPE source downloads (Section 2.5)
 data/raw/economic_sources/20*/
+# (public-domain Census files; re-download with scripts/08_collect_economic_data.py,
+#  verified against data/raw/economic_sources/download_manifest.csv)
+
+# ---------------------------------------------------------------------------
+# Datasets with UNRESOLVED redistribution permission (Section 2.6 audit)
+# Kept locally, not pushed, until permission is confirmed. Remove the matching
+# line here once a permission decision is recorded in reports/data_sources.md.
+# See reports/data_collection_audit.md section 10 for the reasoning.
+#
+# VDOE exports: terms allow non-commercial use but do not address redistribution,
+# and the exact download source is not yet recorded. Download instructions are in
+# reports/data_sources.md section 2.2.
+data/raw/school_total_enrollment.csv
+data/raw/school_economically_disadvantaged.csv
+data/raw/school_graduation.csv
+data/raw/school_sol_results.csv
+data/raw/school_enrollment.xlsx
+#
+# Bulk copies of third-party pages (full NoVA game logs with verbatim text;
+# Virginia-wide football tables from copyrighted PDFs). Regenerate with scripts 03 and 07.
+data/raw/athletic_sources/novahoops/novahoops_boys_games.csv
+data/raw/athletic_sources/novahoops/novahoops_boys_team_games.csv
+data/raw/athletic_sources/novahoops/novahoops_unparsed_lines.csv
+data/raw/athletic_sources/hatfield/hatfield_football_regular_season.csv
+data/raw/athletic_sources/hatfield/hatfield_football_ratings_rows.csv
+data/raw/athletic_sources/hatfield/hatfield_football_playoff_games.csv
+#
+# Athletic records derived from NOVA Hoops and Hatfield Sports: facts with citations,
+# but no explicit permission from either publisher yet (courtesy requests pending).
+data/raw/athletic_performance.csv
+data/raw/athletic_sources/novahoops/standings_transcribed_*.csv
+data/raw/athletic_sources/novahoops/standings_nonstudy_district_members.csv
+
+# Local backups made before regenerating datasets (never redistributed)
+data/backup/
