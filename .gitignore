@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Third-party source snapshots (Section 2.4 athletic data)
+# Raw PDFs, HTML pages and images downloaded from third-party sites are kept
+# locally for provenance but are not redistributed. Re-create them with
+# scripts/02_collect_novahoops.py and scripts/06_collect_hatfield_football.py
+# (download manifests with SHA-256 hashes ARE tracked so the files can be verified).
+data/raw/athletic_sources/**/*.pdf
+data/raw/athletic_sources/**/*.html
+data/raw/athletic_sources/**/*.htm
+data/raw/athletic_sources/**/*.jpg
+data/raw/athletic_sources/**/*.jpeg
+data/raw/athletic_sources/**/*.png
+data/raw/athletic_sources/**/*.gif
+data/raw/athletic_sources/**/*.webp
+data/raw/athletic_sources/novahoops/html/
+data/raw/athletic_sources/novahoops/images/
+data/raw/athletic_sources/hatfield/pdf/
+# Census SAIPE source downloads (Section 2.5)
+data/raw/economic_sources/20*/

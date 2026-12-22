@@ -1,0 +1,21 @@
+school_division,nces_district_id,year,school_year,total_population,population_age_5_17,related_children_age_5_17_in_families_in_poverty,source_url,census_district_name,source_file_tag
+Alexandria City,5100120,2021,2021-2022,154706,17979,2606,https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-school-districts/sd21-va.txt,Alexandria City Public Schools,sd21-va.txt 30NOV2022
+Alexandria City,5100120,2022,2022-2023,155525,17717,2392,https://www2.census.gov/programs-surveys/saipe/datasets/2022/2022-school-districts/sd22-va.txt,Alexandria City Public Schools,sd22-va.txt 03DEC2023
+Alexandria City,5100120,2023,2023-2024,155230,18113,2640,https://www2.census.gov/programs-surveys/saipe/datasets/2023/2023-school-districts/sd23-va.txt,Alexandria City Public Schools,sd23-va.txt 27NOV2024
+Alexandria City,5100120,2024,2024-2025,159102,18315,1991,https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/sd24-va.txt,Alexandria City Public Schools,sd24-va.txt 17FEB2026
+Arlington County,5100270,2021,2021-2022,232965,30452,2714,https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-school-districts/sd21-va.txt,Arlington County Public Schools,sd21-va.txt 30NOV2022
+Arlington County,5100270,2022,2022-2023,234000,30363,2147,https://www2.census.gov/programs-surveys/saipe/datasets/2022/2022-school-districts/sd22-va.txt,Arlington County Public Schools,sd22-va.txt 03DEC2023
+Arlington County,5100270,2023,2023-2024,234162,30667,2326,https://www2.census.gov/programs-surveys/saipe/datasets/2023/2023-school-districts/sd23-va.txt,Arlington County Public Schools,sd23-va.txt 27NOV2024
+Arlington County,5100270,2024,2024-2025,239807,31281,2214,https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/sd24-va.txt,Arlington County Public Schools,sd24-va.txt 17FEB2026
+Fairfax County,5101260,2021,2021-2022,1139720,196027,17656,https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-school-districts/sd21-va.txt,Fairfax County Public Schools,sd21-va.txt 30NOV2022
+Fairfax County,5101260,2022,2022-2023,1138331,192373,10383,https://www2.census.gov/programs-surveys/saipe/datasets/2022/2022-school-districts/sd22-va.txt,Fairfax County Public Schools,sd22-va.txt 03DEC2023
+Fairfax County,5101260,2023,2023-2024,1141878,193038,13369,https://www2.census.gov/programs-surveys/saipe/datasets/2023/2023-school-districts/sd23-va.txt,Fairfax County Public Schools,sd23-va.txt 27NOV2024
+Fairfax County,5101260,2024,2024-2025,1160925,194370,11871,https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/sd24-va.txt,Fairfax County Public Schools,sd24-va.txt 17FEB2026
+Loudoun County,5102250,2021,2021-2022,427592,88689,2842,https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-school-districts/sd21-va.txt,Loudoun County Public Schools,sd21-va.txt 30NOV2022
+Loudoun County,5102250,2022,2022-2023,432085,87412,2645,https://www2.census.gov/programs-surveys/saipe/datasets/2022/2022-school-districts/sd22-va.txt,Loudoun County Public Schools,sd22-va.txt 03DEC2023
+Loudoun County,5102250,2023,2023-2024,436347,87663,3328,https://www2.census.gov/programs-surveys/saipe/datasets/2023/2023-school-districts/sd23-va.txt,Loudoun County Public Schools,sd23-va.txt 27NOV2024
+Loudoun County,5102250,2024,2024-2025,443380,87604,3022,https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/sd24-va.txt,Loudoun County Public Schools,sd24-va.txt 17FEB2026
+Prince William County,5103130,2021,2021-2022,478645,95260,7500,https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-school-districts/sd21-va.txt,Prince William County Public Schools,sd21-va.txt 30NOV2022
+Prince William County,5103130,2022,2022-2023,481086,94356,7699,https://www2.census.gov/programs-surveys/saipe/datasets/2022/2022-school-districts/sd22-va.txt,Prince William County Public Schools,sd22-va.txt 03DEC2023
+Prince William County,5103130,2023,2023-2024,483751,94917,7905,https://www2.census.gov/programs-surveys/saipe/datasets/2023/2023-school-districts/sd23-va.txt,Prince William County Public Schools,sd23-va.txt 27NOV2024
+Prince William County,5103130,2024,2024-2025,491025,94669,7298,https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/sd24-va.txt,Prince William County Public Schools,sd24-va.txt 17FEB2026
