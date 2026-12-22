@@ -72,10 +72,10 @@ Fully identical rows: 0 in every file. **Legitimate repeats to keep:**
 | Issue | Where |
 |---|---|
 | Trailing spaces: "Briar Woods High ", "Freedom High " (both), "Battlefield High " (plus 10 non-high schools) | economically disadvantaged, total enrollment, SOL, xlsx; graduation (3 high schools) |
-| "Alexandria City High" (2021-22) becomes "Alexandria City High School" (2022-23 onward), same school number 210 | ED, total enrollment, SOL, graduation. The xlsx and the athletic file use "Alexandria City High" |
+| "Alexandria City High" in 2021-22 and 2024-25, but "Alexandria City High School" in **2022-23 and 2023-24 only** (graduation: cohorts 2023 and 2024); same school number 210. *Corrected 21 Dec 2026 (Section 3.2): the original text said "2022-23 onward", but the 2024-25 rows use "Alexandria City High" again* | ED, total enrollment, SOL, graduation; NCES uses the same suffix in 2022-23 and 2023-24. The xlsx and the athletic file use "Alexandria City High" |
 | "Douglas Macarthur" vs "Douglas MacArthur Elementary" (not a study school) | VDOE files |
 | Upper-case names | NCES (`School Name` column); mixed-case names are in the per-year columns |
-| "Woodson High" is used in every source and year, although FCPS renamed W.T. Woodson to Carter G. Woodson High School for 2024-25 (football source labels it "C. G. Woodson" in 2024) | NCES, VDOE, athletic. Same school; IDs unchanged |
+| "Woodson High" is used in every VDOE and NCES file and year. **Verified rename (updated 21 Dec 2026):** the Fairfax County School Board approved renaming W. T. Woodson High School to **Carter G. Woodson High School** on 9 November 2023 (FCPS, *FY 2024 Midyear Budget Review*, 4 Dec 2023, p. 2, read). The school was rededicated in October 2024 (FCPS news story; FCPS bulletins list 23 Oct 2024, search-verified because the page refused automated access). The football source labels it "C. G. Woodson" in 2024. Section 3.2 uses "Carter G. Woodson High School" as the display name and keeps "Woodson High" and the former official name | NCES, VDOE, athletic. Same school; IDs unchanged (NCES 510126000600, VDOE 029/1260) |
 | Lake Braddock Secondary 2024-25 total enrollment: 4,430 (xlsx) vs 4,429 (CSV) | Different extracts or snapshot dates. The other 54 comparable schools agree exactly |
 
 ## 6. Differences in measurement definitions (INVESTIGATE before integration)
@@ -225,7 +225,7 @@ Run from `scripts/` (scripts 01-07 import `athletics_common.py`). Order: 01 → 
 ### 9.2 Dependencies
 
 - `requirements.txt` matches the project `.venv` exactly; `pip check` reports no broken requirements.
-- **pypdf 7.4.2**, which 07 needs for the football PDFs, is listed in `requirements.txt`, but **that change is not committed yet** (`git status`: `M requirements.txt`). Commit it together with scripts 06/07, or a clone will fail at step 07.
+- **pypdf 7.4.2**, which 07 needs for the football PDFs, is listed in `requirements.txt`. *Updated 21 Dec 2026 (Section 3.1):* this line was committed in `fbf8876` together with scripts 06/07, so a clone can run step 07.
 - **xlrd** (optional) is not in `requirements.txt`. Without it, script 08 skips only the county `.xls` cross-check and says so; the Section 2.5 check was run once with a temporary install, 60/60 matched. Recommendation: leave it optional and document it, or add `xlrd` to requirements if the cross-check should run on every clone. This is the researcher's choice; nothing was changed.
 - `openpyxl` (listed) reads `school_directory.xls`, which is really xlsx.
 - The Python version is not recorded anywhere. The venv uses **Python 3.14.4** and the pins (e.g. pandas 3.1.2) require a recent Python. Recommendation: state it in the README (done).
@@ -242,7 +242,7 @@ Run from `scripts/` (scripts 01-07 import `athletics_common.py`). Order: 01 → 
 
 ## 10. GitHub organisation and redistribution review
 
-Current state: three commits; the Section 2.5 economic files are committed. Untracked: all academic raw files, the athletic dataset and sources, scripts 01-07 with `athletics_common.py`, and the three athletic reports. Modified: `requirements.txt` (pypdf). Ignored already: `.venv/`, `scripts/__pycache__/`, the SAIPE raw files (`economic_sources/20*/`), and every third-party PDF, HTML and JPEG under `athletic_sources/`. Nothing temporary or cached is outside `.gitignore`. The `data/processed/`, `notebooks/` and `visuals/` folders are empty (git does not track empty folders).
+*Updated 21 Dec 2026 (Section 3.1).* Current state: four commits (latest `fbf8876`). Committed: the Section 2.5 economic files, `data/raw/school_directory.xls`, scripts 01-08 with `athletics_common.py`, `requirements.txt` (including pypdf), `.gitignore`, the README and all Section 2.4-2.6 reports. Untracked: `data/raw/athletic_sources/` (its non-ignored files, e.g. `eligible_schools.csv`, the manifests and `manual/`, are still to be committed per §10.1), `notebooks/` and `reports/data_import_summary.md`. Ignored: the VDOE exports, the athletic dataset and transcriptions, the bulk parsed tables, `data/backup/` and `data/processed/` (see §10.3 and below). *Original text, which described the state before `fbf8876`:* three commits; untracked academic raw files, athletic dataset and sources, scripts 01-07 and athletic reports; modified `requirements.txt`. Ignored already: `.venv/`, `scripts/__pycache__/`, the SAIPE raw files (`economic_sources/20*/`), and every third-party PDF, HTML and JPEG under `athletic_sources/`. Nothing temporary or cached is outside `.gitignore`. At the time of the audit the `data/processed/`, `notebooks/` and `visuals/` folders were empty (git does not track empty folders).
 
 ### 10.1 Recommended to commit
 
@@ -274,7 +274,7 @@ Current state: three commits; the Section 2.5 economic files are committed. Untr
 | `hatfield/hatfield_football_regular_season.csv`, `hatfield_football_ratings_rows.csv`, `hatfield_football_playoff_games.csv` | Complete Virginia-wide tables extracted from copyrighted PDFs ("All rights reserved"), far beyond the study schools |
 | All `athletic_sources/**` PDFs, HTML (incl. `hatfield/football_directory_listing.html`) and JPEGs | Copyrighted third-party pages. Already ignored |
 
-**Updated 21 Dec 2026:** `.gitignore` now excludes every file in §10.2 and §10.3, plus `data/backup/`. No tracked file became ignored. The ignore lines carry comments explaining each reason. Remove a line only after the permission decision is recorded in `data_sources.md` §3.
+**Updated 21 Dec 2026:** `.gitignore` now excludes every file in §10.2 and §10.3, plus `data/backup/`. **Updated again (Section 3.1):** `data/processed/` is also ignored, because processed files derived from the VDOE exports or the athletic dataset inherit their unresolved redistribution status. A processed file derived only from public sources (NCES, SAIPE) can be published later by adding an explicit exception after recording the decision in `data_sources.md` §3. No tracked file became ignored. The ignore lines carry comments explaining each reason. Remove a line only after the permission decision is recorded in `data_sources.md` §3.
 
 ### 10.4 Do not commit
 
@@ -291,6 +291,16 @@ The data are **ready for Section 3 with conditions**. All primary datasets cover
 5. Choose how to handle the likely economically disadvantaged definition breaks (§6a), and confirm the explanation from VDOE documentation.
 6. ~~Decide on `school_enrollment.xlsx`~~: recommended not needed (`data_sources.md` §2.2.3).
 
+**Methodological limitations carried into the analysis (added in Section 3.2, 21 Dec 2026).** These are documented, not resolved:
+- **Thomas Jefferson High for Science and Technology: regional selective-admissions magnet (verified, updated 21 Dec 2026).**
+  - It is operated by Fairfax County Public Schools (division 029), and all its identifiers place it there.
+  - The FCPS school profile calls it "the regional magnet Governor's School for Science and Technology in Northern Virginia", serving "applicants from five different participating school districts: Arlington, Fairfax, Loudoun, and Prince William counties, as well as the City of Falls Church", with admission by application only. Alexandria, Manassas and Manassas Park do not participate (FCPS eligibility page).
+  - Division- and county-level context (SAIPE income and poverty, Fairfax County FIPS) may therefore describe its student body poorly. Its football records also cover VHSL-rated games only (`fb_partial_vhsl_schedule`, §7).
+  - **Decision:** TJ stays in the complete dataset and the primary analysis (59 schools). A sensitivity analysis excludes it (58 schools), comparing coefficients, correlations, significance and conclusions.
+  - No official aggregate counts of enrolled students by home division were found for 2021-22 to 2024-25. Admission-offer statistics are not used as a substitute (`data_standardization_report.md` §8b).
+- ~~Woodson High rename unverified~~: **verified on 21 Dec 2026** (§5). It is no longer a limitation.
+- **Physical location vs economic linkage:** Fairfax High is operated by FCPS but located in the City of Fairfax (NCES county "Fairfax city", Census FIPS 51600). Division-level economic indicators are assigned through the division's county-equivalent (Fairfax County, 51059). The crosswalk keeps both (`data/processed/school_id_crosswalk.csv`; `reports/data_standardization_report.md` §3.4).
+
 ## 12. Corrections log (21 Dec 2026, after the initial audit)
 
 | Change | Files |
@@ -303,6 +313,9 @@ The data are **ready for Section 3 with conditions**. All primary datasets cover
 | VDOE source pages, download instructions, enrollment recommendation | `reports/data_sources.md` §2.2.1-2.2.3 |
 | Ignore rules for unresolved-permission data and backups | `.gitignore` |
 | Documentation updates | `reports/athletic_data_sources.md`, `reports/data_dictionary.csv`, `README.md` |
+| Section 3.1 housekeeping: corrected the stale pypdf (§9.2) and repository-state (§10) statements; recorded the new `data/processed/` ignore rule (§10.3). No data changed | this report, `.gitignore` |
+| Section 3.2: corrected the Alexandria City High naming years (§5); marked the Woodson rename as unverified (§5); added the methodological limitations for Thomas Jefferson, Woodson and Fairfax High's location (§11). No data changed | this report |
+| Section 3.2 research decisions: Woodson rename recorded as **verified** from FCPS sources (§5); TJ verified as a regional selective-admissions magnet, kept in the dataset, with a planned 58-school sensitivity analysis; enrollment-by-home-division data not found (§11). No data changed | this report, `data_sources.md` §2.5, `data_standardization_report.md` §8a-8b |
 
 Backup hashes (pre-fix):
 - `athletic_performance.csv`: 075135ad1a8fede0eef7402cd409fb28d572182077e37ea3b50f9ecc49608e7b

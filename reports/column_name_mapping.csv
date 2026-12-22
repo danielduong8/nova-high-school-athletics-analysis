@@ -1,0 +1,203 @@
+dataset,original_column,standardized_column,structure,long_variable,school_year,changed
+nces_school_directory,School Name,school_name_nces_latest_upper,single column (kept in nces_school_static),,,True
+nces_school_directory,State Name [Public School] Latest available year,state_name_latest,single column (kept in nces_school_static),,,True
+nces_school_directory,School Name [Public School] 2024-25,school_name_nces_2024_2025,annual (reshaped to long),school_name_nces,2024-2025,True
+nces_school_directory,School Name [Public School] 2023-24,school_name_nces_2023_2024,annual (reshaped to long),school_name_nces,2023-2024,True
+nces_school_directory,School Name [Public School] 2022-23,school_name_nces_2022_2023,annual (reshaped to long),school_name_nces,2022-2023,True
+nces_school_directory,School Name [Public School] 2021-22,school_name_nces_2021_2022,annual (reshaped to long),school_name_nces,2021-2022,True
+nces_school_directory,School ID (12-digit) - NCES Assigned [Public School] Latest available year,nces_school_id,single column (kept in nces_school_static),,,True
+nces_school_directory,Agency Name [Public School] 2024-25,agency_name_nces_2024_2025,annual (reshaped to long),agency_name_nces,2024-2025,True
+nces_school_directory,Agency Name [Public School] 2023-24,agency_name_nces_2023_2024,annual (reshaped to long),agency_name_nces,2023-2024,True
+nces_school_directory,Agency Name [Public School] 2022-23,agency_name_nces_2022_2023,annual (reshaped to long),agency_name_nces,2022-2023,True
+nces_school_directory,Agency Name [Public School] 2021-22,agency_name_nces_2021_2022,annual (reshaped to long),agency_name_nces,2021-2022,True
+nces_school_directory,County Name [Public School] 2024-25,county_name_nces_2024_2025,single column (kept in nces_school_static),,,True
+nces_school_directory,School Type [Public School] 2024-25,school_type_nces_2024_2025,annual (reshaped to long),school_type_nces,2024-2025,True
+nces_school_directory,School Type [Public School] 2023-24,school_type_nces_2023_2024,annual (reshaped to long),school_type_nces,2023-2024,True
+nces_school_directory,School Type [Public School] 2022-23,school_type_nces_2022_2023,annual (reshaped to long),school_type_nces,2022-2023,True
+nces_school_directory,School Type [Public School] 2021-22,school_type_nces_2021_2022,annual (reshaped to long),school_type_nces,2021-2022,True
+nces_school_directory,Start of Year Status [Public School] 2024-25,start_of_year_status_nces_2024_2025,annual (reshaped to long),start_of_year_status_nces,2024-2025,True
+nces_school_directory,Start of Year Status [Public School] 2023-24,start_of_year_status_nces_2023_2024,annual (reshaped to long),start_of_year_status_nces,2023-2024,True
+nces_school_directory,Start of Year Status [Public School] 2022-23,start_of_year_status_nces_2022_2023,annual (reshaped to long),start_of_year_status_nces,2022-2023,True
+nces_school_directory,Start of Year Status [Public School] 2021-22,start_of_year_status_nces_2021_2022,annual (reshaped to long),start_of_year_status_nces,2021-2022,True
+nces_school_directory,State School ID [Public School] 2024-25,state_school_id_nces_2024_2025,annual (reshaped to long),state_school_id_nces,2024-2025,True
+nces_school_directory,State School ID [Public School] 2023-24,state_school_id_nces_2023_2024,annual (reshaped to long),state_school_id_nces,2023-2024,True
+nces_school_directory,State School ID [Public School] 2022-23,state_school_id_nces_2022_2023,annual (reshaped to long),state_school_id_nces,2022-2023,True
+nces_school_directory,State School ID [Public School] 2021-22,state_school_id_nces_2021_2022,annual (reshaped to long),state_school_id_nces,2021-2022,True
+nces_school_directory,State Agency ID [Public School] 2024-25,state_agency_id_nces_2024_2025,annual (reshaped to long),state_agency_id_nces,2024-2025,True
+nces_school_directory,State Agency ID [Public School] 2023-24,state_agency_id_nces_2023_2024,annual (reshaped to long),state_agency_id_nces,2023-2024,True
+nces_school_directory,State Agency ID [Public School] 2022-23,state_agency_id_nces_2022_2023,annual (reshaped to long),state_agency_id_nces,2022-2023,True
+nces_school_directory,State Agency ID [Public School] 2021-22,state_agency_id_nces_2021_2022,annual (reshaped to long),state_agency_id_nces,2021-2022,True
+nces_school_directory,Lowest Grade Offered [Public School] 2024-25,lowest_grade_offered_2024_2025,annual (reshaped to long),lowest_grade_offered,2024-2025,True
+nces_school_directory,Lowest Grade Offered [Public School] 2023-24,lowest_grade_offered_2023_2024,annual (reshaped to long),lowest_grade_offered,2023-2024,True
+nces_school_directory,Lowest Grade Offered [Public School] 2022-23,lowest_grade_offered_2022_2023,annual (reshaped to long),lowest_grade_offered,2022-2023,True
+nces_school_directory,Lowest Grade Offered [Public School] 2021-22,lowest_grade_offered_2021_2022,annual (reshaped to long),lowest_grade_offered,2021-2022,True
+nces_school_directory,Highest Grade Offered [Public School] 2024-25,highest_grade_offered_2024_2025,annual (reshaped to long),highest_grade_offered,2024-2025,True
+nces_school_directory,Highest Grade Offered [Public School] 2023-24,highest_grade_offered_2023_2024,annual (reshaped to long),highest_grade_offered,2023-2024,True
+nces_school_directory,Highest Grade Offered [Public School] 2022-23,highest_grade_offered_2022_2023,annual (reshaped to long),highest_grade_offered,2022-2023,True
+nces_school_directory,Highest Grade Offered [Public School] 2021-22,highest_grade_offered_2021_2022,annual (reshaped to long),highest_grade_offered,2021-2022,True
+nces_school_directory,Latitude [Public School] 2024-25,latitude_2024_2025,single column (kept in nces_school_static),,,True
+nces_school_directory,Longitude [Public School] 2024-25,longitude_2024_2025,single column (kept in nces_school_static),,,True
+nces_school_directory,"Total Students, All Grades (Excludes AE) [Public School] 2024-25",total_students_excl_adult_ed_count_2024_2025,annual (reshaped to long),total_students_excl_adult_ed_count,2024-2025,True
+nces_school_directory,"Total Students, All Grades (Excludes AE) [Public School] 2023-24",total_students_excl_adult_ed_count_2023_2024,annual (reshaped to long),total_students_excl_adult_ed_count,2023-2024,True
+nces_school_directory,"Total Students, All Grades (Excludes AE) [Public School] 2022-23",total_students_excl_adult_ed_count_2022_2023,annual (reshaped to long),total_students_excl_adult_ed_count,2022-2023,True
+nces_school_directory,"Total Students, All Grades (Excludes AE) [Public School] 2021-22",total_students_excl_adult_ed_count_2021_2022,annual (reshaped to long),total_students_excl_adult_ed_count,2021-2022,True
+nces_school_directory,Grades 9-12 Students [Public School] 2024-25,grades_9_12_students_count_2024_2025,annual (reshaped to long),grades_9_12_students_count,2024-2025,True
+nces_school_directory,Grades 9-12 Students [Public School] 2023-24,grades_9_12_students_count_2023_2024,annual (reshaped to long),grades_9_12_students_count,2023-2024,True
+nces_school_directory,Grades 9-12 Students [Public School] 2022-23,grades_9_12_students_count_2022_2023,annual (reshaped to long),grades_9_12_students_count,2022-2023,True
+nces_school_directory,Grades 9-12 Students [Public School] 2021-22,grades_9_12_students_count_2021_2022,annual (reshaped to long),grades_9_12_students_count,2021-2022,True
+nces_school_directory,American Indian/Alaska Native Students [Public School] 2024-25,american_indian_alaska_native_students_count_2024_2025,annual (reshaped to long),american_indian_alaska_native_students_count,2024-2025,True
+nces_school_directory,American Indian/Alaska Native Students [Public School] 2023-24,american_indian_alaska_native_students_count_2023_2024,annual (reshaped to long),american_indian_alaska_native_students_count,2023-2024,True
+nces_school_directory,American Indian/Alaska Native Students [Public School] 2022-23,american_indian_alaska_native_students_count_2022_2023,annual (reshaped to long),american_indian_alaska_native_students_count,2022-2023,True
+nces_school_directory,American Indian/Alaska Native Students [Public School] 2021-22,american_indian_alaska_native_students_count_2021_2022,annual (reshaped to long),american_indian_alaska_native_students_count,2021-2022,True
+nces_school_directory,Asian or Asian/Pacific Islander Students [Public School] 2024-25,asian_or_asian_pacific_islander_students_count_2024_2025,annual (reshaped to long),asian_or_asian_pacific_islander_students_count,2024-2025,True
+nces_school_directory,Asian or Asian/Pacific Islander Students [Public School] 2023-24,asian_or_asian_pacific_islander_students_count_2023_2024,annual (reshaped to long),asian_or_asian_pacific_islander_students_count,2023-2024,True
+nces_school_directory,Asian or Asian/Pacific Islander Students [Public School] 2022-23,asian_or_asian_pacific_islander_students_count_2022_2023,annual (reshaped to long),asian_or_asian_pacific_islander_students_count,2022-2023,True
+nces_school_directory,Asian or Asian/Pacific Islander Students [Public School] 2021-22,asian_or_asian_pacific_islander_students_count_2021_2022,annual (reshaped to long),asian_or_asian_pacific_islander_students_count,2021-2022,True
+nces_school_directory,Hispanic Students [Public School] 2024-25,hispanic_students_count_2024_2025,annual (reshaped to long),hispanic_students_count,2024-2025,True
+nces_school_directory,Hispanic Students [Public School] 2023-24,hispanic_students_count_2023_2024,annual (reshaped to long),hispanic_students_count,2023-2024,True
+nces_school_directory,Hispanic Students [Public School] 2022-23,hispanic_students_count_2022_2023,annual (reshaped to long),hispanic_students_count,2022-2023,True
+nces_school_directory,Hispanic Students [Public School] 2021-22,hispanic_students_count_2021_2022,annual (reshaped to long),hispanic_students_count,2021-2022,True
+nces_school_directory,Black or African American Students [Public School] 2024-25,black_or_african_american_students_count_2024_2025,annual (reshaped to long),black_or_african_american_students_count,2024-2025,True
+nces_school_directory,Black or African American Students [Public School] 2023-24,black_or_african_american_students_count_2023_2024,annual (reshaped to long),black_or_african_american_students_count,2023-2024,True
+nces_school_directory,Black or African American Students [Public School] 2022-23,black_or_african_american_students_count_2022_2023,annual (reshaped to long),black_or_african_american_students_count,2022-2023,True
+nces_school_directory,Black or African American Students [Public School] 2021-22,black_or_african_american_students_count_2021_2022,annual (reshaped to long),black_or_african_american_students_count,2021-2022,True
+nces_school_directory,White Students [Public School] 2024-25,white_students_count_2024_2025,annual (reshaped to long),white_students_count,2024-2025,True
+nces_school_directory,White Students [Public School] 2023-24,white_students_count_2023_2024,annual (reshaped to long),white_students_count,2023-2024,True
+nces_school_directory,White Students [Public School] 2022-23,white_students_count_2022_2023,annual (reshaped to long),white_students_count,2022-2023,True
+nces_school_directory,White Students [Public School] 2021-22,white_students_count_2021_2022,annual (reshaped to long),white_students_count,2021-2022,True
+nces_school_directory,Nat. Hawaiian or Other Pacific Isl. Students [Public School] 2024-25,native_hawaiian_or_other_pacific_islander_students_count_2024_2025,annual (reshaped to long),native_hawaiian_or_other_pacific_islander_students_count,2024-2025,True
+nces_school_directory,Nat. Hawaiian or Other Pacific Isl. Students [Public School] 2023-24,native_hawaiian_or_other_pacific_islander_students_count_2023_2024,annual (reshaped to long),native_hawaiian_or_other_pacific_islander_students_count,2023-2024,True
+nces_school_directory,Nat. Hawaiian or Other Pacific Isl. Students [Public School] 2022-23,native_hawaiian_or_other_pacific_islander_students_count_2022_2023,annual (reshaped to long),native_hawaiian_or_other_pacific_islander_students_count,2022-2023,True
+nces_school_directory,Nat. Hawaiian or Other Pacific Isl. Students [Public School] 2021-22,native_hawaiian_or_other_pacific_islander_students_count_2021_2022,annual (reshaped to long),native_hawaiian_or_other_pacific_islander_students_count,2021-2022,True
+nces_school_directory,Two or More Races Students [Public School] 2024-25,two_or_more_races_students_count_2024_2025,annual (reshaped to long),two_or_more_races_students_count,2024-2025,True
+nces_school_directory,Two or More Races Students [Public School] 2023-24,two_or_more_races_students_count_2023_2024,annual (reshaped to long),two_or_more_races_students_count,2023-2024,True
+nces_school_directory,Two or More Races Students [Public School] 2022-23,two_or_more_races_students_count_2022_2023,annual (reshaped to long),two_or_more_races_students_count,2022-2023,True
+nces_school_directory,Two or More Races Students [Public School] 2021-22,two_or_more_races_students_count_2021_2022,annual (reshaped to long),two_or_more_races_students_count,2021-2022,True
+vdoe_grade_enrollment,Year,school_year_original,,,,True
+vdoe_grade_enrollment,Level,record_level,,,,True
+vdoe_grade_enrollment,Division,division_name_original,,,,True
+vdoe_grade_enrollment,School,school_name_original,,,,True
+vdoe_grade_enrollment,Grade,grade_level,,,,True
+vdoe_grade_enrollment,Count,enrollment_count,,,,True
+vdoe_total_enrollment,School Year,school_year_original,,,,True
+vdoe_total_enrollment,Level,record_level,,,,True
+vdoe_total_enrollment,Division Number,vdoe_division_number,,,,True
+vdoe_total_enrollment,Division Name,division_name_original,,,,True
+vdoe_total_enrollment,School Number,vdoe_school_number,,,,True
+vdoe_total_enrollment,School Name,school_name_original,,,,True
+vdoe_total_enrollment,FT Count,enrollment_full_time_count,,,,True
+vdoe_total_enrollment,PT Count,enrollment_part_time_count,,,,True
+vdoe_total_enrollment,Total Count,enrollment_total_count,,,,True
+vdoe_econ_disadvantaged,School Year,school_year_original,,,,True
+vdoe_econ_disadvantaged,Level,record_level,,,,True
+vdoe_econ_disadvantaged,Division Number,vdoe_division_number,,,,True
+vdoe_econ_disadvantaged,Division Name,division_name_original,,,,True
+vdoe_econ_disadvantaged,School Number,vdoe_school_number,,,,True
+vdoe_econ_disadvantaged,School Name,school_name_original,,,,True
+vdoe_econ_disadvantaged,Disadvantaged,econ_disadvantaged_flag,,,,True
+vdoe_econ_disadvantaged,FT Count,econ_disadvantaged_full_time_count,,,,True
+vdoe_econ_disadvantaged,PT Count,econ_disadvantaged_part_time_count,,,,True
+vdoe_econ_disadvantaged,Total Count,econ_disadvantaged_total_count,,,,True
+vdoe_graduation,Cohort Year,cohort_year,,,,True
+vdoe_graduation,Level,record_level,,,,True
+vdoe_graduation,Division Number,vdoe_division_number,,,,True
+vdoe_graduation,Division Name,division_name_original,,,,True
+vdoe_graduation,School Number,vdoe_school_number,,,,True
+vdoe_graduation,School Name,school_name_original,,,,True
+vdoe_graduation,Type of Graduation Rate,graduation_rate_type,,,,True
+vdoe_graduation,Rate Type,graduation_cohort_length,,,,True
+vdoe_graduation,Graduation Rate,graduation_rate_pct,,,,True
+vdoe_graduation,Students in Cohort,cohort_student_count,,,,True
+vdoe_graduation,Total Graduates,on_time_graduate_count,,,,True
+vdoe_graduation,Dropout Rate,dropout_rate_pct,,,,True
+vdoe_sol_results,School Year,school_year_original,,,,True
+vdoe_sol_results,Division Number,vdoe_division_number,,,,True
+vdoe_sol_results,Division Name,division_name_original,,,,True
+vdoe_sol_results,School Number,vdoe_school_number,,,,True
+vdoe_sol_results,School Name,school_name_original,,,,True
+vdoe_sol_results,Subject,sol_subject,,,,True
+vdoe_sol_results,Test Source,sol_test_source,,,,True
+vdoe_sol_results,Test,sol_test,,,,True
+vdoe_sol_results,Pass Count,sol_pass_count,,,,True
+vdoe_sol_results,Total Count,sol_total_count,,,,True
+vdoe_sol_results,Pass Rate,sol_pass_rate_pct,,,,True
+athletic_performance,school_name,school_name_original,,,,True
+athletic_performance,school_division,division_name_original,,,,True
+athletic_performance,school_year,school_year_original,,,,True
+athletic_performance,sport,sport,,,,False
+athletic_performance,wins,wins,,,,False
+athletic_performance,losses,losses,,,,False
+athletic_performance,ties,ties,,,,False
+athletic_performance,vhsl_class,vhsl_class,,,,False
+athletic_performance,vhsl_region,vhsl_region,,,,False
+athletic_performance,athletic_district,athletic_district,,,,False
+athletic_performance,district_wins,district_wins,,,,False
+athletic_performance,district_losses,district_losses,,,,False
+athletic_performance,district_ties,district_ties,,,,False
+athletic_performance,playoff_qualified,playoff_qualified,,,,False
+athletic_performance,points_for,points_for,,,,False
+athletic_performance,points_against,points_against,,,,False
+athletic_performance,source_url,source_url,,,,False
+athletic_performance,record_type,record_type,,,,False
+athletic_performance,notes,notes,,,,False
+athletic_performance,nces_school_id,nces_school_id,,,,False
+athletic_performance,state_school_id,state_school_id,,,,False
+athletic_performance,games_in_source_log,games_in_source_log,,,,False
+athletic_performance,data_status,data_status,,,,False
+athletic_performance,secondary_source_url,secondary_source_url,,,,False
+athletic_performance,retrieved_utc,retrieved_utc,,,,False
+athletic_performance,record_consistency_flag,record_consistency_flag,,,,False
+athletic_performance,exceptional_circumstance,exceptional_circumstance,,,,False
+athletic_performance,sensitivity_flag,sensitivity_flag,,,,False
+athletic_performance,regular_season_wins,regular_season_wins,,,,False
+athletic_performance,regular_season_losses,regular_season_losses,,,,False
+athletic_performance,regular_season_ties,regular_season_ties,,,,False
+athletic_performance,regular_season_method,regular_season_method,,,,False
+athletic_performance,postseason_wins,postseason_wins,,,,False
+athletic_performance,postseason_losses,postseason_losses,,,,False
+athletic_performance,playoff_wins,playoff_wins,,,,False
+athletic_performance,playoff_losses,playoff_losses,,,,False
+athletic_performance,bracket_regular_season_record,bracket_regular_season_record,,,,False
+athletic_performance,regular_season_record_conflict,regular_season_record_conflict,,,,False
+athletic_performance,log_wins,log_wins,,,,False
+athletic_performance,log_losses,log_losses,,,,False
+athletic_performance,log_points_for,log_points_for,,,,False
+athletic_performance,log_points_against,log_points_against,,,,False
+athletic_performance,regular_season_wins_log,regular_season_wins_log,,,,False
+athletic_performance,regular_season_losses_log,regular_season_losses_log,,,,False
+athletic_performance,standings_ppg,standings_ppg,,,,False
+athletic_performance,standings_ppga,standings_ppga,,,,False
+athletic_performance,standings_image,standings_image,,,,False
+athletic_performance,record_check,record_check,,,,False
+athletic_performance,playoff_region_from_brackets,playoff_region_from_brackets,,,,False
+athletic_performance,novahoops_flags,novahoops_flags,,,,False
+athletic_performance,unscored_lines_in_log,unscored_lines_in_log,,,,False
+saipe_county_economics,county_name,county_name,,,,False
+saipe_county_economics,county_fips,county_fips,,,,False
+saipe_county_economics,year,estimate_year,,,,True
+saipe_county_economics,school_year,school_year_original,,,,True
+saipe_county_economics,median_household_income,median_household_income,,,,False
+saipe_county_economics,median_household_income_moe,median_household_income_moe,,,,False
+saipe_county_economics,poverty_rate,poverty_rate,,,,False
+saipe_county_economics,poverty_rate_moe,poverty_rate_moe,,,,False
+saipe_county_economics,child_poverty_rate,child_poverty_rate,,,,False
+saipe_county_economics,child_poverty_rate_moe,child_poverty_rate_moe,,,,False
+saipe_county_economics,source_url,source_url,,,,False
+saipe_county_economics,census_name,census_name,,,,False
+saipe_county_economics,median_household_income_ci90_lower,median_household_income_ci90_lower,,,,False
+saipe_county_economics,median_household_income_ci90_upper,median_household_income_ci90_upper,,,,False
+saipe_county_economics,poverty_rate_ci90_lower,poverty_rate_ci90_lower,,,,False
+saipe_county_economics,poverty_rate_ci90_upper,poverty_rate_ci90_upper,,,,False
+saipe_county_economics,child_poverty_rate_ci90_lower,child_poverty_rate_ci90_lower,,,,False
+saipe_county_economics,child_poverty_rate_ci90_upper,child_poverty_rate_ci90_upper,,,,False
+saipe_county_economics,source_file_tag,source_file_tag,,,,False
+saipe_district_economics,school_division,school_division,,,,False
+saipe_district_economics,nces_district_id,nces_district_id,,,,False
+saipe_district_economics,year,estimate_year,,,,True
+saipe_district_economics,school_year,school_year_original,,,,True
+saipe_district_economics,total_population,total_population,,,,False
+saipe_district_economics,population_age_5_17,population_age_5_17,,,,False
+saipe_district_economics,related_children_age_5_17_in_families_in_poverty,related_children_age_5_17_in_families_in_poverty,,,,False
+saipe_district_economics,source_url,source_url,,,,False
+saipe_district_economics,census_district_name,census_district_name,,,,False
+saipe_district_economics,source_file_tag,source_file_tag,,,,False

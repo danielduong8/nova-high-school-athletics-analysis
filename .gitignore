@@ -227,7 +227,8 @@ __marimo__/
 # Raw PDFs, HTML pages and images downloaded from third-party sites are kept
 # locally for provenance but are not redistributed. Re-create them with
 # scripts/02_collect_novahoops.py and scripts/06_collect_hatfield_football.py
-# (download manifests with SHA-256 hashes ARE tracked so the files can be verified).
+# (their download manifests, with SHA-256 hashes, are kept locally; see the
+#  unresolved-permission block below).
 data/raw/athletic_sources/**/*.pdf
 data/raw/athletic_sources/**/*.html
 data/raw/athletic_sources/**/*.htm
@@ -273,6 +274,27 @@ data/raw/athletic_sources/hatfield/hatfield_football_playoff_games.csv
 data/raw/athletic_performance.csv
 data/raw/athletic_sources/novahoops/standings_transcribed_*.csv
 data/raw/athletic_sources/novahoops/standings_nonstudy_district_members.csv
+#
+# Remaining athletic source files (reviewed 22 Dec 2026 at the Phase 3 checkpoint).
+# They contain athletic facts, third-party URLs or study-frame details derived from
+# the restricted sources, so they stay local until the permission decision above is
+# recorded. Do not delete them: the Phase 3 notebook reads the crosscheck sample.
+data/raw/athletic_sources/eligible_schools.csv
+data/raw/athletic_sources/independent_crosscheck_sample.csv
+data/raw/athletic_sources/manual/exceptional_circumstances.csv
+data/raw/athletic_sources/manual/football_records_manual.csv
+data/raw/athletic_sources/hatfield/download_manifest.csv
+data/raw/athletic_sources/hatfield/hatfield_football_parse_issues.csv
+data/raw/athletic_sources/novahoops/download_manifest.csv
 
 # Local backups made before regenerating datasets (never redistributed)
 data/backup/
+
+# ---------------------------------------------------------------------------
+# Processed datasets (Section 3). Files derived from the VDOE exports or the
+# athletic dataset inherit their unresolved redistribution status, so the whole
+# folder stays local. To publish a file derived only from public sources
+# (NCES, SAIPE), record the decision in reports/data_sources.md section 3 and
+# add an explicit exception (git does not re-include files inside an ignored
+# directory, so change this rule to data/processed/* first, then add !data/processed/<file>).
+data/processed/

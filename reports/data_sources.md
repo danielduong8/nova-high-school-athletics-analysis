@@ -157,6 +157,29 @@ Enrollment control for Section 3 should be either the VDOE total count (VDOE mea
 | Redistribution | Public-domain U.S. Government work (**low risk**). The derived CSVs and the manifest are already committed |
 | Role | **Explanatory (optional):** median household income and area poverty context, at county or division level only, not school level |
 
+### 2.5 School naming and special-status sources (Section 3.2)
+
+These sources support two research decisions recorded on 21 December 2026. No data were downloaded into the repository, and no student-level information was collected.
+
+| Topic | Source | Verification | What it establishes |
+|---|---|---|---|
+| Woodson rename | FCPS, *FY 2024 Midyear Budget Review* (4 Dec 2023), p. 2, item E "Woodson High School Renaming", https://www.fcps.edu/sites/default/files/2023-12/FY24-Midyear-Agenda-Final-V2.pdf | **Read** (PDF text extracted on 21 Dec 2026; the file was not added to the repository) | "On November 9, 2023, the School Board approved renaming W. T. Woodson High School to Carter G. Woodson High School." |
+| Woodson rededication | FCPS news, "Woodson community celebrates new namesake, reflects on history at Carter G. Woodson dedication", https://www.fcps.edu/news/woodson-community-celebrates-new-namesake-reflects-history-carter-g-woodson-dedication | Search-verified (HTTP 403 to automated access; not opened). FCPS school bulletins in search results list the ceremony for 23 Oct 2024 | Rededication in October 2024 |
+| TJ regional status | FCPS school profile for TJHSST, https://schoolprofiles.fcps.edu/schlprfl/f?p=108%3A50%3A%3A%3A%3A%3AP0_CURRENT_SCHOOL_ID%3A300 | **Read** | "the regional magnet Governor's School for Science and Technology in Northern Virginia … serves applicants from five different participating school districts: Arlington, Fairfax, Loudoun, and Prince William counties, as well as the City of Falls Church"; "by admission only". One school-wide enrollment total; no breakdown by jurisdiction |
+| TJ residency rules | FCPS, "TJHSST Registration and Transportation Information", https://tjhsst.fcps.edu/tjhsst-registration-and-transportation-information | **Read** | Students must live in Arlington, Fairfax, Loudoun or Prince William counties, or the cities of Falls Church or Fairfax, throughout the four years. No enrollment counts |
+| TJ participating divisions | FCPS, "TJHSST Eligibility Requirements", https://www.fcps.edu/registration/thomas-jefferson-admissions/eligibility-requirements | **Read** | "the cities of Alexandria, Manassas, and Manassas Park do not currently participate in TJHSST" |
+
+**Search for TJ enrollment by home school division (2021-22 to 2024-25).** No official aggregate counts of **enrolled** students by home division were found.
+- **FCPS admissions news releases** report **admission offers** by jurisdiction. Offers are not enrollment and are **not** used as a substitute.
+- **The FCPS school profile's "Membership" tab** could not be retrieved (redirect loop).
+- **The division tuition contracts with FCPS** (for example, LCPS BoardDocs "TJHSST Contract 2021-2022") refused automated access (HTTP 403) and remain unread.
+- **A news report** (Loudoun Now, 15 May 2026) cites "around 400 Loudoun students" with no school year or basis. That is not an official count.
+
+Possible future sources, all unverified:
+- FCPS membership reports by jurisdiction;
+- the participating divisions' tuition contracts and invoices;
+- a request to FCPS for aggregate counts. Only aggregate counts by division and year are acceptable, never student records.
+
 ## 3. Redistribution summary
 
 | Category | Basis | Recommendation |
@@ -167,6 +190,9 @@ Enrollment control for Section 3 should be either the VDOE total count (VDOE mea
 | Athletic dataset and study-school transcriptions (facts, 59 schools) | Facts extracted with citations; no terms of use; no explicit permission | Low risk, but permission is unresolved, so they are **git-ignored as of 21 Dec 2026**. Commit after the courtesy emails or a recorded decision by the researcher (audit §10) |
 | Bulk parsed copies of third-party pages (full game logs with raw text, all-Virginia football tables) | Near-complete reproductions of the publishers' compilations; no permission | **Keep local** (git-ignored) |
 | Third-party HTML, JPEG and PDF snapshots | Copyrighted pages; no permission | **Keep local** (already git-ignored) |
+| Remaining athletic source files: `eligible_schools.csv`, `independent_crosscheck_sample.csv`, `manual/exceptional_circumstances.csv`, `manual/football_records_manual.csv`, the Hatfield and NOVA Hoops `download_manifest.csv` files, `hatfield_football_parse_issues.csv` | Athletic facts, third-party URLs or study-frame details derived from restricted sources; no explicit permission | **Kept local: git-ignored at the Phase 3 checkpoint (22 Dec 2026).** Files retained unchanged; revisit with the athletic permission decision |
+| Processed and final datasets (`data/processed/`, Sections 3.2-3.6) | Derived from the VDOE exports and athletic data, so they inherit the unresolved status | **Keep local** (git-ignored); reports and definitions-only dictionaries are committed |
+| BLS CPI-U reference files (`data/raw/economic_sources/bls_cpi_u/`) | Public domain (U.S. Government); unauthenticated API request, no key or personal data | Commit |
 
 ## 4. Citations
 
@@ -174,4 +200,7 @@ Enrollment control for Section 3 should be either the VDOE total count (VDOE mea
 - Hatfield Sports, "Virginia High School League Weekly Ratings", "Top Twenty Ranking Teams per Region" and "VHSL Football Playoffs", 2021-2024, https://matthewhatfield.com/Football/ (accessed 21 Dec 2026).
 - Virginia Department of Education, school enrollment, economically disadvantaged enrollment, cohort graduation and SOL test results, 2021-22 to 2026-27. *Exact tool and URL to be supplied by the researcher.*
 - U.S. Department of Education, National Center for Education Statistics, Common Core of Data, Public Elementary/Secondary School Universe Survey, 2021-22 to 2024-25 (v.1a), via ELSI, http://nces.ed.gov/ccd/elsi/.
+- Fairfax County Public Schools, *FY 2024 Midyear Budget Review*, 4 December 2023, p. 2, https://www.fcps.edu/sites/default/files/2023-12/FY24-Midyear-Agenda-Final-V2.pdf (accessed 21 Dec 2026).
+- Fairfax County Public Schools, "Woodson community celebrates new namesake, reflects on history at Carter G. Woodson dedication", October 2024, https://www.fcps.edu/news/woodson-community-celebrates-new-namesake-reflects-history-carter-g-woodson-dedication (search-verified, 21 Dec 2026).
+- Fairfax County Public Schools, School Profiles: Thomas Jefferson High School for Science and Technology; "TJHSST Registration and Transportation Information"; "TJHSST Eligibility Requirements" (accessed 21 Dec 2026).
 - U.S. Census Bureau, Small Area Income and Poverty Estimates, 2021-2024 state/county and school-district estimates, dataset pages https://www.census.gov/data/datasets/<year>/demo/saipe/<year>-state-and-county.html and .../<year>-school-districts.html (accessed 21 Dec 2026).

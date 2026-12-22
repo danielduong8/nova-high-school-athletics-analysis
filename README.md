@@ -41,17 +41,20 @@ Sources were used only where automated access was permitted. MaxPreps, VHSL.org 
 - The athletic dataset and its transcriptions.
 - The bulk parsed copies of third-party pages.
 
-To rebuild them, use the download instructions in `reports/data_sources.md` §2.2.2 and the scripts below. The download manifests (URLs plus SHA-256 hashes) are included so re-downloaded files can be verified.
+To rebuild them, use the download instructions in `reports/data_sources.md` §2.2.2 and the scripts below. The Census download manifest is included. The athletic download manifests (third-party URLs plus SHA-256 hashes), the eligible-school frame, the manual athletic records and the cross-check sample are kept local (git-ignored since the Phase 3 checkpoint, 22 Dec 2026) until redistribution permission is settled.
 
 ## Repository structure
 ```
 data/raw/                    primary datasets (raw, unmodified)
   athletic_sources/          eligible-school frame, manual records, parsed tables, manifests
-  economic_sources/          Census download manifest (raw SAIPE files are re-downloadable)
-data/processed/              (empty; Section 3)
+  economic_sources/          Census download manifest; bls_cpi_u/ CPI-U reference data (Section 3.4)
+data/processed/              Section 3 outputs, git-ignored (local only; see below)
+  standardized/ cleaned/ features/ merged/   intermediate stages 3.2-3.5
+  final/                     final analysis-ready datasets, schema, manifest, provenance (3.6)
+notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
 scripts/                     01-08 collection, build and validation scripts
-reports/                     research plan, source documentation, data dictionary, audits
-notebooks/, visuals/         (empty; later sections)
+reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
+visuals/                     (empty; later sections)
 ```
 
 ## Reproducing the data collection
@@ -75,7 +78,50 @@ Some steps cannot be reproduced by script:
 - The NCES and VDOE files are manual exports.
 - The basketball standings were transcribed by hand from images.
 
-Scripts 01, 03, 04, 05 and 07 overwrite their outputs. Re-downloaded third-party files can be checked against the SHA-256 hashes in the manifests. Details are in the audit, §9.
+Scripts 01, 03, 04, 05 and 07 overwrite their outputs. Re-downloaded third-party files can be checked against the SHA-256 hashes in the (locally held) manifests. Details are in the audit, §9.
+
+## Phase 3: cleaned and integrated datasets
+`notebooks/01_data_cleaning.ipynb` turns the nine raw datasets into three final, validated datasets in `data/processed/final/`:
+
+| File | Unit | Rows | Use |
+|---|---|---|---|
+| `nova_high_schools_cleaned.csv` | school × school year × sport | 472 | **primary analytical panel**: outcome models and sport-level exploratory analysis (Phase 4) |
+| `school_year_panel.csv` | school × school year | 236 | descriptive and exploratory analysis of school characteristics (each school-year counted once) |
+| `school_locations.csv` | school | 59 | geographic mapping (Phase 5): 2024-25 reference coordinates, physical and division-assigned FIPS |
+
+**What each panel row carries.**
+- Win percentages: primary overall and alternative regular-season measures, plus the observed partial versions.
+- Playoff and championship indicators.
+- Economically disadvantaged share, enrollment size controls, seven demographic shares, graduation and SOL measures.
+- County (SAIPE) income and poverty, in nominal and constant-2024 dollars, with their uncertainty.
+- District school-age child poverty.
+- Every quality, missingness and sample flag.
+
+**Samples.** The primary sample has 59 schools, including Thomas Jefferson. The sensitivity sample has 58 schools (232 school-years, 464 athletic rows). Both are selected with flags; no row is ever deleted.
+
+**Read the files with the schema.** Read each file with `final_column_types.csv` and `keep_default_na=False, na_values=[""]`; see `reports/final_data_validation.md` §1. A plain `read_csv` would turn identifiers such as FIPS codes into numbers.
+
+**Documentation.**
+- [`reports/final_data_validation.md`](reports/final_data_validation.md): final validation (226/226 checks passed), availability counts, limitations, reproduction.
+- [`reports/final_data_dictionary.csv`](reports/final_data_dictionary.csv): analysis-ready dictionary (236 columns).
+- Section reports:
+  - [import](reports/data_import_summary.md)
+  - [standardization](reports/data_standardization_report.md)
+  - [missing values](reports/missing_values_and_duplicates.md)
+  - [features](reports/feature_engineering.md) (with [`engineered_variable_dictionary.csv`](reports/engineered_variable_dictionary.csv))
+  - [merge](reports/data_merge_report.md)
+
+**Reproducing Phase 3.** Python 3.14 with `requirements.txt`; the notebook makes no network requests. Run:
+
+```bash
+jupyter nbconvert --to notebook --execute notebooks/01_data_cleaning.ipynb --output-dir /tmp --output executed.ipynb
+```
+
+Keep the executed copy outside the repository, because its outputs contain restricted data. Repeated runs produce byte-identical datasets; compare them with `data/processed/final/final_manifest.csv`.
+
+**A fresh clone cannot run the pipeline on its own.** It also needs the VDOE exports (manual download, `reports/data_sources.md` §2.2.2) and the locally held athletic dataset, part of which was hand-transcribed.
+
+**Why the processed and final datasets are not in this repository.** They are derived from the VDOE exports and the third-party athletic compilations, whose redistribution permission is unresolved. They stay local until that is settled.
 
 ## Known data limitations
 - Football and basketball records use different definitions (game universe, postseason scope). Thomas Jefferson football records cover VHSL-rated games only. Football points scored and allowed are unavailable.
@@ -84,10 +130,15 @@ Scripts 01, 03, 04, 05 and 07 overwrite their outputs. Re-downloaded third-party
 - Economically disadvantaged shares change abruptly by division and year (for example, Fairfax schools at ≥ 90% go from 0 to 27, while Prince William declines every year). The most plausible explanation is changes in how students are identified (direct certification including Medicaid, Community Eligibility Provision rules), but this is not confirmed. The measure may not be comparable across divisions or years (audit §6a).
 - VDOE download sources are not recorded, so the provenance of those files is labelled unverified.
 - Census values are model-based, area-level (county or division, not school) and in nominal dollars.
+- Thomas Jefferson High School for Science and Technology is a regional selective-admissions magnet (Governor's School) whose students come from five participating divisions. It stays in the primary analysis (59 schools); a sensitivity analysis will exclude it (58 schools). No official counts of its enrolled students by home division were found.
+- Woodson High was officially renamed Carter G. Woodson High School (School Board approval 9 Nov 2023). The data files still say "Woodson High"; the standardized data use the new display name with the same identifiers.
 - `school_enrollment.xlsx` overlaps the study period for 2024-25 only. It is recommended not to use it; enrollment for all four years comes from the VDOE total-enrollment file and NCES.
 
 ## Project status
 - **Phase 2 (data collection and documentation): complete** (Sections 2.1-2.6).
 - A build defect that left the basketball champion markers (`novahoops_flags`) empty was corrected on 21 Dec 2026. Only that column changed; see audit §7 and §12.
-- Open items before integration are listed in the audit, §11.
-- **Not yet done:** data cleaning and integration (Section 3), exploratory analysis, regression modelling and visualizations. No datasets have been merged, and no analysis results exist yet.
+- **Phase 3 (data cleaning and integration): complete** (Sections 3.1-3.6, finished 22 Dec 2026).
+  - Final datasets are validated: 226/226 checks passed, the CSV round trip is exact, and repeated runs are byte-identical.
+  - Approved decisions D1-D6 are recorded in `reports/feature_engineering.md` §11.
+- **Not yet done:** exploratory analysis, regression modelling (Phase 4) and visualizations or mapping (Phase 5). No analysis results exist yet.
+- **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts.
