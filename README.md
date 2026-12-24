@@ -87,7 +87,7 @@ Scripts 01, 03, 04, 05 and 07 overwrite their outputs. Re-downloaded third-party
 |---|---|---|---|
 | `nova_high_schools_cleaned.csv` | school × school year × sport | 472 | **primary analytical panel**: outcome models and sport-level exploratory analysis (Phase 4) |
 | `school_year_panel.csv` | school × school year | 236 | descriptive and exploratory analysis of school characteristics (each school-year counted once) |
-| `school_locations.csv` | school | 59 | geographic mapping (Phase 5): 2024-25 reference coordinates, physical and division-assigned FIPS |
+| `school_locations.csv` | school | 59 | geographic analysis (Phase 4) and mapping (Phase 6): 2024-25 reference coordinates, physical and division-assigned FIPS |
 
 **What each panel row carries.**
 - Win percentages: primary overall and alternative regular-season measures, plus the observed partial versions.
@@ -127,7 +127,9 @@ Keep the executed copy outside the repository, because its outputs contain restr
 - Football and basketball records use different definitions (game universe, postseason scope). Thomas Jefferson football records cover VHSL-rated games only. Football points scored and allowed are unavailable.
 - The athletic records come from third-party compilations, not official VHSL records. Flagged rows are listed in the quality report.
 - VDOE values are suppressed (`<`, `<50`/`>50`) for small groups. The math SOL data include end-of-course tests only.
-- Economically disadvantaged shares change abruptly by division and year (for example, Fairfax schools at ≥ 90% go from 0 to 27, while Prince William declines every year). The most plausible explanation is changes in how students are identified (direct certification including Medicaid, Community Eligibility Provision rules), but this is not confirmed. The measure may not be comparable across divisions or years (audit §6a).
+- Economically disadvantaged shares change abruptly by division and year (for example, Fairfax schools at ≥ 90% go from 0 to 27, while Prince William declines every year). The cause is unresolved. Virginia's statewide Medicaid direct certification began in 2016-17, before the study period, so it cannot by itself explain the shifts. Plausible but unconfirmed explanations are VDOE Memo #022-23 (Feb 2023), the end of universal pandemic meals, Community Eligibility Provision expansion and division reporting practice. The measure may not be comparable across divisions or years (audit §6a; `reports/eda_modeling_handoff.md` §7.1). Flagged rows stay in the primary sample, and division × year fixed effects and flag-exclusion samples are robustness checks.
+- Some basketball seasons have no postseason game because two Prince William County districts run limited-field district tournaments; district-tournament outcomes are not comparable across districts and are not modelled.
+- A few basketball postseason games are labelled as regular-season games in the game log. Overall win % is unaffected; regular-season and postseason splits for the affected team-seasons await an audited correction (`reports/eda_modeling_handoff.md` §7.3).
 - VDOE download sources are not recorded, so the provenance of those files is labelled unverified.
 - Census values are model-based, area-level (county or division, not school) and in nominal dollars.
 - Thomas Jefferson High School for Science and Technology is a regional selective-admissions magnet (Governor's School) whose students come from five participating divisions. It stays in the primary analysis (59 schools); a sensitivity analysis will exclude it (58 schools). No official counts of its enrolled students by home division were found.
@@ -140,5 +142,22 @@ Keep the executed copy outside the repository, because its outputs contain restr
 - **Phase 3 (data cleaning and integration): complete** (Sections 3.1-3.6, finished 22 Dec 2026).
   - Final datasets are validated: 226/226 checks passed, the CSV round trip is exact, and repeated runs are byte-identical.
   - Approved decisions D1-D6 are recorded in `reports/feature_engineering.md` §11.
-- **Not yet done:** exploratory analysis, regression modelling (Phase 4) and visualizations or mapping (Phase 5). No analysis results exist yet.
-- **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts.
+- **Phase 4 (exploratory data analysis): complete** (Sections 4.1-4.5, finished 23 Dec 2026).
+  - The analysis is in `notebooks/02_exploratory_data_analysis.ipynb` (saved without outputs). Its numerical results are kept locally in the git-ignored `data/processed/analysis/`, and the method write-ups are in `reports/`.
+  - Final review: 281/281 checks passed across the five sections, the complete notebook runs from a scratch copy, and all analysis outputs are git-ignored.
+  - The considerations for statistical modelling are in `reports/eda_modeling_handoff.md`. They are for review before Phase 5 and are not final specifications.
+  - A pre-modelling review (23 Dec 2026, handoff §7) records the ED and basketball postseason investigations and the approved Phase 5 decisions.
+- **Not yet done:** Phases 5-8 (see the phase structure below).
+- **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; the audited correction of the basketball game classifications (data maintenance, before regular-season basketball sensitivity models).
+
+**Project phases**
+
+| Phase | Content |
+|---|---|
+| 4 | Exploratory Data Analysis |
+| 5 | Statistical Modeling (regression, fixed effects, formal inference) |
+| 6 | Data Visualization: static figures, an interactive geographic map and an integrated research dashboard (6.7 develop the integrated interactive dashboard; 6.8 dashboard testing, design refinement and usability validation) |
+| 7 | Research Report and Conclusions (7.6 prepare the executive summary) |
+| 8 | Publication and Professional Development |
+
+**Planned visualization scope (recorded 23 Dec 2026; not yet implemented).** The dashboard is planned to support school profiles, socioeconomic comparisons, longitudinal trends, sport comparisons and regression results, with interactive filters. Two versions will be kept distinct while redistribution permissions are unresolved: a **full local research version** (may read the restricted VDOE and athletic data; never committed or published) and a **publication-safe version** (public-domain NCES/SAIPE data, structural counts and approved aggregate results only).
