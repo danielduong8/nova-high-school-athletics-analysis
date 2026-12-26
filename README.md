@@ -52,6 +52,7 @@ data/processed/              Section 3 outputs, git-ignored (local only; see bel
   standardized/ cleaned/ features/ merged/   intermediate stages 3.2-3.5
   final/                     final analysis-ready datasets, schema, manifest, provenance (3.6)
 notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
+notebooks/02-04_*.ipynb       Phase 4 EDA, Phase 5 modelling, Phase 6 visualization (saved without outputs)
 scripts/                     01-08 collection, build and validation scripts
 reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
 visuals/                     (empty; later sections)
@@ -154,8 +155,15 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - The method write-ups are [`reports/simple_linear_regression.md`](reports/simple_linear_regression.md), [`reports/multiple_linear_regression.md`](reports/multiple_linear_regression.md), [`reports/fixed_effects_interactions.md`](reports/fixed_effects_interactions.md), [`reports/model_diagnostics_sensitivity.md`](reports/model_diagnostics_sensitivity.md) and [`reports/statistical_interpretation.md`](reports/statistical_interpretation.md). They describe methods only; numerical results are kept locally in the git-ignored `data/processed/modeling/`.
   - Section 5.5 re-verifies the 5.4 multiplicity, bootstrap and fractional-logit procedures; assigns every model to one of twelve roles; builds a master registry of estimates with estimand types, units and sample coverage; assesses the original hypotheses in their original wording; traces every interpretive claim to the registry; and documents nineteen limitations. Hypothesis assessments and other results stay in the git-ignored `data/processed/modeling/statistical_interpretation/` and are provisional associations, not causal findings.
   - The Phase 6 visualization requirements are in [`reports/statistical_visualization_handoff.md`](reports/statistical_visualization_handoff.md).
-- **Next:** Phase 6 (data visualization), starting with Section 6.1. Not yet started.
-- **Not yet done:** Phases 6-8 (see the phase structure below).
+- **Phase 6 (data visualization): in progress.**
+  - Section 6.1 (scatterplots and regression lines) is complete in `notebooks/04_data_visualization.ipynb` (saved without outputs). It draws economically disadvantaged share against overall win % by sport, using the validated Phase 5 models:
+    - the unadjusted line;
+    - the year-standardized year-fixed-effects prediction;
+    - the exploratory basketball quadratic, with its observed and supported ED ranges.
+  - Bands are school-clustered CR1 95% confidence intervals for the mean, computed from the full covariance matrix. The section also adds the handoff's academic-measures small multiples.
+  - Figures, figure-source tables, prediction grids and the figure manifest are kept locally in the git-ignored `data/processed/visualization/`. The method write-up is [`reports/scatterplots_regression_lines.md`](reports/scatterplots_regression_lines.md).
+- **Next:** Section 6.2, after separate approval.
+- **Not yet done:** Sections 6.2-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
