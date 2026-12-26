@@ -162,8 +162,15 @@ Keep the executed copy outside the repository, because its outputs contain restr
     - the exploratory basketball quadratic, with its observed and supported ED ranges.
   - Bands are school-clustered CR1 95% confidence intervals for the mean, computed from the full covariance matrix. The section also adds the handoff's academic-measures small multiples.
   - Figures, figure-source tables, prediction grids and the figure manifest are kept locally in the git-ignored `data/processed/visualization/`. The method write-up is [`reports/scatterplots_regression_lines.md`](reports/scatterplots_regression_lines.md).
-- **Next:** Section 6.2, after separate approval.
-- **Not yet done:** Sections 6.2-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.2 (group comparison bar charts) is complete in the same notebook. It draws mean overall win % by frozen Section 4.2 economically disadvantaged quartile for each sport and for both sports together:
+    - the cut points are regenerated at full precision and verified against every earlier assignment;
+    - the group means are team-season weighted; school- and game-weighted values are tabulated separately;
+    - the pointwise 95% intervals come from a school-clustered (CR1) intercept-and-quartile-indicator model;
+    - the descriptive contrasts are shown beside the year-adjusted Phase 5 `QRT_F1` contrasts;
+    - supplementary figures show the distribution behind each mean and the S1-S4 sensitivity scenarios.
+  - Figures and group-level tables stay in the git-ignored `data/processed/visualization/group_comparisons/`. The method write-up is [`reports/group_comparison_bar_charts.md`](reports/group_comparison_bar_charts.md).
+- **Next:** Section 6.3, after separate approval.
+- **Not yet done:** Sections 6.3-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
