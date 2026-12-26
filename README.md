@@ -147,7 +147,11 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - Final review: 281/281 checks passed across the five sections, the complete notebook runs from a scratch copy, and all analysis outputs are git-ignored.
   - The considerations for statistical modelling are in `reports/eda_modeling_handoff.md`. They are for review before Phase 5 and are not final specifications.
   - A pre-modelling review (23 Dec 2026, handoff §7) records the ED and basketball postseason investigations and the approved Phase 5 decisions.
-- **Not yet done:** Phases 5-8 (see the phase structure below).
+- **Phase 5 (statistical modelling): in progress.**
+  - Sections 5.1 (simple linear regression) and 5.2 (multiple linear regression) are complete. They are in `notebooks/03_statistical_modeling.ipynb` (saved without outputs).
+  - The method write-ups are [`reports/simple_linear_regression.md`](reports/simple_linear_regression.md) and [`reports/multiple_linear_regression.md`](reports/multiple_linear_regression.md). Numerical results are kept locally in the git-ignored `data/processed/modeling/`.
+  - Fixed-effects models (including the year-FE primary adjusted specification), diagnostics and sensitivity analyses follow in Sections 5.3-5.5.
+- **Not yet done:** the rest of Phase 5, and Phases 6-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; the audited correction of the basketball game classifications (data maintenance, before regular-season basketball sensitivity models).
 
 **Project phases**

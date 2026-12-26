@@ -4,7 +4,7 @@
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.1 (saved without outputs)
 **Local results:** `data/processed/modeling/simple_linear_regression/` (git-ignored)
 
-> **Confidentiality.** This report documents the methods, samples and validation. Coefficients, standard errors, p-values, confidence intervals, fit statistics and observation-level values are derived from VDOE and athletic data whose redistribution permission is unresolved, so they stay in the git-ignored output folder. As in the Phase 4 reports, results are described by **direction only**. Structural counts (rows, schools, years) are reported.
+> **Confidentiality.** This report documents the methods, samples and validation. Coefficients, standard errors, p-values, confidence intervals, fit statistics and observation-level values are derived from VDOE and athletic data whose redistribution permission is unresolved, so they stay in the git-ignored output folder. Since Section 5.2 (Dec 2026), the Phase 5 reports follow a stricter **method-only** rule while redistribution permission is unresolved: the directions and significance of the estimated associations are not reported either, only structural counts (rows, schools, years, degrees of freedom). This report was generalized to that rule; earlier commits contain its previous wording.
 
 ---
 
@@ -104,11 +104,11 @@ All **103 checks passed** (`validation_results.csv`):
 - **Effect-size scaling.** The scaled effects and their CIs are internally consistent.
 - **Reproducibility.** Every output is git-ignored. The notebook was executed from a scratch copy (`NOVA_PROJECT_ROOT`) twice from an empty output folder, and the outputs were byte-identical.
 
-## 7. Connection to Phase 4 and direction of results
+## 7. Connection to Phase 4
 
-- **Football.** The ED slope is **negative**, consistent with the stable negative direction found in Sections 4.2-4.5.
-- **Boys' basketball.** The ED slope is **negative**, consistent with the Phase 4 direction. Phase 4 found the basketball pattern nonmonotonic and the linear association weak and fragile. A straight line is therefore a limited summary, and a weak or non-significant linear slope is **not** evidence of no relationship. Section 5.3 compares linear and quadratic forms.
-- Significance, magnitudes, CIs and R² are recorded in the local tables. The two sports' slopes are **not** formally compared here. A difference in significance status would not show that the slopes differ; the formal test uses the combined ED × sport model in Section 5.3.
+- Directions, significance, magnitudes, CIs and R² for both sports are recorded in the local tables, together with their consistency with the Phase 4 descriptive findings (Sections 4.2-4.5). They are not reported here.
+- **Boys' basketball.** Phase 4 exploratory analysis indicated that a straight line may summarize the basketball ED pattern poorly. A weak or non-significant linear slope would therefore **not** be evidence of no relationship. Section 5.2 compares linear and quadratic forms (exploratory).
+- The two sports' slopes are **not** formally compared here. A difference in significance status would not show that the slopes differ; the formal test uses the combined ED × sport model in Section 5.3.
 
 ## 8. Interpretation guidance
 
@@ -122,7 +122,7 @@ All **103 checks passed** (`validation_results.csv`):
 
 - Unadjusted, pooled specification. There are no time or division controls, and between- and within-school variation are mixed.
 - The ED measure contains unresolved division-year reporting shifts (handoff §7.1). Flagged rows are retained, and their sensitivity is pending (Section 5.4).
-- The outcome is bounded (0-100) while OLS is not. Bounded-outcome models are planned for Section 5.3.
+- The outcome is bounded (0-100) while OLS is not. Bounded-outcome models, where justified, are planned for Section 5.4.
 - Win % is not independent across schools in the same district or schedule (shared games). This is documented and not modelled.
 - With 58-59 clusters, cluster-robust inference is adequate but not exact. A wild-cluster bootstrap may be used where p-values are near the threshold (Section 5.4).
 - Athletic records come from third-party compilations. TJ football is excluded from full-season outcomes, so the TJ-exclusion sensitivity changes only basketball.
@@ -133,9 +133,9 @@ All **103 checks passed** (`validation_results.csv`):
 - **5.3:**
   - division + year and division × year fixed effects;
   - a school fixed-effects contrast;
-  - linear versus quadratic ED for basketball;
-  - a combined model with an ED × sport interaction (the formal cross-sport test);
-  - bounded-outcome alternatives.
+  - linear versus quadratic ED for basketball with fixed effects (the pooled comparison moved to Section 5.2);
+  - a combined model with an ED × sport interaction (the formal cross-sport test).
+  - Bounded-outcome alternatives moved to Section 5.4.
 - **5.4:**
   - residual diagnostics, leverage and Cook's distance using `fitted_values_residuals.csv`;
   - ED-flag exclusion samples with coverage;
