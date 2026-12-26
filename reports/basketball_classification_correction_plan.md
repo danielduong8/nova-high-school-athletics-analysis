@@ -1,6 +1,8 @@
 # Basketball Game-Classification Correction: Plan (outstanding data-maintenance task)
 
 **Status:** planned, **not applied**. Recorded 23 Dec 2026, before Section 5.1. The final datasets in `data/processed/final/` are unchanged, and Section 5.1 uses them as they are.
+
+**Update (Section 5.4, 25 Dec 2026).** Steps 1-2 (verification of every candidate and of missing opposite sides) were carried out in `notebooks/03_statistical_modeling.ipynb`, Section 5.4.3. That section also built a separately versioned **analytical variant** (`data/processed/maintenance/bb_classification_v1/`, git-ignored) with a correction table, a field-level audit log and a list of the Phase 4 outputs that would differ. It is used only for the regular-season sensitivity models. A few team-seasons could not be verified from the existing evidence; they stay unresolved and are excluded from those models. Steps 3-9 (the override file, the rebuild of the master datasets and the Phase 4 re-run) have **not** been done and still require separate approval. The final datasets are unchanged.
 **Background:** `reports/eda_modeling_handoff.md` §7.3.
 **Local candidate list:** `data/processed/maintenance/basketball_game_classification_candidates.csv` (git-ignored, because it contains athletic facts from sources whose redistribution permission is unresolved). It was produced by a read-only scan.
 

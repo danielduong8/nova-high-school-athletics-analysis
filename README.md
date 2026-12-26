@@ -148,12 +148,13 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - The considerations for statistical modelling are in `reports/eda_modeling_handoff.md`. They are for review before Phase 5 and are not final specifications.
   - A pre-modelling review (23 Dec 2026, handoff §7) records the ED and basketball postseason investigations and the approved Phase 5 decisions.
 - **Phase 5 (statistical modelling): in progress.**
-  - Sections 5.1 (simple linear regression), 5.2 (multiple linear regression) and 5.3 (fixed effects, repeated school observations and sport interactions) are complete. They are in `notebooks/03_statistical_modeling.ipynb` (saved without outputs).
+  - Sections 5.1 (simple linear regression), 5.2 (multiple linear regression), 5.3 (fixed effects, repeated school observations and sport interactions) and 5.4 (model diagnostics and sensitivity analysis) are complete. They are in `notebooks/03_statistical_modeling.ipynb` (saved without outputs).
   - Section 5.3 adds year, division + year, division-by-year and school fixed effects, a within-between decomposition of ED, the basketball quadratic comparison with fixed effects, and the combined ED × sport interaction test on available and matched school-years.
-  - The method write-ups are [`reports/simple_linear_regression.md`](reports/simple_linear_regression.md), [`reports/multiple_linear_regression.md`](reports/multiple_linear_regression.md) and [`reports/fixed_effects_interactions.md`](reports/fixed_effects_interactions.md). They describe methods only; numerical results are kept locally in the git-ignored `data/processed/modeling/`.
-  - Diagnostics, influence and sensitivity analyses (including ED-flag exclusions, TJ exclusion and, after the audited classification correction, regular-season outcomes) follow in Section 5.4, and the synthesis in Section 5.5.
+  - Section 5.4 adds residual, heteroskedasticity, dependence and influence diagnostics, a seeded wild cluster bootstrap, whole-school deletion, TJ, ED-flag, enrollment, alternative-record and regular-season sensitivity, quadratic and frozen-quartile sensitivity, fractional logit models and pre-defined stability categories. It also builds an audited, separately versioned basketball game-classification variant (local only); the master datasets are unchanged.
+  - The method write-ups are [`reports/simple_linear_regression.md`](reports/simple_linear_regression.md), [`reports/multiple_linear_regression.md`](reports/multiple_linear_regression.md), [`reports/fixed_effects_interactions.md`](reports/fixed_effects_interactions.md) and [`reports/model_diagnostics_sensitivity.md`](reports/model_diagnostics_sensitivity.md). They describe methods only; numerical results are kept locally in the git-ignored `data/processed/modeling/`.
+  - The synthesis of the modelling results follows in Section 5.5.
 - **Not yet done:** the rest of Phase 5, and Phases 6-8 (see the phase structure below).
-- **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; the audited correction of the basketball game classifications (data maintenance, before regular-season basketball sensitivity models).
+- **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved).
 
 **Project phases**
 
