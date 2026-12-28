@@ -176,8 +176,16 @@ Keep the executed copy outside the repository, because its outputs contain restr
     - the Phase 5 common-sample predictor matrix is shown with the Section 5.2 variance inflation factors.
   - The Section 4.3 and 5.2 correlations are reproduced before plotting. Area-level variables are kept in a separate block, and no significance marks are added. A tidy long-format table, with recomputation for filtered subsets, is prepared for the dashboard.
   - Figures, matrices and tables stay in the git-ignored `data/processed/visualization/correlation_heatmaps/`. The method write-up is [`reports/correlation_heatmaps.md`](reports/correlation_heatmaps.md).
-- **Next:** Section 6.4, after separate approval.
-- **Not yet done:** Sections 6.4-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.4 (longitudinal trend visualizations) is complete in the same notebook. It draws the four academic years as annual lines:
+    - overall win % by sport, with the team-season, game-weighted and median conventions kept apart;
+    - the reported economically disadvantaged share on deduplicated school-years, with within-school changes;
+    - frozen Section 4.2 quartiles as time-varying groups and as fixed 2021-22 cohorts;
+    - division small multiples with reporting-shift years marked and the single-school division flagged;
+    - balanced-panel and S1-S4 sensitivity comparisons with their coverage.
+  - Annual coverage is reconciled with Sections 4.4, 5.3 and 5.4, and the Section 4.4 statistics are reproduced before plotting. No trend lines or inferential intervals are drawn, as the handoff specifies school counts instead. A tidy long-format table, with recomputation for filtered subsets, is prepared for the dashboard.
+  - Figures and tables stay in the git-ignored `data/processed/visualization/longitudinal_trends/`. The method write-up is [`reports/longitudinal_trend_visualizations.md`](reports/longitudinal_trend_visualizations.md).
+- **Next:** Section 6.5, after separate approval.
+- **Not yet done:** Sections 6.5-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
