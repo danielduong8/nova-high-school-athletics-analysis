@@ -169,8 +169,15 @@ Keep the executed copy outside the repository, because its outputs contain restr
     - the descriptive contrasts are shown beside the year-adjusted Phase 5 `QRT_F1` contrasts;
     - supplementary figures show the distribution behind each mean and the S1-S4 sensitivity scenarios.
   - Figures and group-level tables stay in the git-ignored `data/processed/visualization/group_comparisons/`. The method write-up is [`reports/group_comparison_bar_charts.md`](reports/group_comparison_bar_charts.md).
-- **Next:** Section 6.3, after separate approval.
-- **Not yet done:** Sections 6.3-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.3 (correlation heatmap) is complete in the same notebook. It draws Pearson correlation heatmaps of overall win % and the school-level socioeconomic, academic, demographic and institutional variables for each sport:
+    - pairwise team-season and school counts are shown in every sport heatmap;
+    - a cross-sport outcome summary sets Pearson and Spearman side by side on identical rows;
+    - the school-year predictor matrix counts each school-year once;
+    - the Phase 5 common-sample predictor matrix is shown with the Section 5.2 variance inflation factors.
+  - The Section 4.3 and 5.2 correlations are reproduced before plotting. Area-level variables are kept in a separate block, and no significance marks are added. A tidy long-format table, with recomputation for filtered subsets, is prepared for the dashboard.
+  - Figures, matrices and tables stay in the git-ignored `data/processed/visualization/correlation_heatmaps/`. The method write-up is [`reports/correlation_heatmaps.md`](reports/correlation_heatmaps.md).
+- **Next:** Section 6.4, after separate approval.
+- **Not yet done:** Sections 6.4-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
