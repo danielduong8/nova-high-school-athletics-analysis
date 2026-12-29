@@ -184,8 +184,15 @@ Keep the executed copy outside the repository, because its outputs contain restr
     - balanced-panel and S1-S4 sensitivity comparisons with their coverage.
   - Annual coverage is reconciled with Sections 4.4, 5.3 and 5.4, and the Section 4.4 statistics are reproduced before plotting. No trend lines or inferential intervals are drawn, as the handoff specifies school counts instead. A tidy long-format table, with recomputation for filtered subsets, is prepared for the dashboard.
   - Figures and tables stay in the git-ignored `data/processed/visualization/longitudinal_trends/`. The method write-up is [`reports/longitudinal_trend_visualizations.md`](reports/longitudinal_trend_visualizations.md).
-- **Next:** Section 6.5, after separate approval.
-- **Not yet done:** Sections 6.5-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.5 (regression coefficient plots) is complete in the same notebook. It draws the validated Phase 5 estimates as horizontal forest plots, read from the Section 5.5 master registry and the Section 5.4 sensitivity results (no new models or tests):
+    - the ED slope from baseline to adjusted models, available-case versus common-sample rows, and fixed-effect sets F0-F3;
+    - pooled, between-school and within-school estimates with their contrast, and the cross-sport difference from the stacked interaction model;
+    - the pre-specified sensitivity scenarios with same-row twins and the LOSO range, and a robustness tile matrix with both stability categories;
+    - basketball local derivatives at the approved ED points and fractional-logit effects on the win-% scale.
+  - ED slopes are shown per 10 points (estimate, standard error and interval scaled together) with pointwise 95% CR1 intervals. Bootstrap and Holm/BH p-values stay in the tooltip table for the seven-test family only; no stars are drawn. Control terms are tabulated, not plotted. A tidy coefficient table with stored-row filters is prepared for the dashboard.
+  - Figures and tables stay in the git-ignored `data/processed/visualization/regression_coefficients/`. The method write-up is [`reports/regression_coefficient_plots.md`](reports/regression_coefficient_plots.md).
+- **Next:** Section 6.6, after separate approval.
+- **Not yet done:** Sections 6.6-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
