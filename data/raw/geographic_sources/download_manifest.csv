@@ -1,0 +1,2 @@
+vintage,kind,role,url,local_path,bytes,sha256,retrieved_utc
+2024,"school district boundaries (unified), Virginia",primary,https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_51_unsd_500k.zip,data/raw/geographic_sources/2024/cb_2024_51_unsd_500k.zip,493570,056700357d252633095fd2244b502ff35ac7d46fdbbf0d4e7224162b45354df8,2026-12-29T06:39:45+00:00

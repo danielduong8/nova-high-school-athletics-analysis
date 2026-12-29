@@ -244,6 +244,10 @@ data/raw/athletic_sources/hatfield/pdf/
 data/raw/economic_sources/20*/
 # (public-domain Census files; re-download with scripts/08_collect_economic_data.py,
 #  verified against data/raw/economic_sources/download_manifest.csv)
+# Census cartographic boundary downloads (Section 6.6 division boundaries)
+data/raw/geographic_sources/20*/
+# (public-domain Census files; re-download with scripts/09_collect_geographic_boundaries.py,
+#  verified against data/raw/geographic_sources/download_manifest.csv)
 
 # ---------------------------------------------------------------------------
 # Datasets with UNRESOLVED redistribution permission (Section 2.6 audit)

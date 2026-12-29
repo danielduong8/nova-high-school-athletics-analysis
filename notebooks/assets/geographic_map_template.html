@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__PAGE_TITLE__</title>
+<!--
+  Section 6.6 interactive geographic map: template (notebooks/assets/geographic_map_template.html).
+  This file is method-only and holds no data. notebooks/04_data_visualization.ipynb (Section 6.6)
+  inserts the Plotly.js bundle and a JSON payload in place of the placeholders and writes the result
+  to the git-ignored data/processed/visualization/geographic_map/ folder. The page makes no network
+  request: Plotly.js is inlined, there is no tile basemap and no web font.
+  Every value, colour, size, label and tooltip is computed in Python. This script only selects
+  precomputed arrays for the chosen sport, season and measure and lays them out, so the Python
+  renderer (build_map_figure) and this page draw the same traces (checked in Section 6.6.10).
+-->
+<style>
+  :root { --text:#1F2933; --muted:#52606D; --line:#CBD2D9; --panel:#F8FAFC; --accent:#147D80; --fb:#17365D; --bb:#C56B26; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; color:var(--text); background:#fff; font-size:15px; line-height:1.45; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 16px 20px 28px; }
+  .banner { background:#FFF7E6; border:1px solid #E8C77A; padding:6px 10px; font-size:13px; margin-bottom:10px; }
+  h1 { font-size: 22px; margin: 4px 0 4px; }
+  .subtitle { margin: 0 0 12px; color: var(--muted); max-width: 1100px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; padding:10px 12px; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+  .control { display:flex; flex-direction:column; min-width: 150px; }
+  .control label, .control .lbl { font-size:13px; font-weight:bold; margin-bottom:3px; }
+  select, input[type=search], button { font: inherit; font-size:14px; padding:5px 8px; border:1px solid #9AA5B1; border-radius:4px; background:#fff; color:var(--text); }
+  button { cursor:pointer; }
+  select:focus, input:focus, button:focus, summary:focus { outline: 3px solid #F2B84B; outline-offset: 1px; }
+  .sportbtns { display:flex; gap:6px; }
+  .sportbtns button[aria-pressed=true] { color:#fff; border-color:transparent; }
+  .sportbtns button[data-sport=football][aria-pressed=true] { background: var(--fb); }
+  .sportbtns button[data-sport=boys_basketball][aria-pressed=true] { background: var(--bb); }
+  .sportbtns .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  #status { margin: 10px 0 6px; font-size:14px; padding:6px 10px; border-left:4px solid var(--accent); background:#F1F8F8; }
+  .layout { display:grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items:start; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+  #map { width:100%; height: 720px; border:1px solid var(--line); border-radius:6px; }
+  .panel { border:1px solid var(--line); border-radius:6px; padding:10px 14px; background:#fff; margin-bottom:12px; }
+  .panel h2 { font-size:17px; margin:2px 0 8px; }
+  .panel h3 { font-size:15px; margin:12px 0 4px; }
+  .badge { display:inline-block; font-size:12px; font-weight:bold; padding:1px 7px; border-radius:10px; border:1px solid #9AA5B1; background:#fff; margin-right:4px; }
+  .badge.area { background:#EEF1F4; border-style:dashed; }
+  dl.kv { display:grid; grid-template-columns: 52% 48%; gap:3px 10px; margin:4px 0; font-size:14px; }
+  dl.kv dt { color: var(--muted); }
+  dl.kv dd { margin:0; font-weight:bold; }
+  .note { font-size:13px; color: var(--muted); font-weight:normal; }
+  .flagnote { font-weight:normal; }
+  .flagnote { font-size:13px; color:#7A3E00; }
+  .missing { font-weight:normal; font-style:italic; color:#52606D; }
+  table { border-collapse: collapse; width:100%; font-size:13.5px; }
+  th, td { border-bottom:1px solid #E5E7EB; padding:4px 6px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .sizelegend svg { display:block; }
+  .notes ol { margin:6px 0 0 18px; padding:0; }
+  .notes li { margin-bottom:3px; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  .cmp th:first-child { width: 34%; }
+  footer { margin-top:16px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner" id="banner" role="note"></div>
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
+    <div class="control">
+      <span class="lbl" id="sport-label">Sport</span>
+      <div class="sportbtns" role="group" aria-labelledby="sport-label" id="sport-buttons"></div>
+    </div>
+    <div class="control"><label for="sel-year">Season</label><select id="sel-year"></select></div>
+    <div class="control" style="min-width:300px"><label for="sel-metric">Measure shown by colour</label><select id="sel-metric"></select></div>
+    <div class="control"><label for="sel-size">Marker size</label><select id="sel-size"></select></div>
+    <div class="control"><label for="sel-division">School division</label><select id="sel-division"></select></div>
+    <div class="control" style="min-width:260px">
+      <label for="search">Find a school</label>
+      <input type="search" id="search" list="school-list" autocomplete="off" placeholder="Type a school name, then Enter">
+      <datalist id="school-list"></datalist>
+    </div>
+    <div class="control"><span class="lbl">&nbsp;</span><button type="button" id="btn-clear">Clear selection</button></div>
+  </form>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div class="layout">
+    <div>
+      <div id="map" role="img" aria-label="Map of the study high schools. A table view with the same values is below the map."></div>
+      <section class="panel notes" aria-labelledby="notes-h">
+        <h2 id="notes-h">How to read this map</h2>
+        <ol id="notes"></ol>
+      </section>
+      <details class="panel" id="table-panel">
+        <summary><strong>Table view of the map</strong> (the schools and values currently shown, in alphabetical order within each division)</summary>
+        <div id="table-wrap"></div>
+      </details>
+    </div>
+    <aside>
+      <section class="panel" aria-labelledby="measure-h">
+        <h2 id="measure-h">About this measure</h2>
+        <div id="measure-info"></div>
+        <div id="size-info" class="sizelegend"></div>
+      </section>
+      <section class="panel" aria-labelledby="profile-h">
+        <h2 id="profile-h">School profile</h2>
+        <div id="profile" aria-live="polite"><p class="note">Click a school on the map, find it by name above, or use the table view to open its profile.</p></div>
+      </section>
+      <section class="panel" aria-labelledby="compare-h">
+        <h2 id="compare-h">Compare two schools</h2>
+        <div class="control" style="margin-bottom:6px"><label for="sel-cmp-a">School A</label><select id="sel-cmp-a"></select></div>
+        <div class="control" style="margin-bottom:6px"><label for="sel-cmp-b">School B</label><select id="sel-cmp-b"></select></div>
+        <div id="compare" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+  <footer id="footer"></footer>
+</div>
+
+<script>__PLOTLY_JS__</script>
+<script id="map-data" type="application/json">__MAP_PAYLOAD__</script>
+<script>
+"use strict";
+const P = JSON.parse(document.getElementById("map-data").textContent);
+const N = P.schools.length;
+const MET = Object.fromEntries(P.metrics.map(m => [m.id, m]));
+const SCHOOL_INDEX = Object.fromEntries(P.schools.map((s, i) => [s.id, i]));
+const STATE = Object.assign({}, P.default_state, {selected: null, compare: [null, null]});
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+// ---------- data selection (mirrors Python select_layer / size_array) ----------
+function layerKey(m, sport) { return m.sport_dependent ? sport : "all"; }
+function selectLayer(st) { const m = MET[st.metric]; return P.layers[m.id][layerKey(m, st.sport)][st.year]; }
+function inDivision(st, i) { return st.division === "all" || P.schools[i].division === st.division; }
+function sizeArray(st) {
+  if (st.size === "none") return new Array(N).fill(P.sizes.none_px);
+  return P.sizes.metrics[st.size].px[st.year].map(v => v === null ? P.sizes.none_px : v);
+}
+function idxWhere(pred) { const out = []; for (let i = 0; i < N; i++) if (pred(i)) out.push(i); return out; }
+function pick(arr, idx) { return idx.map(i => arr[i]); }
+
+// ---------- figure (mirrors Python build_map_figure) ----------
+function buildFigure(st) {
+  const m = MET[st.metric], L = selectLayer(st), S = P.style;
+  const size = sizeArray(st);
+  const ids = P.schools.map(s => s.id);
+  const traces = [];
+  // 1. division polygons (area measures colour the polygon; school measures leave it neutral)
+  for (const poly of P.polygons.study) {
+    const faded = !(st.division === "all" || st.division === poly.division);
+    let fill = S.division_fill, hover = "skip", text = null;
+    if (m.is_area) {
+      const a = P.area[m.id][st.year][poly.division];
+      fill = a.c === null ? S.division_fill : a.c;
+      hover = "text"; text = a.h;
+    }
+    traces.push({type: "scatter", mode: "lines", name: poly.name, x: poly.x, y: poly.y, fill: "toself", fillcolor: fill,
+                 line: {color: S.division_line, width: 1.6}, opacity: faded ? S.faded_opacity : 1, hoverinfo: hover, hoveron: "fills",
+                 text: text, showlegend: false, legendgroup: "divisions"});
+  }
+  for (const poly of P.polygons.context) {
+    traces.push({type: "scatter", mode: "lines", name: poly.name, x: poly.x, y: poly.y, fill: "toself", fillcolor: S.context_fill,
+                 line: {color: S.context_line, width: 1, dash: "dot"}, hoverinfo: "text", hoveron: "fills", text: poly.h,
+                 showlegend: false, legendgroup: "context"});
+  }
+  // division names for the large divisions sit in a text trace under the markers, so a name never hides a school
+  {
+    const T = P.division_labels.text;
+    traces.push({type: "scatter", mode: "text", name: "division names", x: T.x, y: T.y, text: T.text, hoverinfo: "skip", showlegend: false,
+                 textfont: {size: 13, shadow: S.label_halo, color: T.division.map(d => (st.division === "all" || st.division === d) ? S.text : S.faded_text)}});
+  }
+  const base = idx => ({type: "scatter", mode: "markers", x: pick(P.schools.map(s => s.lon), idx), y: pick(P.schools.map(s => s.lat), idx),
+                        customdata: pick(ids, idx), hoverinfo: "text", hovertext: pick(L.h, idx)});
+  // 2. school markers
+  if (m.is_area) {
+    const idx = idxWhere(i => inDivision(st, i));
+    traces.push(Object.assign(base(idx), {name: S.area_school_marker_name, legendrank: 1,
+      marker: {symbol: "circle", color: S.neutral, size: pick(size, idx), line: {color: "#FFFFFF", width: 1}}}));
+  } else if (m.kind === "continuous") {
+    const idx = idxWhere(i => inDivision(st, i) && L.v[i] !== null);
+    if (idx.length) traces.push(Object.assign(base(idx), {name: S.value_marker_name, legendrank: 1,
+      marker: {symbol: "circle", color: pick(L.c, idx), size: pick(size, idx), line: {color: S.marker_outline, width: 1}}}));
+  } else {
+    for (const cat of m.categories) {
+      const idx = idxWhere(i => inDivision(st, i) && L.k[i] === cat.key);
+      if (idx.length) traces.push(Object.assign(base(idx), {name: cat.label, legendrank: 1 + m.categories.indexOf(cat),
+        marker: {symbol: "circle", color: cat.color, size: pick(size, idx), line: {color: S.marker_outline, width: 1}}}));
+    }
+  }
+  // colour scale for continuous measures (an invisible trace that only carries the colour bar)
+  if (m.kind === "continuous") {
+    traces.push({type: "scatter", mode: "markers", x: [null], y: [null], name: "colour scale", showlegend: false, hoverinfo: "skip",
+      marker: {color: [m.domain[0]], colorscale: m.colorscale, cmin: m.domain[0], cmax: m.domain[1], showscale: true,
+               colorbar: {title: {text: m.colorbar_title + "<br>\u00a0", side: "top", font: {size: 13}}, tickvals: m.ticks, ticktext: m.ticktext,
+                          len: 0.4, thickness: 14, x: 0.99, xanchor: "right", y: 0.99, yanchor: "top", outlinewidth: 0, tickfont: {size: 12}}}});
+  }
+  // 3. no value for this selection (never drawn as a colour on the scale)
+  if (!m.is_area) {
+    const idx = idxWhere(i => inDivision(st, i) && L.v[i] === null);
+    if (idx.length) traces.push(Object.assign(base(idx), {name: S.missing_marker_name, legendrank: 90,
+      marker: {symbol: S.missing_symbol, color: S.missing_color, size: pick(size, idx).map(v => Math.max(v, S.missing_min_px)),
+               line: {color: S.missing_color, width: 1.6}}}));
+  }
+  // 4. flagged values: a dark ring around the marker
+  {
+    const idx = idxWhere(i => inDivision(st, i) && L.f[i] !== null);
+    if (idx.length) traces.push(Object.assign(base(idx), {name: m.flag_legend, legendrank: 95,
+      marker: {symbol: "circle-open", color: S.flag_color, size: pick(size, idx).map(v => v + S.flag_ring_extra_px),
+               line: {color: S.flag_color, width: 2.2}}}));
+  }
+  // 4b. schools outside the division filter: one grey trace, so no colour of the selected measure is altered or hidden behind fading
+  if (st.division !== "all") {
+    const idx = idxWhere(i => !inDivision(st, i));
+    traces.push(Object.assign(base(idx), {name: S.other_marker_name, legendrank: 97,
+      marker: {symbol: "circle", color: S.other_color, size: pick(size, idx), line: {color: "#FFFFFF", width: 1}}}));
+  }
+  // 5. selected and compared schools
+  const chosen = [];
+  if (st.selected !== null) chosen.push([st.selected, ""]);
+  st.compare.forEach((c, j) => { if (c !== null) chosen.push([c, j === 0 ? "A" : "B"]); });
+  const annotations = P.division_labels.annotations.map(d => Object.assign({}, d.annotation, {opacity: (st.division === "all" || st.division === d.division) ? 1 : S.faded_opacity}));
+  const tagsBy = new Map();                      // school index -> tags, in first-chosen order
+  for (const [id, tag] of chosen) {
+    const i = SCHOOL_INDEX[id];
+    if (!tagsBy.has(i)) tagsBy.set(i, []);
+    if (tag) tagsBy.get(i).push(tag);
+  }
+  const selIdx = Array.from(tagsBy.keys());
+  for (const i of selIdx) {
+    const tags = tagsBy.get(i);
+    annotations.push({x: P.schools[i].lon, y: P.schools[i].lat, text: (tags.length ? tags.join(" & ") + ": " : "") + P.schools[i].display,
+      showarrow: true, arrowhead: 0, arrowwidth: 1.4, arrowcolor: S.selection_color, ax: 0, ay: -34, bgcolor: "rgba(255,255,255,0.92)",
+      bordercolor: S.selection_color, borderwidth: 1, borderpad: 3, font: {size: 13, color: S.text}});
+  }
+  if (selIdx.length) traces.push(Object.assign(base(selIdx), {name: S.selection_marker_name, legendrank: 99, hoverinfo: "skip",
+    marker: {symbol: "circle-open", color: S.selection_color, size: pick(size, selIdx).map(v => v + S.selection_ring_extra_px), line: {color: S.selection_color, width: 3}}}));
+  const view = st.division === "all" ? P.view.all : P.view.divisions[st.division];
+  const layout = {
+    uirevision: "view:" + st.division,       // a new division resets pan and zoom to that division; other changes keep the reader's view
+    margin: {l: 8, r: 8, t: 8, b: 74}, paper_bgcolor: "#FFFFFF", plot_bgcolor: S.water_or_outside,
+    xaxis: {range: view.x.slice(), visible: false, scaleanchor: "y", scaleratio: P.view.scaleratio, constrain: "domain", fixedrange: false},
+    yaxis: {range: view.y.slice(), visible: false, constrain: "domain", fixedrange: false},
+    showlegend: true, legend: {orientation: "h", x: 0, xanchor: "left", y: -0.01, yanchor: "top", bgcolor: "rgba(255,255,255,0.9)",
+      bordercolor: S.division_line, borderwidth: 1, font: {size: 13}, traceorder: "normal", itemclick: false, itemdoubleclick: false},
+    hoverlabel: {bgcolor: "#FFFFFF", bordercolor: S.text, font: {size: 13, color: S.text}, align: "left"},
+    hovermode: "closest", dragmode: "pan", font: {family: "DejaVu Sans, Segoe UI, Arial, sans-serif", color: S.text},
+    shapes: P.scalebars[st.division].shapes, annotations: annotations.concat(P.scalebars[st.division].annotations),
+  };
+  return {data: traces, layout: layout};
+}
+
+// ---------- text panels ----------
+function fmtCell(L, i) {
+  if (L.v[i] === null) return '<span class="missing">' + esc(L.r[i]) + "</span>";
+  return esc(L.t[i]) + (L.f[i] !== null ? ' <span class="flagnote">(flagged: ' + esc(L.f[i]) + ")</span>" : "");
+}
+function renderStatus(st) {
+  const m = MET[st.metric], L = selectLayer(st);
+  const shown = idxWhere(i => inDivision(st, i));
+  const withV = shown.filter(i => L.v[i] !== null).length, flagged = shown.filter(i => L.f[i] !== null).length;
+  const where = st.division === "all" ? "all " + P.divisions.length + " divisions" : st.division;
+  let txt = "Showing " + shown.length + " of " + N + " schools (" + where + "), " + P.year_labels[st.year];
+  txt += m.sport_dependent ? ", " + P.sport_labels[st.sport] + ". " : " (this measure is the same for both sports). ";
+  if (m.is_area) txt += "Area measure: each shaded division carries one value for the whole area; schools are shown as locations only.";
+  else if (withV === 0) txt += "No school shown has a value for this selection; the markers mark locations only.";
+  else txt += withV + " with a value, " + (shown.length - withV) + " without a value" + (flagged ? ", " + flagged + " flagged" : "") + ".";
+  if (STATE._message) txt += " " + STATE._message;
+  $("status").textContent = txt;
+}
+function renderMeasure(st) {
+  const m = MET[st.metric];
+  let h = '<p><span class="badge' + (m.is_area ? " area" : "") + '">' + esc(m.level_label) + "</span>" +
+          (m.sport_dependent ? '<span class="badge">' + esc(P.sport_labels[st.sport]) + "</span>" : "") + "</p>";
+  h += "<p><strong>" + esc(m.label) + "</strong></p><p>" + esc(m.description) + "</p>";
+  h += '<p class="note">Unit: ' + esc(m.unit_text) + ". " + esc(m.scale_note) + "</p>";
+  h += '<p class="note">Source: ' + esc(m.source) + "</p>";
+  if (m.flag_legend) h += '<p class="note">Dark ring: ' + esc(m.flag_explanation) + "</p>";
+  $("measure-info").innerHTML = h;
+  if (st.size === "none") { $("size-info").innerHTML = '<p class="note">All markers have the same size.</p>'; return; }
+  const z = P.sizes.metrics[st.size];
+  let svg = '<p class="note"><strong>Marker size:</strong> ' + esc(z.label) + ". " + esc(z.note) + '</p><svg width="400" height="' + (z.legend_height) + '" role="img" aria-label="' + esc(z.aria) + '">';
+  for (const r of z.legend) svg += '<circle cx="' + r.cx + '" cy="' + r.cy + '" r="' + (r.px / 2) + '" fill="none" stroke="#1F2933" stroke-width="1"/><text x="' + r.cx + '" y="' + (r.ty) + '" font-size="12" text-anchor="middle" fill="#1F2933">' + esc(r.label) + "</text>";
+  $("size-info").innerHTML = svg + "</svg>";
+}
+function dl(rows) {
+  return '<dl class="kv">' + rows.map(r => "<dt>" + esc(r.label) + "</dt><dd>" + (r.missing ? '<span class="missing">' + esc(r.value) + "</span>" : esc(r.value)) +
+    (r.note ? '<div class="' + (r.flag ? "flagnote" : "note") + '">' + esc(r.note) + "</div>" : "") + "</dd>").join("") + "</dl>";
+}
+function renderProfile(st) {
+  const box = $("profile");
+  if (st.selected === null) { box.innerHTML = '<p class="note">Click a school on the map, find it by name above, or use the table view to open its profile.</p>'; return; }
+  const pr = P.profiles[st.selected], y = pr.years[st.year];
+  let h = "<h3 style='margin-top:0'>" + esc(pr.header.display) + "</h3>" + dl(pr.header.rows);
+  h += pr.header.notes.map(n => '<p class="note">' + esc(n) + "</p>").join("");
+  h += "<h3>School measures, " + esc(P.year_labels[st.year]) + "</h3>" + dl(y.school);
+  for (const sp of P.sports) {
+    if (!y.teams[sp]) continue;
+    h += '<h3><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + P.sport_colors[sp] + '"></span> ' +
+         esc(P.sport_labels[sp]) + ", " + esc(P.year_labels[st.year]) + "</h3>" + dl(y.teams[sp]);
+  }
+  if (y.area.length) h += '<h3>Area measures ‡ <span class="badge area">same value for every school in the area</span></h3>' + dl(y.area);
+  if (pr.history) {
+    h += "<h3>All four seasons</h3><table><thead><tr><th>Measure</th>" + pr.history.columns.map(c => '<th class="num">' + esc(c) + "</th>").join("") + "</tr></thead><tbody>";
+    for (const r of pr.history.rows) h += "<tr><td>" + esc(r.label) + "</td>" + r.values.map(v => '<td class="num">' + esc(v) + "</td>").join("") + "</tr>";
+    h += "</tbody></table>";
+  }
+  box.innerHTML = h;
+}
+function renderCompare(st) {
+  const [a, b] = st.compare;
+  if (a === null || b === null) { $("compare").innerHTML = '<p class="note">Choose two schools to see their values side by side for ' + esc(P.year_labels[st.year]) + ' and the selected sport. Side-by-side values are descriptions, not a statistical comparison.</p>'; return; }
+  const ia = SCHOOL_INDEX[a], ib = SCHOOL_INDEX[b];
+  let h = '<table class="cmp"><thead><tr><th>Measure (' + esc(P.year_labels[st.year]) + ")</th><th>A: " + esc(P.schools[ia].display) + "</th><th>B: " + esc(P.schools[ib].display) + "</th></tr></thead><tbody>";
+  for (const m of P.metrics) {
+    const L = P.layers[m.id][layerKey(m, st.sport)][st.year];
+    const lab = m.short + (m.sport_dependent ? " (" + P.sport_labels[st.sport] + ")" : "") + (m.is_area ? " ‡" : "");
+    h += "<tr><td>" + esc(lab) + "</td><td>" + fmtCell(L, ia) + "</td><td>" + fmtCell(L, ib) + "</td></tr>";
+  }
+  h += '</tbody></table><p class="note">‡ Area value: one number for the whole county or school district, not measured for the school. Values are shown side by side only; no difference is tested.</p>';
+  $("compare").innerHTML = h;
+}
+function renderTable(st) {
+  const m = MET[st.metric], L = selectLayer(st);
+  const order = P.table_order.filter(i => inDivision(st, i));
+  let h = "<table><caption class='sr-only'>" + esc(m.label) + ", " + esc(P.year_labels[st.year]) + "</caption><thead><tr><th>School</th><th>Division</th><th>" +
+          esc(m.short) + (m.is_area ? " ‡" : "") + "</th><th>Profile</th></tr></thead><tbody>";
+  for (const i of order) h += "<tr><td>" + esc(P.schools[i].display) + "</td><td>" + esc(P.schools[i].division) + "</td><td>" + fmtCell(L, i) +
+                              '</td><td><button type="button" data-profile="' + esc(P.schools[i].id) + '">Open</button></td></tr>';
+  $("table-wrap").innerHTML = h + "</tbody></table>";
+}
+
+// ---------- state and controls ----------
+function writeHash(st) {
+  const q = new URLSearchParams({metric: st.metric, sport: st.sport, year: st.year, size: st.size, division: st.division});
+  if (st.selected) q.set("school", st.selected);
+  if (st.compare[0] || st.compare[1]) q.set("compare", (st.compare[0] || "") + "," + (st.compare[1] || ""));
+  history.replaceState(null, "", "#" + q.toString());
+}
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const ok = (k, allowed) => q.has(k) && allowed.includes(q.get(k));
+  if (ok("metric", P.metrics.map(m => m.id))) STATE.metric = q.get("metric");
+  if (ok("sport", P.sports)) STATE.sport = q.get("sport");
+  if (ok("year", P.years)) STATE.year = q.get("year");
+  if (ok("size", Object.keys(P.sizes.metrics).concat(["none"]))) STATE.size = q.get("size");
+  if (ok("division", ["all"].concat(P.divisions.map(d => d.name)))) STATE.division = q.get("division");
+  if (q.has("school") && q.get("school") in SCHOOL_INDEX) STATE.selected = q.get("school");
+  if (q.has("compare")) { const c = q.get("compare").split(","); STATE.compare = [0, 1].map(j => (c[j] && c[j] in SCHOOL_INDEX) ? c[j] : null); }
+}
+function syncControls(st) {
+  $("sel-year").value = st.year; $("sel-metric").value = st.metric; $("sel-size").value = st.size; $("sel-division").value = st.division;
+  document.querySelectorAll("#sport-buttons button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sport === st.sport)));
+  $("sel-cmp-a").value = st.compare[0] || ""; $("sel-cmp-b").value = st.compare[1] || "";
+}
+let RENDERS = 0, LAST_VIEW = null;
+function onMapClick(ev) {
+  const pt = ev.points && ev.points[0];
+  if (pt && pt.customdata && pt.customdata in SCHOOL_INDEX) selectSchool(pt.customdata, "map");
+}
+function render() {
+  const fig = buildFigure(STATE);
+  syncControls(STATE);
+  renderStatus(STATE); renderMeasure(STATE); renderProfile(STATE); renderCompare(STATE); renderTable(STATE);
+  writeHash(STATE);
+  STATE._message = "";
+  RENDERS += 1;
+  // A new division view is drawn afresh: Plotly.react does not reliably re-apply axis ranges under the fixed aspect ratio
+  // (scaleanchor). Every other change uses react, which keeps the reader's own pan and zoom (same uirevision).
+  if (STATE.division !== LAST_VIEW) {
+    LAST_VIEW = STATE.division;
+    return Plotly.newPlot("map", fig.data, fig.layout, P.plotly_config).then(gd => {
+      if (gd.removeAllListeners) gd.removeAllListeners("plotly_click");
+      gd.on("plotly_click", onMapClick);
+      return gd;
+    });
+  }
+  return Plotly.react("map", fig.data, fig.layout, P.plotly_config);
+}
+function setState(patch) { Object.assign(STATE, patch); return render(); }
+function selectSchool(id, origin) {
+  const i = SCHOOL_INDEX[id];
+  const patch = {selected: id};
+  if (STATE.division !== "all" && P.schools[i].division !== STATE.division) {
+    patch.division = "all";
+    STATE._message = P.schools[i].display + " is in " + P.schools[i].division + ", so the division filter was reset to all divisions.";
+  }
+  return setState(patch);
+}
+function findSchools(text) {
+  const t = text.trim().toLowerCase();
+  if (!t) return [];
+  const exact = P.schools.filter(s => s.search_label.toLowerCase() === t || s.display.toLowerCase() === t);
+  if (exact.length) return exact;
+  return P.schools.filter(s => s.search_label.toLowerCase().includes(t));
+}
+function runSearch() {
+  const hits = findSchools($("search").value);
+  if (hits.length === 1) return selectSchool(hits[0].id, "search");
+  STATE._message = hits.length === 0 ? 'No school matches "' + $("search").value.trim() + '".' :
+                   hits.length + " schools match; choose one from the list: " + hits.map(s => s.display).join("; ") + ".";
+  return render();
+}
+function setup() {
+  $("banner").textContent = P.meta.banner;
+  $("title").textContent = P.meta.title; $("subtitle").textContent = P.meta.subtitle;
+  document.title = P.meta.title;
+  $("footer").textContent = P.meta.footer;
+  $("notes").innerHTML = P.meta.notes.map(n => "<li>" + esc(n) + "</li>").join("");
+  for (const sp of P.sports) {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.sport = sp;
+    b.innerHTML = '<span class="dot" style="background:' + P.sport_colors[sp] + '"></span>' + esc(P.sport_labels[sp]);
+    b.addEventListener("click", () => setState({sport: sp}));
+    $("sport-buttons").appendChild(b);
+  }
+  P.years.forEach(y => $("sel-year").add(new Option(P.year_labels[y], y)));
+  const groups = {};
+  for (const m of P.metrics) {
+    if (!groups[m.group]) { groups[m.group] = document.createElement("optgroup"); groups[m.group].label = m.group; $("sel-metric").appendChild(groups[m.group]); }
+    groups[m.group].appendChild(new Option(m.label + (m.is_area ? " ‡" : ""), m.id));
+  }
+  $("sel-size").add(new Option("Same size for every school", "none"));
+  for (const [k, z] of Object.entries(P.sizes.metrics)) $("sel-size").add(new Option(z.option, k));
+  $("sel-division").add(new Option("All five divisions", "all"));
+  P.divisions.forEach(d => $("sel-division").add(new Option(d.name + " (" + d.n_schools + " schools)", d.name)));
+  for (const s of P.table_order.map(i => P.schools[i])) {
+    const o = document.createElement("option"); o.value = s.search_label; $("school-list").appendChild(o);
+  }
+  for (const id of ["sel-cmp-a", "sel-cmp-b"]) {
+    $(id).add(new Option("(choose a school)", ""));
+    P.table_order.forEach(i => $(id).add(new Option(P.schools[i].display, P.schools[i].id)));
+  }
+  $("sel-year").addEventListener("change", e => setState({year: e.target.value}));
+  $("sel-metric").addEventListener("change", e => setState({metric: e.target.value}));
+  $("sel-size").addEventListener("change", e => setState({size: e.target.value}));
+  $("sel-division").addEventListener("change", e => setState({division: e.target.value}));
+  $("sel-cmp-a").addEventListener("change", e => setState({compare: [e.target.value || null, STATE.compare[1]]}));
+  $("sel-cmp-b").addEventListener("change", e => setState({compare: [STATE.compare[0], e.target.value || null]}));
+  $("search").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runSearch(); } });
+  $("search").addEventListener("change", () => { if (findSchools($("search").value).length === 1) runSearch(); });
+  $("btn-clear").addEventListener("click", () => { $("search").value = ""; setState({selected: null, compare: [null, null]}); });
+  $("table-wrap").addEventListener("click", e => { const b = e.target.closest("button[data-profile]"); if (b) selectSchool(b.dataset.profile, "table"); });
+  readHash();
+  return render();
+}
+window.NOVA_MAP = {payload: P, state: STATE, buildFigure, setState, selectSchool, findSchools, runSearch, renders: () => RENDERS, ready: setup()};
+</script>
+</body>
+</html>

@@ -26,6 +26,7 @@ How are socioeconomic conditions, school demographics and academic performance a
 | Enrollment, economically disadvantaged counts, graduation rates, SOL results | Virginia Department of Education (download provenance still to be recorded) | `data/raw/school_*.csv`, `school_enrollment.xlsx` |
 | School directory, IDs, race/ethnicity, coordinates | NCES Common Core of Data (ELSI) | `data/raw/school_directory.xls` |
 | County income and poverty; school-district poverty | U.S. Census Bureau SAIPE | `data/raw/county_economic_indicators.csv`, `district_economic_indicators.csv` |
+| School-division boundaries (map only; not attendance zones) | U.S. Census Bureau cartographic boundary file, 2024, Virginia unified school districts (public domain) | `data/raw/geographic_sources/2024/cb_2024_51_unsd_500k.zip` (git-ignored; re-download with script 09) |
 
 The full documentation:
 - [`reports/data_sources.md`](reports/data_sources.md): master source documentation.
@@ -48,12 +49,14 @@ To rebuild them, use the download instructions in `reports/data_sources.md` §2.
 data/raw/                    primary datasets (raw, unmodified)
   athletic_sources/          eligible-school frame, manual records, parsed tables, manifests
   economic_sources/          Census download manifest; bls_cpi_u/ CPI-U reference data (Section 3.4)
+  geographic_sources/        Census boundary download manifest (Section 6.6; the zip itself is git-ignored)
 data/processed/              Section 3 outputs, git-ignored (local only; see below)
   standardized/ cleaned/ features/ merged/   intermediate stages 3.2-3.5
   final/                     final analysis-ready datasets, schema, manifest, provenance (3.6)
 notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
 notebooks/02-04_*.ipynb       Phase 4 EDA, Phase 5 modelling, Phase 6 visualization (saved without outputs)
-scripts/                     01-08 collection, build and validation scripts
+notebooks/assets/             data-free map page template and browser test harness (Section 6.6)
+scripts/                     01-09 collection, build and validation scripts
 reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
 visuals/                     (empty; later sections)
 ```
@@ -73,6 +76,7 @@ python 07_parse_hatfield_football.py
 python 04_build_athletic_dataset.py      # needs the hand-transcribed standings and manual/ files
 python 05_validate_athletic_dataset.py
 python 08_collect_economic_data.py       # independent; optional `pip install xlrd` adds one cross-check
+python 09_collect_geographic_boundaries.py   # independent; Census school-division boundaries for the Section 6.6 map
 ```
 
 Some steps cannot be reproduced by script:
@@ -192,8 +196,15 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - ED slopes are shown per 10 points (estimate, standard error and interval scaled together) with pointwise 95% CR1 intervals. Bootstrap and Holm/BH p-values stay in the tooltip table for the seven-test family only; no stars are drawn. Control terms are tabulated, not plotted. A tidy coefficient table with stored-row filters is prepared for the dashboard.
   - Figures and tables stay in the git-ignored `data/processed/visualization/regression_coefficients/`. The method write-up is [`reports/regression_coefficient_plots.md`](reports/regression_coefficient_plots.md).
   - Accessibility revision of Sections 6.1-6.4: the 24 figures were revised for readers without statistical training, matching the Section 6.5 revision. Titles are questions, abbreviations and codes are written out, and legends and notes are in plain language. Wording, fonts and layout changed; every plotted value is unchanged. The reusable Phase 6 standard, which also applies to Sections 6.6-6.8, is [`reports/visualization_accessibility_standard.md`](reports/visualization_accessibility_standard.md).
-- **Next:** Section 6.6, after separate approval.
-- **Not yet done:** Sections 6.6-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.6 (interactive geographic map) is complete in the same notebook. It places the 59 schools at their verified NCES coordinates inside the five division boundaries from the public Census 2024 cartographic boundary file (script 09; no coordinate or boundary is invented):
+    - every school is checked to lie inside its division (one documented enclave exception), with no duplicate locations or join duplicates;
+    - a measure registry keeps school values apart from Census area values (‡), which shade divisions instead of colouring schools;
+    - sport, season, division, measure and marker-size controls; school search; hover tooltips; clickable profiles; and a two-school side-by-side panel that computes no differences;
+    - missing values keep their reasons and a distinct ⊗ marker (never zero); ED reporting-shift flags, the basketball correction variant and the frozen quartile cut points are kept; colour scales are fixed per measure.
+  - The map is a standalone Plotly page with Plotly.js inlined and no basemap tiles, so it runs offline and makes no network requests (no new dependency). Its JavaScript only displays values precomputed in Python, and rendered interactions are tested in a local headless browser. The map is split into dashboard-ready layers (geography, filtering, measures, rendering, profiles, styling and metadata) for Section 6.7.
+  - Two pages are written to the git-ignored `data/processed/visualization/geographic_map/`: a local research page (restricted data; never to be shared) and a public-data-only *candidate* page (not approved for release). The method write-up is [`reports/interactive_geographic_map.md`](reports/interactive_geographic_map.md).
+- **Next:** Section 6.7, after separate approval.
+- **Not yet done:** Sections 6.7-6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
