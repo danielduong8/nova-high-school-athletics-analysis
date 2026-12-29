@@ -56,7 +56,8 @@ data/processed/              Section 3 outputs, git-ignored (local only; see bel
 notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
 notebooks/02-04_*.ipynb       Phase 4 EDA, Phase 5 modelling, Phase 6 visualization (saved without outputs)
 notebooks/assets/             data-free map page template and browser test harness (Section 6.6)
-scripts/                     01-09 collection, build and validation scripts
+notebooks/nova_dashboard/     data-free dashboard package: Python modules and web/ template, styles, scripts, test harness (Section 6.7)
+scripts/                     01-09 collection, build and validation scripts; 10 opens the local dashboard (Section 6.7)
 reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
 visuals/                     (empty; later sections)
 ```
@@ -78,6 +79,8 @@ python 05_validate_athletic_dataset.py
 python 08_collect_economic_data.py       # independent; optional `pip install xlrd` adds one cross-check
 python 09_collect_geographic_boundaries.py   # independent; Census school-division boundaries for the Section 6.6 map
 ```
+
+After the notebooks have run, `python scripts/10_open_dashboard.py` checks the Section 6.7 dashboard against its hashes and opens it from the local file (no server, no network request).
 
 Some steps cannot be reproduced by script:
 - The NCES and VDOE files are manual exports.
@@ -203,8 +206,14 @@ Keep the executed copy outside the repository, because its outputs contain restr
     - missing values keep their reasons and a distinct ⊗ marker (never zero); ED reporting-shift flags, the basketball correction variant and the frozen quartile cut points are kept; colour scales are fixed per measure.
   - The map is a standalone Plotly page with Plotly.js inlined and no basemap tiles, so it runs offline and makes no network requests (no new dependency). Its JavaScript only displays values precomputed in Python, and rendered interactions are tested in a local headless browser. The map is split into dashboard-ready layers (geography, filtering, measures, rendering, profiles, styling and metadata) for Section 6.7.
   - Two pages are written to the git-ignored `data/processed/visualization/geographic_map/`: a local research page (restricted data; never to be shared) and a public-data-only *candidate* page (not approved for release). The method write-up is [`reports/interactive_geographic_map.md`](reports/interactive_geographic_map.md).
-- **Next:** Section 6.7, after separate approval.
-- **Not yet done:** Sections 6.7-6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.7 (integrated interactive dashboard) is built in the same notebook. It is a single offline page (no server, no new dependency) produced by the data-free package `notebooks/nova_dashboard/`:
+    - seven pages: overview with guided walkthrough, geographic explorer, economic disadvantage, academics and school traits, changes over time, statistical findings, and methods and limits;
+    - all 33 Section 6.1-6.5 figures are placed (28 as interactive views with the static original as reference, five as static figures); the Section 6.6 map is embedded unchanged and synchronised with the dashboard;
+    - shared filters (sport, season, division, ED group, sample, school) follow an explicit compatibility policy: descriptive values are recalculated with the existing 6.2/6.4 functions where supported, model lines, saved estimates and intervals never change with a filter, and unsupported combinations say so;
+    - every drawn value is checked against the source tables in a headless browser, which also shows that no network request is made. The address and saved views hold filter choices only.
+  - The local dashboard (restricted data) and a public-data-only *candidate* (not approved for release) are written to the git-ignored `data/processed/visualization/dashboard/`. The method write-up is [`reports/integrated_interactive_dashboard.md`](reports/integrated_interactive_dashboard.md).
+- **Next:** Section 6.8 (dashboard testing, design refinement and usability validation), after review and approval of Section 6.7.
+- **Not yet done:** Section 6.8 and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**

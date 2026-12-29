@@ -1,0 +1,82 @@
+// state.js: the dashboard state, view-local options, the page address, saved views and the filter-compatibility
+// rules. filterStatus() is the JavaScript twin of nova_dashboard/state.py:filter_status (compared in the browser tests).
+"use strict";
+const DEFAULTS = Object.freeze({page: "overview", sport: "football", year: "all", division: "all", group: "all", scenario: "S1", school: null});
+const VO_DEFAULTS = Object.freeze({scatter_line: "unadjusted", acad_measure: OPT.acad_measures[0].id, corr_method: "pearson",
+  trend_measure: "win", trend_grouping: "region", trend_weight: "mean_team_season_weighted", trend_ed_weight: "mean_unweighted_schools", coef_figure: "F6.5-01"});
+const STATE = Object.assign({}, DEFAULTS);
+const VO = Object.assign({}, VO_DEFAULTS);
+const ALLOWED = {
+  page: TXT.pages.map(p => p.id), sport: OPT.sports, year: ["all"].concat(OPT.years), division: ["all"].concat(OPT.divisions.map(d => d.name)),
+  group: ["all"].concat(OPT.groups.map(g => g.key)), scenario: OPT.scenarios.map(s => s.key),
+};
+function validPatch(patch) {
+  // Unknown values are rejected (never silently replaced): the caller gets the list of problems.
+  const bad = [];
+  for (const [k, v] of Object.entries(patch)) {
+    if (k === "school") { if (v !== null && !(v in SCHOOL)) bad.push(k); }
+    else if (!(k in ALLOWED) || !ALLOWED[k].includes(v)) bad.push(k);
+  }
+  return bad;
+}
+function isActive(st, f) { return f === "school" ? st.school !== null : st[f] !== DEFAULTS[f]; }
+function filterStatus(view, st, vo) {
+  vo = vo || VO;
+  return TXT.filters.map(f => {
+    let {status, text} = TXT.policy[view][f];
+    if (view === "corr" && (f === "year" || f === "division") && st.year !== "all" && st.division !== "all") {
+      status = "unsupported"; text = "Correlations are recalculated for one season or one division at a time. Clear the season or the division to see a recalculated table.";
+    }
+    if (view === "trends") {
+      const measure = vo.trend_measure, grouping = vo.trend_grouping;
+      if (measure === "ed" && (f === "group" || f === "scenario" || f === "sport")) {
+        status = "not_applicable"; text = "The economically disadvantaged share is summarised for every school-year, the same for both sports; groups and alternative samples are defined on team-seasons.";
+      }
+      if (grouping === "balanced" && (f === "division" || f === "group" || f === "scenario") && isActive(st, f)) {
+        status = "unsupported"; text = "The same-schools comparison exists for the whole region and the main sample only.";
+      }
+      if (measure === "win" && (grouping === "dynamic" || grouping === "cohort") && f === "group") {
+        status = "highlights"; text = "Emphasises that group's line; the other groups stay for comparison.";
+      }
+      if (grouping === "division" && f === "division") {
+        status = "highlights"; text = "Emphasises that division's line; the other divisions stay for comparison.";
+      }
+      if (measure === "win" && grouping === "scenario" && f === "scenario") {
+        status = "highlights"; text = "Emphasises that sample's line; all four samples stay for comparison.";
+      }
+    }
+    return {filter: f, active: isActive(st, f), status: status, label: TXT.status_labels[status], text: text};
+  });
+}
+function filterValueText(f, st) {
+  if (f === "sport") return SPORT_LABEL[st.sport];
+  if (f === "year") return st.year === "all" ? "All seasons" : YEAR_LABEL[st.year];
+  if (f === "division") return st.division === "all" ? "All five divisions" : st.division;
+  if (f === "group") return st.group === "all" ? "All groups" : GROUP[st.group].label;
+  if (f === "scenario") return SCEN[st.scenario].label;
+  if (f === "school") return st.school === null ? "None selected" : SCHOOL[st.school].display;
+  return "";
+}
+
+// ---------- page address: page and filter choices only (no school, no values) ----------
+function writeHash() {
+  const q = new URLSearchParams();
+  for (const k of ["page", "sport", "year", "division", "group", "scenario"]) q.set(k, STATE[k]);
+  const h = "#" + q.toString();
+  // the address keeps filter choices only (never a school); a browser that refuses the update leaves the address unchanged
+  if (location.hash !== h) { try { history.replaceState(null, "", h); } catch (e) { /* state is still kept in the page */ } }
+}
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const patch = {};
+  for (const k of ["page", "sport", "year", "division", "group", "scenario"]) if (q.has(k) && ALLOWED[k].includes(q.get(k))) patch[k] = q.get(k);
+  return patch;
+}
+
+// ---------- saved views (browser storage on this computer; filter choices only) ----------
+const SAVED_KEY = "nova_dashboard_saved_views_v1";
+function savedViews() {
+  try { const v = JSON.parse(localStorage.getItem(SAVED_KEY) || "{}"); return (v && typeof v === "object") ? v : {}; } catch (e) { return {}; }
+}
+function storeViews(v) { try { localStorage.setItem(SAVED_KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function snapshot() { return {state: Object.assign({}, STATE), view: Object.assign({}, VO)}; }
