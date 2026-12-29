@@ -46,6 +46,13 @@ The research objective stays explanatory and associational. Section 6.5 fits no 
 - **Axes.** Panels answering the same question share an x-axis across sports. Every interval is checked to lie inside its axis, so nothing is clipped silently.
 - **Counts.** A count column shows observations and schools, plus division-years where coverage changes.
 - **Not drawn.** There are no significance stars and no p-values on the figures. There are no dual axes.
+- **Audience and wording.** The figures are written for readers without statistical training, such as educators, athletic administrators and the public.
+  - Titles are posed as research questions, and subtitles say what each figure compares.
+  - Row labels describe models in words. Model, fit, sample and scenario identifiers (for example M0_F1, CS_central, S3) do not appear on the figures; they are kept in the code, the figure-source and dashboard tables and the manifest.
+  - Axis titles state the quantity and its units, and arrows below the axis mark which side means lower or higher win %. The arrows are worded for each estimand: slopes, the cross-sport difference, or local curve slopes.
+  - Robustness statuses use plain names (consistent, size varies, sign flips, not tested, could not run, different question). The source status strings stay in the tables.
+  - Notes keep the essential qualifications: associations only; what an interval crossing zero means; reduced coverage under the reporting-shift scenarios; and the difference between a local slope and an exact change.
+  - Fonts are at least about 8 pt in the forest plots and 7 pt in the tile matrix at full size.
 
 ## 5. Figures
 
