@@ -114,6 +114,12 @@ The three conventions are never treated as equivalent. Both supplementary values
 - Error bars carry a white outline, so they stay visible where they cross a dark bar.
 - A group without usable rows would be labelled *not estimable* instead of drawn as a zero-height bar.
 
+**Audience and wording.** The figures follow the Phase 6 accessibility standard ([`visualization_accessibility_standard.md`](visualization_accessibility_standard.md)):
+- The quartiles are named Lowest, Lower-middle, Upper-middle and Highest (Q1-Q4) on the figures, each with its share range. The subtitle explains that each group is a quarter of the reference school-years, not an equal-width range.
+- The interval is labelled as the 95% confidence interval for the group average, not the range of teams. F6.2-05 explains the median, the middle half (IQR) and the mean in words.
+- Scenario codes are replaced by descriptive names. Raw and year-adjusted differences are labelled in words, with cues showing which side means lower or higher win %.
+- The revision changed wording, fonts and layout only. Quartile assignments, bar heights, interval endpoints, weighting and counts are unchanged, and the source tables keep the original group and scenario vocabulary.
+
 **Layout checks.** Every rendered figure passes the Section 6.1 layout audit: no text outside the figure, no overlapping text, no legend collision, and a smallest font of at least 7 pt. Each figure was also inspected at its intended size.
 
 ## 6. Standard deviation, standard errors and confidence intervals

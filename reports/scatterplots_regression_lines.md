@@ -94,8 +94,15 @@ The approved handoff lists two Section 6.1 products: *ED share vs win % by sport
   - Every data colour has at least 3:1 contrast against white.
   - A model line drawn over neutral raw points is distinguished by mark type, not colour.
 - **Non-colour encodings:** hollow points (ED-flagged), diamonds (magnet school), dashed lines (thin support), dash-dot line (quadratic), hatching (unsupported or unobserved ED ranges).
-- **Background and layout:** white background, light major gridlines, no top or right spines, legend centred below the plot area in every figure, footnote with sample, model and covariance details.
+- **Background and layout:** white background, light major gridlines, no top or right spines, legend centred below the plot area in every figure, and a short plain-language note with the sample and the essential qualifications. Model and covariance details stay in this report.
 - **Rendered-layout check:** every rendered figure is checked automatically for text outside the figure, overlapping text and legend collisions, and was also inspected at its intended size.
+- **Audience and wording.** The figures follow the Phase 6 accessibility standard ([`visualization_accessibility_standard.md`](visualization_accessibility_standard.md)):
+  - Titles are research questions, and subtitles say what each figure compares.
+  - The ED share is written out as the share of enrolled students classified as economically disadvantaged, and the academic measures write out the test names (SOL = Virginia Standards of Learning).
+  - Legends name points, lines, year-adjusted lines, bands and flagged rows in words. The band is described as uncertainty about the average, as distinct from the spread of individual teams, and dashed lines as limited school coverage.
+  - A turning point is described as the peak of a fitted curve, not an optimal level or threshold.
+  - Model identifiers (for example M0_F1, Q0_F1) do not appear on the figures; they stay in the code, the figure-source tables and the manifest.
+  - The revision changed wording, fonts and layout only. Every observation, prediction grid, band, turning point and support boundary is unchanged.
 
 ## 8. Nonlinear visualization methodology
 

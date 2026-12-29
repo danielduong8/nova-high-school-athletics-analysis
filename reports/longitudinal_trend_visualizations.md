@@ -167,6 +167,11 @@ Every summary carries a support status: *not observed*, *single school*, *fewer 
 - **Axes.** Every level axis runs from 0 to 100%, with years in chronological order and school counts under each year.
 - **Never drawn.** There are no dual axes, no smoothing and no extrapolation.
 - **Lines.** A line segment joins two adjacent years only when both are observed, so a missing year leaves a gap and is never drawn as zero.
+- **Audience and wording.** The figures follow the Phase 6 accessibility standard ([`visualization_accessibility_standard.md`](visualization_accessibility_standard.md)):
+  - The balanced panel is described as the same schools in all four seasons. Fixed cohorts are described as schools kept in the group set by their 2021-22 share, as distinct from groups re-formed every season.
+  - The team-season mean, game-weighted value and median are named average team, all games pooled and middle team. Flagged reporting changes and limited coverage are explained in plain language, and scenario codes are replaced by descriptive names.
+  - The notes keep the qualification that regional average win % is tied to 50% by games between study schools and does not measure absolute athletic quality.
+  - The revision changed wording, fonts and layout only. Gaps, disconnected points, rings, shading, group assignments and plotted values are unchanged.
 
 ## 14. Dashboard compatibility
 

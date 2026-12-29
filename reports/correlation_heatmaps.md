@@ -124,6 +124,12 @@ Area-level values are constant within each division-year, and there are only twe
 - **Count cells and diagonal.** Count cells are white with grey text and are never coloured. The diagonal is outlined.
 - **Block gaps.** Gaps separate the conceptual blocks.
 - **Triangles.** F6.3-01/02 use the upper triangle for counts. F6.3-04 and F6.3-05 use the two triangles for different coefficient sets, and each triangle is labelled.
+- **Audience and wording.** The figures follow the Phase 6 accessibility standard ([`visualization_accessibility_standard.md`](visualization_accessibility_standard.md)):
+  - Variable names are written out with their units, through a display-only label set. `LABEL_63` and the variable catalogue keep the source vocabulary.
+  - The subtitles explain the colours (red positive, blue negative, grey near zero), and the colour bar names its two ends.
+  - Pearson is described as straight-line association and Spearman as rank-based association. The notes say that a correlation is neither causation nor a significance test.
+  - VIF is kept as a term and explained as a predictor's overlap with all the other predictors. Area-level rows (‡) are explained as county or school-district values repeated for every school.
+  - The revision changed wording, fonts and layout only. Coefficients, ordering, samples, missing-data handling and diagnostics are unchanged.
 - **Implementation.** All figures use matplotlib only. Every figure is audited for clipped or overlapping text and a minimum font size of 7 pt, and is exported as 300-dpi PNG, SVG and PDF without timestamps.
 
 ## 10. Dashboard compatibility
