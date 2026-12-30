@@ -2,7 +2,7 @@
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Prepared in:** Section 7.2 (Write Introduction and Methodology)
-**Status:** The introduction, the research questions and hypotheses, and the data and methodology chapter are drafted. Everything else is a placeholder for Sections 7.3 to 7.6.
+**Status:** The introduction, the research questions and hypotheses, and the data and methodology chapter are drafted (Section 7.2). The statistical results chapter is drafted in the local master only (Section 7.3). Everything else is a placeholder for Sections 7.4 to 7.6.
 
 This folder holds the parts of the report that describe methods only. The full master report, which will also hold the results, discussion and conclusions, is assembled locally in the git-ignored folder `data/processed/synthesis/research_report/` (see §5).
 
@@ -17,7 +17,7 @@ This folder holds the parts of the report that describe methods only. The full m
 | 1 | Introduction | **drafted** (literature review outstanding) | `01_introduction.md` | 7.2 |
 | 2 | Research questions and hypotheses | **drafted** | `02_research_questions_and_hypotheses.md` | 7.2 |
 | 3 | Data and methodology | **drafted** | `03_data_and_methodology.md` | 7.2 |
-| 4 | Statistical results | **placeholder** (local master only) | n/a | 7.3 |
+| 4 | Statistical results | **drafted, local only** (restricted values; git-ignored) | n/a (`data/processed/synthesis/research_report/04_statistical_results_local.md`) | 7.3 |
 | 5 | Discussion | **placeholder** (local master only) | n/a | 7.4 |
 | 6 | Limitations | **placeholder**; design limitations are already in §3.10 | n/a | 7.4 |
 | 7 | Conclusion | **placeholder** (local master only) | n/a | 7.5 |
@@ -41,11 +41,11 @@ This is an independent project. It is not supervised, sponsored or endorsed by t
 
 ## 3. Placeholders for later sections
 
-- **[PLACEHOLDER 4: Statistical results, Section 7.3.]** Phase 4 descriptive results first, then the model results, ordered by the hierarchy in §3.8.4: primary year-adjusted models, enrollment-adjusted models, block-adjusted and combined models, fixed-effect and within-school estimates, the cross-sport comparison, the exploratory basketball curve, and the robustness summary. Use the verified Section 7.1 values and corrected forms (`claims_inventory_corrected.csv`; p-values below 0.001 written as p < 0.001), give effect sizes in practical units, and keep exploratory results apart from the original hypotheses.
+- **Chapter 4: Statistical results (drafted in Section 7.3, local only).** Because every estimate comes from VDOE and third-party athletic data, the chapter is kept in the git-ignored local master. Its structure: §4.1 analytical sample and descriptive statistics; §4.2 socioeconomic (ED quartile) group comparisons; §4.3 football regressions (baseline, enrollment-adjusted, block-adjusted and combined models); §4.4 boys' basketball regressions, with the exploratory curved model kept separate; §4.5 academic, demographic and institutional characteristics (block tests and direction contrasts); §4.6 within-school, longitudinal and cross-sport results; §4.7 robustness and sensitivity summary; §4.8 hypothesis assessments (approved Section 7.1 classifications, the Phase 5 terminology mapping and the criteria-timing limitation); §4.9 summary. It reuses seven validated Phase 6 figures (F6.1-04, F6.1-05, F6.2-03, F6.5-01, F6.5-04, F6.5-05, F6.5-06) with captions, sources and text descriptions, and eight compact tables. Values follow the corrected Section 7.1 forms (p-values below 0.001 written p < 0.001). The narrative is about 3,300 words and is part of the Section 7.5 length review.
 - **[PLACEHOLDER 5: Discussion, Section 7.4.]** What each hypothesis assessment approved in Section 7.1 means, why different estimates answer different questions, and what the results suggest about athletic opportunity, without causal claims.
 - **[PLACEHOLDER 6: Limitations, Section 7.4.]** How each limitation in §3.10 (plus the nineteen in `reports/statistical_interpretation.md` §10 and the Section 7.1 criteria-timing limitation) bears on the interpretation of the results.
 - **[PLACEHOLDER 7: Conclusion, Section 7.5.]** The answer to the research question, the contribution, and future work (for example, schedule-strength measures, a longer study period).
-- **[PLACEHOLDER A: Appendices, Sections 7.3 to 7.6.]** Candidates: (A1) variable dictionary extract; (A2) estimation-sample accounting by model; (A3) full model specification table; (A4) robustness scenario catalogue; (A5) data provenance and redistribution summary; (A6) reproduction instructions. Appendices with restricted values stay in the local master.
+- **[PLACEHOLDER A: Appendices, Sections 7.3 to 7.6.]** Candidates: (A1) variable dictionary extract; (A2) estimation-sample accounting by model; (A3) full model specification and coefficient tables (including the VHSL class models); (A4) robustness scenario catalogue with the robustness-matrix and fractional-logit figures (F6.5-07, F6.5-09); (A5) data provenance and redistribution summary; (A6) reproduction instructions. Appendices with restricted values stay in the local master.
 
 **Outstanding before the report is final.**
 - A short, verified literature review for the introduction (§1.1 placeholder; candidate topics in `10_references.md` §R.4).
@@ -70,6 +70,8 @@ This is an independent project. It is not supervised, sponsored or endorsed by t
 
 ## 5. Assembly
 
-`data/processed/synthesis/research_report/assemble_master_7_2.py` (git-ignored) joins the front matter, the tracked chapters, the placeholders and the references into `research_report_master_local.md` in the same folder. Later sections add their result chapters to that local file. The read-only script `verify_7_2.py` in the same folder records the Section 7.2 checks.
+`data/processed/synthesis/research_report/assemble_master_7_2.py` (git-ignored) joins the front matter, the tracked chapters, the placeholders and the references into `research_report_master_local.md` in the same folder. Later sections add their result chapters to that local file. The read-only script `verify_7_2.py` in the same folder records the Section 7.2 checks. Section 7.3 added `assemble_master_7_3.py` (the same assembly, with the local Chapter 4 inserted) and the read-only `verify_7_3.py`, which recomputes every number in Chapter 4 from its source file and writes `verification_checks_7_3.csv`. All three are git-ignored.
+
+**Note on the Section 7.1 verification outputs.** During a Section 7.3 regression check I reran the read-only Section 7.1 verifier (`verify_7_1.py`), which passed all its checks. That script regenerates two of its local, git-ignored outputs, `claims_inventory_corrected.csv` and `verification_checks.csv`. The regenerated files have the same byte sizes as before, but I could not establish byte-level equality with the previous versions because no copy of those versions was kept. I do not claim they are byte-identical. No dataset, model output, earlier finding, figure or dashboard file was regenerated or changed.
 
 No PDF or publication package is produced in Section 7.2.

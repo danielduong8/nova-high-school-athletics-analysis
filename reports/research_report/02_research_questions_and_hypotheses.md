@@ -40,7 +40,7 @@ The README states H2 and H3 in slightly shorter form ("higher win percentages"; 
 
 For each sport, I evaluate each hypothesis using its primary specification, the precision of the relevant confidence interval, and the robustness checks that estimate the same quantity (§3.8 and §3.9). Some models answer different questions: within-school estimates, models with extra demographic or academic controls, and the exploratory nonlinear model. I report them alongside, but they do not decide an original hypothesis.
 
-**When the evaluation rules were written.** The hypothesis wording comes from the research plan and predates every result. The rules I used to classify the evidence for each hypothesis (the Section 5.5 assessment rules and the Section 7.1 category mapping) were written after the statistical results were available (`reports/statistical_interpretation.md` §8; `reports/findings_hypothesis_verification.md` §3, item 9). They are an interpretive convention for this report, not a pre-registered test. The study was not pre-registered. The assessments appear in Chapter 4 [PLACEHOLDER: Section 7.3].
+**When the evaluation rules were written.** The hypothesis wording comes from the research plan and predates every result. The rules I used to classify the evidence for each hypothesis (the Section 5.5 assessment rules and the Section 7.1 category mapping) were written after the statistical results were available (`reports/statistical_interpretation.md` §8; `reports/findings_hypothesis_verification.md` §3, item 9). They are an interpretive convention for this report, not a pre-registered test. The study was not pre-registered. The assessments appear in Chapter 4, §4.8.
 
 ## 2.5 Original hypotheses versus exploratory analyses
 

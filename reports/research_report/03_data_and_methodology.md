@@ -1,6 +1,6 @@
 # 3. Data and Methodology
 
-This chapter explains how I built the dataset and analysed it: which schools are included, where the data come from, how each variable is defined, how I cleaned and checked the data, which statistical methods I used, how I tested the robustness of the results, and where the study's limits are. It summarises the completed project. The full procedures and validation records are in the method reports cited in each subsection. Results come in Chapter 4 [PLACEHOLDER: Section 7.3].
+This chapter explains how I built the dataset and analysed it: which schools are included, where the data come from, how each variable is defined, how I cleaned and checked the data, which statistical methods I used, how I tested the robustness of the results, and where the study's limits are. It summarises the completed project. The full procedures and validation records are in the method reports cited in each subsection. Results come in Chapter 4.
 
 ---
 
@@ -485,7 +485,7 @@ I used Python 3.14 with pandas, NumPy, SciPy and statsmodels (version 0.15.0) fo
 
 ## 3.9 Robustness and sensitivity checks
 
-These checks ask whether the main relationships depend on particular data, sample or modelling choices. I listed them in a manifest before fitting the Section 5.4 models (`reports/model_diagnostics_sensitivity.md` §3 and §11). Their results are in Chapter 4 [PLACEHOLDER: Section 7.3].
+These checks ask whether the main relationships depend on particular data, sample or modelling choices. I listed them in a manifest before fitting the Section 5.4 models (`reports/model_diagnostics_sensitivity.md` §3 and §11). Their results are in Chapter 4, §4.7.
 
 | Check | Definition | What it tests |
 |---|---|---|
