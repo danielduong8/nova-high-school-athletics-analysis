@@ -1,7 +1,7 @@
 # Repository Guide: Navigation, Publication Readiness and Reproducibility
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
-**Prepared in:** Section 8.1 (Organize and Verify GitHub Repository), 30 December 2026
+**Prepared in:** Section 8.1 (Organize and Verify GitHub Repository), 30 December 2026; paths and reproducibility notes updated in Section 8.2
 
 This guide is for someone reviewing the repository for the first time. It says where things are, which parts can be shared, and what a reader needs in order to reproduce the work. It contains no restricted values.
 
@@ -10,6 +10,7 @@ This guide is for someone reviewing the repository for the first time. It says w
 | If you want to... | Read |
 |---|---|
 | Understand the question, scope and status | `README.md` |
+| Find data sources, collection commands, known data limitations and the phase-by-phase log | `reports/technical_reference.md` |
 | See the research design as planned | `reports/research_plan.pdf` |
 | Read the method chapters of the report | `reports/research_report/` (start with `00_report_structure.md`) |
 | See how each finding was checked | `reports/findings_hypothesis_verification.md`, `reports/statistical_interpretation.md` |
@@ -22,7 +23,7 @@ This guide is for someone reviewing the repository for the first time. It says w
 
 | Path | What it holds | Tracked? |
 |---|---|---|
-| `scripts/` | `01`-`12` data collection, parsing, validation and download scripts; `10_open_dashboard.py` opens the local dashboard; `athletics_common.py` shared helpers | yes |
+| `scripts/` | `01`-`12` data collection, parsing, validation and download scripts; `10_open_dashboard.py` opens the local dashboard; `athletics_common.py` shared helpers; `report_rendering/` data-free renderers for the local report and executive summary (Section 8.2) | yes |
 | `notebooks/01`-`04_*.ipynb` | Phase 3 cleaning and integration, Phase 4 exploratory analysis, Phase 5 modelling, Phase 6 visualization. Saved without outputs | yes |
 | `notebooks/nova_dashboard/` | Data-free dashboard package: Python build modules, HTML template, CSS, JavaScript and browser test harnesses | yes |
 | `notebooks/assets/` | Data-free map page template and its test harness | yes |
@@ -68,14 +69,14 @@ This is a status inventory, not a release decision. A private GitHub repository 
 
 ## 4. Reproducibility notes
 
-**Covered in existing documentation:** software and environment (`README.md`, Python 3.14 and `requirements.txt`), data collection order (`README.md`), Phase 3 execution (`README.md`), notebook responsibilities (one method write-up per section), dashboard launch (`scripts/10_open_dashboard.py`, `README.md`), validation (each section report lists its checks), and which sources need manual or authorized access (`reports/data_sources.md`).
+**Covered in existing documentation:** software and environment (`README.md`, Python 3.14 and `requirements.txt`), data collection order (`reports/technical_reference.md`), Phase 3 execution (`reports/technical_reference.md`), end-to-end notebook order (`README.md`, added in Section 8.2), notebook responsibilities (one method write-up per section), dashboard launch (`scripts/10_open_dashboard.py`, `README.md`), validation (each section report lists its checks), and which sources need manual or authorized access (`reports/data_sources.md`).
 
 **Known gaps**
 - **Restricted inputs.** The VDOE exports are manual downloads and the basketball standings were transcribed by hand, so the analysis cannot be rerun from the public repository alone.
-- **Notebook order.** Notebooks run in numeric order (01 to 04), each after the previous one has written its local outputs. The README shows the Phase 3 command but not a single end-to-end sequence; Section 8.2 should add one.
-- **Report rendering.** The scripts that assemble, render and check the final report and executive summary live in the git-ignored `data/processed/synthesis/research_report/` folders. The verification script embeds restricted values, so it stays local. The renderers are data-free, but they depend on Windows Chrome and Microsoft Word through WSL and read local sources only. They are left local for now (see the open decision in the Section 8.1 completion report).
+- **Notebook order.** Notebooks run in numeric order (01 to 04), each after the previous one has written its local outputs. The README now gives the full sequence (Section 8.2).
+- **Report rendering.** Section 8.2 added tracked, data-free copies of the two renderers in `scripts/report_rendering/` (`render_final_report.py`, `render_executive_summary.py`). Only their folder paths differ from the local originals; they read their Markdown sources from, and write their outputs to, the git-ignored `data/processed/synthesis/research_report/` folders, and they need Windows Chrome and Microsoft Word through WSL. The assembly and verification scripts stay local: the verification scripts embed restricted values, and the assembly scripts read the local result chapters.
 - **Platform.** The dashboard tests and report rendering assume WSL with Windows Chrome, Edge and Word available.
 
 ## 5. AI assistance
 
-I designed this study, made its methodological decisions and reviewed and approved each stage. AI tools, chiefly Anthropic's Claude used through Claude Code, assisted extensively with the code, documentation, report text and validation checks. I did not write all of the code by hand. The full acknowledgment is in `README.md` and in the research report.
+I designed this study, made its methodological decisions and reviewed and approved each stage. AI tools, chiefly Anthropic's Claude used through Claude Code, assisted extensively with the code, documentation, report text and validation checks. I did not write all of the code by hand. The acknowledgment is also in `README.md` and in the research report.
