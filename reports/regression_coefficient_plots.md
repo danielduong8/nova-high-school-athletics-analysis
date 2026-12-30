@@ -1,4 +1,4 @@
-# Section 6.5 — Regression Coefficient Plots
+# Section 6.5: Regression Coefficient Plots
 
 **Notebook:** `notebooks/04_data_visualization.ipynb`, cells `s65-000` to `s65-037` (saved without outputs)
 **Local outputs:** `data/processed/visualization/regression_coefficients/` (git-ignored)

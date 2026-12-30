@@ -1,4 +1,4 @@
-# Section 5.3 — Fixed Effects, Repeated School Observations and Sport Interactions
+# Section 5.3: Fixed Effects, Repeated School Observations and Sport Interactions
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.3 (saved without outputs)
@@ -72,7 +72,7 @@ It also asks whether the football and basketball ED slopes differ, using one for
 
 | Code | Fixed effects | Reference | Status |
 |---|---|---|---|
-| F0 | none | — | pooled; reproduces Sections 5.1/5.2 exactly |
+| F0 | none | n/a | pooled; reproduces Sections 5.1/5.2 exactly |
 | **F1** | 3 year indicators | 2021-2022 | **principal year-adjusted specification** |
 | F2 | 3 year + 4 division indicators (additive) | 2021-2022; Fairfax County | geographically adjusted comparison |
 | F3 | 19 division-year indicators (no separate year or division indicators) | Fairfax County 2021-2022 | central robustness specification |

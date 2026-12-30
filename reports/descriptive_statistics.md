@@ -135,7 +135,7 @@ The divisions contribute 25 (Fairfax County), 17 (Loudoun County), 13 (Prince Wi
 | `graduation_rate_pct` | 236 | 1 (Gainesville, no graduating class) | 235 | 0 | 231 |
 | `math_sol_composite_pct` (complete) | 236 | 0 | 220 | 16 (component suppressed) | 219 |
 | `math_sol_partial_composite_pct` | 236 | 220 (complete composite exists) | 16 | 0 | 13 |
-| ED excl. division-shift flag / excl. either ED flag | 167 / 164 | — | 167 / 164 | 0 | 164 / 161 |
+| ED excl. division-shift flag / excl. either ED flag | 167 / 164 | n/a | 167 / 164 | 0 | 164 / 161 |
 
 All usable counts reproduce `final_effective_sample_sizes.csv` exactly, for both samples.
 
@@ -224,9 +224,9 @@ All approved decisions D1-D6 are preserved. Rows affected by each documented lim
 | Lightridge 2021-22 enrollment discrepancy | `nces_grades_9_12_likely_incomplete_flag` | 1 school-year | labelled variant without the row |
 | TJ SOL published rate vs counts | `*_sol_rate_count_discrepancy_flag` | 4 test rows in 3 school-years | published rate kept |
 | County- and district-level economics | `county_*`, `district_*` | 20 area-years | both bases reported (§3) |
-| No FRPL measure | — | — | D6: deferred |
-| Repeated school observations | — | 59 schools × 4 years | describe at school-year level; cluster by school later |
-| Restricted redistribution | — | VDOE and athletic variables | local-only outputs |
+| No FRPL measure | n/a | n/a | D6: deferred |
+| Repeated school observations | n/a | 59 schools × 4 years | describe at school-year level; cluster by school later |
+| Restricted redistribution | n/a | VDOE and athletic variables | local-only outputs |
 
 **Missingness types.** Every gap falls into one of three groups:
 

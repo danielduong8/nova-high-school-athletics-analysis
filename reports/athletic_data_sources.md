@@ -1,4 +1,4 @@
-# Athletic Performance Data — Sources and Collection Methods (Section 2.4)
+# Athletic Performance Data: Sources and Collection Methods (Section 2.4)
 
 Permissions were checked in December 2026; the Hatfield Sports football source was added on 20-21 December 2026. The dataset is `data/raw/athletic_performance.csv`; data quality is covered in `reports/athletic_data_quality.md`.
 
@@ -29,7 +29,7 @@ Thomas Jefferson HSST is a regular public school and a VHSL member, so it is eli
 
 | Source | What it offers | Automated collection permitted? | Decision |
 |---|---|---|---|
-| **NOVA Hoops** — novahoops.com/boys-past-seasons/ | Final game-by-game results (text) and final standings tables (images) for every NoVA boys' team, 2016-17 → 2025-26 | **Yes.** robots.txt disallows only `/wp-admin/`; no terms of use restrict reuse | **Used** for all boys' basketball variables |
+| **NOVA Hoops** (novahoops.com/boys-past-seasons/) | Final game-by-game results (text) and final standings tables (images) for every NoVA boys' team, 2016-17 → 2025-26 | **Yes.** robots.txt disallows only `/wp-admin/`; no terms of use restrict reuse | **Used** for all boys' basketball variables |
 | MaxPreps | Season records, schedules, rankings | **No.** robots.txt disallows `/school/` and `/team/` paths; terms of use prohibit automated access and reuse | Not collected. Search-engine snippets used only as an independent cross-check (§4) |
 | VHSL (vhsl.org) | Alignment/classification PDFs, playoff brackets | **No automated access.** robots.txt: `User-agent: * Disallow: /` (only named search bots allowed) | Not fetched. Alignment PDFs can be downloaded **manually** (§5) |
 | Virginia Prep Football (virginiaprepfootball.com) | Football scores and records for every VA school | **No.** Terms of service (May 2026): "Not use automated tools, bots, scrapers … to access or collect data … without our prior written consent"; no reproduction without written permission. A media/data request route exists | Not collected. Recommended permission request (§5) |
@@ -38,7 +38,7 @@ Thomas Jefferson HSST is a regular public school and a VHSL member, so it is eli
 | Massey Ratings | Game data | robots.txt disallows `/data/` and `/scores.php` | Not collected |
 | VHSL-Reference | Historical reference site | Domain no longer serves content | Not available |
 | School athletic websites (e.g. PlayOn-hosted fcjagsathletics.org) | Past schedules with final scores | robots.txt allows; platform (PlayOn/GoFan) terms of use could not be retrieved (client-rendered page, 404s) | **Not collected**, because permission could not be confirmed. Sites also differ by school, so coverage would be uneven. Suitable for manual lookup |
-| **Hatfield Sports** — matthewhatfield.com/Football/ | The final-week VHSL football ratings for each season (every VHSL team: W-L-T, district W-L-T, class/region, district), plus region and state playoff brackets with scores, as PDFs | **Yes, for automated download.** robots.txt contains only a `Sitemap:` line (no Disallow); there are no terms of use; footer copyright notice | **Used** for all football variables except points. Facts are extracted and cited; the PDFs are not redistributed (§5.1) |
+| **Hatfield Sports** (matthewhatfield.com/Football/) | The final-week VHSL football ratings for each season (every VHSL team: W-L-T, district W-L-T, class/region, district), plus region and state playoff brackets with scores, as PDFs | **Yes, for automated download.** robots.txt contains only a `Sitemap:` line (no Disallow); there are no terms of use; footer copyright notice | **Used** for all football variables except points. Facts are extracted and cited; the PDFs are not redistributed (§5.1) |
 | Wikipedia (VHSL / district articles) | Current district membership | Open licence | Not used: no class data and no historical alignment |
 | News (WTOP/AP score roundups, Rivals forums, InsideNoVa) | Weekly scores | Copyrighted feeds; InsideNoVa blocks automated agents | Not collected. News articles used only for the cross-check sample |
 

@@ -102,7 +102,7 @@ Postseason games are earned by winning and are played against strong opponents. 
 |---|---|---|
 | ED share denominator | VDOE total enrollment (same collection as the ED count) | VDOE full-time enrollment |
 | **Athletic school-size control** | **NCES grades 9-12** (`athletic_size_control_enrollment`): the students eligible for high-school varsity athletics, and the closer match to the VHSL enrollment basis | VDOE total enrollment (`athletic_size_control_alternative`) |
-| Demographic share denominator | NCES total students (same record as the race counts) | — |
+| Demographic share denominator | NCES total students (same record as the race counts) | n/a |
 
 ---
 
@@ -169,7 +169,7 @@ Every row also carries `ed_measurement_note`. The most plausible causes are dire
 |---|---|---|---|
 | Math SOL composite | 220 | 16 | 0 |
 | Reading SOL | 236 | 0 | 0 |
-| Graduation rate | 235 | — | 1 (Gainesville 2022, structural) |
+| Graduation rate | 235 | n/a | 1 (Gainesville 2022, structural) |
 
 The 16 partial school-years are TJ (Algebra I suppressed, 2022-23 to 2024-25), Loudoun Valley (Geometry, 2023-24 and 2024-25) and 11 Prince William school-years with Algebra II suppressed. TJ's Algebra I cell is probably small because most of its students complete Algebra I before high school (an inference, not confirmed), so its partial composite (Geometry + Algebra II) covers a different test mix.
 
@@ -250,11 +250,11 @@ All 30 checks passed (`feature_validation.csv`):
 | `furthest_playoff_round_number` | 235 / 472 | football only |
 | `district_champion` | 236 / 472 | basketball only |
 | `alt_overall_win_pct` | 4 / 472 | only documented conflicts |
-| enrollment controls, ED shares, 7 demographic shares, reading SOL | 236 / 236 | — |
+| enrollment controls, ED shares, 7 demographic shares, reading SOL | 236 / 236 | n/a |
 | `ed_pct_change_from_prior_year` | 177 / 236 | 2021-22 has no prior year in scope |
 | `graduation_rate_pct` | 235 / 236 | Gainesville 2022 (structural) |
 | `math_sol_composite_pct` / `math_sol_partial_composite_pct` | 220 / 16 of 236 | component suppression |
-| real income, MOE, CIs; district poverty share | 20 / 20 each | — |
+| real income, MOE, CIs; district poverty share | 20 / 20 each | n/a |
 
 ---
 
@@ -277,34 +277,34 @@ All 30 checks passed (`feature_validation.csv`):
 
 These decisions set how existing variables will be **used**. They change no value and remove no observation, and no model was estimated. The notebook confirms that the master data still have 472 athletic rows, 4 × 236 school-year rows and 59 schools; that the 8 TJ athletic rows, 4 partial TJ football values, 236 ED values, 16 partial math composites, 7 demographic shares and the Lightridge flag are all retained; that the 9 raw files are unchanged (SHA-256); and that the 8 feature tables on disk equal the tables in memory.
 
-**D1 — Thomas Jefferson.**
+**D1: Thomas Jefferson.**
 - TJ stays in the master data and in the primary sample.
 - Its 4 incomplete football outcomes are excluded from models that require a verified full-season win percentage: `overall_win_pct` and `regular_season_win_pct` are `<NA>` for them, with `record_scope = partial_vhsl_rated_games_only`.
 - The observed partial results are kept separately in `*_observed`.
 - The planned sensitivity analysis is run with and without TJ (59 vs 58 schools).
 
-**D2 — Economically disadvantaged reporting.**
+**D2: Economically disadvantaged reporting.**
 - All reported values and both shift flags (`ed_division_shift_flag`, `ed_large_school_change_flag`) are kept.
 - Planned specifications: (a) baseline; (b) division and year fixed effects; (c) division × year fixed effects where appropriate; (d) sensitivity analyses excluding flagged observations.
 - Division × year fixed effects **absorb any explanatory variable that varies only at the division-year level**, for example the SAIPE division child-poverty share or county/division income. Such variables cannot be estimated in specification (c).
 - The reporting-definition changes are **not** conclusively verified and are **not** corrected.
 
-**D3 — Math SOL.**
+**D3: Math SOL.**
 - The complete test-count-weighted composite (`math_sol_composite_pct`) is the primary academic performance measure.
 - The partial composite (`math_sol_partial_composite_pct`) is used only in separately labelled sensitivity analyses. Suppression flags are kept, and nothing is imputed or reconstructed.
 - **Sample composition differs.** The 16 partial school-years come from 7 schools: 11 in Prince William, 3 in Fairfax (all TJ) and 2 in Loudoun. They contain 3 of TJ's 4 school-years, and these schools are smaller on average (lower mean grades 9-12 enrollment). Their mean ED share is about the same. The complete-composite sample therefore under-represents Prince William and TJ.
 
-**D4 — Demographics.**
+**D4: Demographics.**
 - All seven shares stay in the master data. They sum to 100, so all seven plus an intercept is perfectly collinear.
 - When the full composition is entered, **White share is the planned omitted reference category**, subject to later validation.
 - Each remaining coefficient is then the association of a 1-point higher share of that group with a correspondingly 1-point lower White share, holding the other groups fixed. It is a comparison with the reference group, not a stand-alone effect of that group.
 
-**D5 — Enrollment.**
+**D5: Enrollment.**
 - NCES grades 9-12 (`athletic_size_control_enrollment`) is the primary athletic school-size control.
 - VDOE total enrollment (`athletic_size_control_alternative`) is kept for sensitivity analysis.
 - The Lightridge 2021-22 discrepancy flag is retained.
 
-**D6 — FRPL.** FRPL data are not in the existing NCES export. Collecting them is deferred as a possible future extension, and no FRPL variable exists.
+**D6: FRPL.** FRPL data are not in the existing NCES export. Collecting them is deferred as a possible future extension, and no FRPL variable exists.
 
 ### Master rows vs effective sample sizes
 

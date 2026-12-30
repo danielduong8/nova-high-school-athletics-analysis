@@ -41,17 +41,20 @@ def records(df, columns=None):
 
 
 def text_blocks():
-    """The registry's text (pages, views, policy, glossary, walkthrough), exactly as the page shows it."""
+    """The registry's text (pages, views, policy, glossary, guided tour), exactly as the page shows it."""
     return {
         "pages": registry.PAGES, "views": registry.VIEWS, "filters": registry.FILTERS, "filter_labels": registry.FILTER_LABEL,
         "status_labels": registry.STATUS, "qualifications": registry.QUALIFICATIONS,
         "policy": {v: {f: {"status": s, "text": t} for f, (s, t) in fs.items()} for v, fs in registry.FILTER_POLICY.items()},
         "special_rules": [{"view": v, "case": c, "status": s, "text": t} for v, c, s, t in registry.SPECIAL_RULES],
         "glossary": [{"term": t, "definition": d} for t, d in registry.GLOSSARY],
-        "walkthrough": registry.WALKTHROUGH, "coef_view_label": registry.COEF_VIEW_LABEL,
+        "tour": registry.TOUR, "tract_text": registry.TRACT_TEXT, "tour_actions": registry.TOUR_ACTIONS, "coef_view_label": registry.COEF_VIEW_LABEL,
         "finding_rule": registry.FINDING_RULE, "supplementary_rule": registry.SUPPLEMENTARY_RULE, "comparison_rule": registry.COMPARISON_RULE,
         "comparison_columns": [{"key": k, "label": l} for k, l in registry.COMPARISON_COLUMNS],
         "data_sources": [{"data": a, "provider": b, "status": c} for a, b, c in registry.DATA_SOURCES],
+        # Section 6.8
+        "short_title": registry.SHORT_TITLE, "trend_measures": registry.TREND_MEASURES, "trend_comparisons": registry.TREND_COMPARISONS,
+        "max_trend_schools": registry.MAX_TREND_SCHOOLS, "benchmark_text": registry.BENCHMARK_TEXT,
     }
 
 

@@ -95,4 +95,30 @@ Notes are short, but each figure keeps the qualifications that apply to it:
 
 - **6.6 map.** Legend titles in words with units. School values and area values are distinguished in the symbology and the legend. Missing data are shown as a labelled pattern, never as a colour on the data scale. No ranking colour scales based on model coefficients.
 - **6.7 dashboard.** Page titles are questions. Tooltips use the plain terms of §5 and show counts. Filters name samples in words. Every view keeps the qualifications of §7 visible, not hidden behind a click. Identifiers may appear only in a technical-details panel.
-- **6.8 testing.** Usability checks confirm that readers can say what is compared, what an interval means and that the results are associations. The checks also test colour-vision accessibility, keyboard and screen-reader access to the dashboard, text alternatives for figures, and legibility at the intended display sizes.
+- **6.8 testing.** Usability checks confirm that readers can say what is compared, what an interval means and that the results are associations. The checks also test colour-vision accessibility, keyboard and screen-reader access to the dashboard, text alternatives for figures, and legibility at the intended display sizes. Section 6.8 applied these checks and added the interactive rules in §12. The tests that still need people, devices and screen readers are listed in `reports/dashboard_testing_usability_validation.md` §8.
+
+## 12. Interactive dashboard rules (added in Section 6.8)
+
+These rules extend §2-§9 to the interactive dashboard. Like the rest of the standard, they change presentation only.
+
+- **Two viewing modes, one set of results.** A simple view (the default) and an advanced view draw exactly the same data. The simple view uses plain language. It keeps every qualification of §7 and each finding's limiting results and caveats visible. The advanced view adds the full filter rules, model identifiers, the sample filter, original technical wording and static reference figures. The chosen mode persists, and returning to the simple view is one click.
+- **Plain-English texts are derived, not rewritten.** Simple-view texts are produced by phrase rules from the source wording and checked for remaining technical terms and causal wording. The source wording stays available in the advanced view.
+- **Kinds of result are labelled.** Descriptive values, baseline, adjusted and within-school estimates, predictions and exploratory results carry distinct badges. An exploratory result stays in its own section.
+- **Options that do not apply are disabled or explained.** An option that does not exist for the current selection (for example a sport-specific model line) is disabled. A saved or scripted choice of it falls back to the nearest valid option, with a visible message. A comparison that cannot be drawn shows an explanation in place of the chart. A filter never silently hides a valid line or interval.
+- **Comparison lines.** Lines are told apart by colour, marker and line style, with direct end labels and a legend. At most five individual schools are compared at once. A reference line (for example a regional benchmark) is neutral and dashed, labelled with measure, sport, scope, weighting and sample, and drawn from actual values. Counts go in tooltips, tables and one coverage sentence, not at every point.
+- **Layout.** No page scrolls sideways at widths from 360 px up. On narrow charts, long legend entries and axis titles wrap or shorten, and tick labels drop redundant words. Navigation becomes an off-canvas menu below 900 px. Its focus moves into it, Escape closes it, and its animation respects reduced-motion settings.
+- **Controls.** Interactive controls on phone and tablet widths are at least 44 px tall. Every control shows a visible focus outline. There is no positive tabindex, and a skip link leads to the content. Icon-only buttons have accessible names. Removing an item (a chosen school, a saved view) is a labelled button with a confirmation message.
+- **Contrast.** Text, including disabled controls, meets 4.5:1 on its background (3:1 for large text). Text on gradients or images is checked by eye on screenshots.
+- **Announcements and alternatives.** Status messages, chart summaries and notices are live regions. Every interactive chart has a descriptive label and a data table as its text alternative.
+- **Addresses and storage.** Page addresses carry page and filter choices only, never a chosen school or an observation. Saved views and preferences stay in browser storage and hold choices only, never data.
+- **Testing vocabulary.** Reports say which checks were rendered (a real browser drew the page), simulated (for example focus moved by script, contrast computed from styles) or not done. They do not claim full compliance without tests by people, on real devices and with screen readers.
+
+## 13. Writing convention: no em dashes (added in the Section 6.8 refinement)
+
+This is a permanent project convention for all authored text, not only Phase 6.
+
+- **Rule.** Do not use the em dash (U+2014) in authored, user-facing text. That covers dashboard text, chart titles and labels, tooltips, instructions, finding explanations, reports, README prose, notebook Markdown and other project documentation.
+- **Replacements.** Use natural punctuation that keeps the grammar and the statistical meaning: a period, a comma, a colon, a semicolon or parentheses. A heading that once joined a section number and its title with a dash now reads "Section 6.3: Correlation Heatmap". A table cell or display value that means "no value" says "n/a" (or states the reason) instead of showing a dash.
+- **Exceptions.** Original source data, exact quotations from sources, identifiers and machine-readable values are never edited just to remove punctuation. The en dash (U+2013) is a different character and may still appear in source values and ranges.
+- **Checks.** The Section 6.8 validation scans the dashboard package, the tracked reports, the README and the notebooks' Markdown cells for the character, and scans the rendered dashboard text outside quoted source fields.
+

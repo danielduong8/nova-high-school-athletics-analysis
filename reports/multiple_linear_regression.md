@@ -1,4 +1,4 @@
-# Section 5.2 — Multiple Linear Regression
+# Section 5.2: Multiple Linear Regression
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.2 (saved without outputs)
@@ -37,7 +37,7 @@ Section 5.2 describes how the association between a school's economically disadv
 | Reading SOL pass rate | `reading_sol_pass_rate_pct` | VDOE | school-year | percentage points | academic block |
 | Complete math SOL composite | `math_sol_composite_pct` | VDOE | school-year | percentage points | academic block (D3) |
 | Asian, Black, Hispanic, American Indian/Alaska Native, Native Hawaiian/Pacific Islander, Two or more races shares | `*_pct` | NCES CCD | school-year | percentage points | demographic block (D4) |
-| White share | omitted | NCES CCD | school-year | — | demographic reference |
+| White share | omitted | NCES CCD | school-year | n/a | demographic reference |
 | VHSL classification | `vhsl_class_3`, `_4`, `_5` | athletic dataset | school-year-sport | indicators | institutional block; reference Class 6 |
 | County median household income | `county_income_10k` | Census SAIPE (constant 2024 $) | county-year | $10,000 | exploratory area-level |
 | District school-age poverty | `district_poverty_pct` | Census SAIPE | school-district-year | percentage points | exploratory area-level |

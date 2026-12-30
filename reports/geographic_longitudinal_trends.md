@@ -198,8 +198,8 @@ The two Phase 3 flags are described, not explained. Their cause (actual economic
 | Hispanic, White, Asian, two-or-more shares (NCES) | small-to-modest | dominant | small |
 | Football win % | **small (near zero)** | substantial | substantial |
 | Basketball win % | **small (near zero)** | substantial | substantial |
-| County income (20 area-years, SAIPE) | 0.974 | — | 0.026 (within divisions over time) |
-| District child poverty (20 area-years, SAIPE) | 0.915 | — | 0.085 |
+| County income (20 area-years, SAIPE) | 0.974 | n/a | 0.026 (within divisions over time) |
+| District child poverty (20 area-years, SAIPE) | 0.915 | n/a | 0.085 |
 
 **Reading.**
 

@@ -7,88 +7,122 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: file:; frame-src 'self' about: data: blob:; child-src 'self' about: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>__PAGE_TITLE__</title>
 <!--
-  Section 6.7 integrated research dashboard: template (notebooks/nova_dashboard/web/dashboard_template.html).
-  Method-only: this file holds no data. notebooks/04_data_visualization.ipynb (Section 6.7) inserts the
-  stylesheet, Plotly.js, the scripts and one JSON payload, and writes the page to the git-ignored
-  data/processed/visualization/dashboard/ folder. The page makes no network request: the
-  Content-Security-Policy above forbids every connection, and the Section 6.6 map is embedded as a
+  Integrated research dashboard: template (notebooks/nova_dashboard/web/dashboard_template.html).
+  Built in Section 6.7, redesigned in Section 6.8. Method-only: this file holds no data.
+  notebooks/04_data_visualization.ipynb inserts the stylesheet, Plotly.js, the scripts and one JSON payload, and
+  writes the page to the git-ignored data/processed/visualization/dashboard/ folder. The page makes no network
+  request: the Content-Security-Policy above forbids every connection, and the Section 6.6 map is embedded as a
   same-origin document. The validated static figures are read from the sibling section folders.
 -->
 <style>__STYLES__</style>
 </head>
-<body>
+<body data-mode="simple" data-page="overview">
 <a class="skip" href="#main">Skip to the dashboard content</a>
+<div id="loading" class="loading" role="status" aria-live="polite"><div class="spinner" aria-hidden="true"></div><p>Loading the research dashboard…</p></div>
+
 <header class="topbar">
-  <div class="wrap">
-    <div class="banner" id="banner" role="note"></div>
+  <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false"><span class="ico" aria-hidden="true">☰</span><span class="sr-only">Open the section menu</span></button>
+  <button type="button" class="icon-btn collapse-btn" id="collapse-btn" aria-controls="sidebar" aria-expanded="true"><span class="ico" aria-hidden="true">⇤</span><span class="sr-only" id="collapse-lbl">Collapse the section menu</span></button>
+  <div class="brand">
     <p class="project" id="project"></p>
     <h1 id="title"></h1>
   </div>
-</header>
-
-<nav class="pagenav" aria-label="Dashboard pages">
-  <div class="wrap"><ul id="nav"></ul></div>
-</nav>
-
-<section class="filterbar" aria-labelledby="filters-h">
-  <div class="wrap">
-    <h2 id="filters-h" class="sr-only">Filters</h2>
-    <form id="filters" onsubmit="return false">
-      <div class="ctl ctl-sport">
-        <span class="lbl" id="f-sport-l">Sport</span>
-        <div class="seg" role="group" aria-labelledby="f-sport-l" id="f-sport"></div>
-      </div>
-      <div class="ctl"><label for="f-year">Season</label><select id="f-year"></select></div>
-      <div class="ctl"><label for="f-division">School division</label><select id="f-division"></select></div>
-      <div class="ctl"><label for="f-group">Economic disadvantage group</label><select id="f-group"></select></div>
-      <div class="ctl"><label for="f-scenario">Sample</label><select id="f-scenario"></select></div>
-      <div class="ctl ctl-wide">
-        <label for="f-school">Find a school</label>
-        <div class="row">
-          <input type="search" id="f-school" list="school-list" autocomplete="off" placeholder="Type a name, then Enter">
-          <datalist id="school-list"></datalist>
-          <button type="button" id="f-school-clear" class="ghost" aria-label="Clear the selected school">Clear</button>
-        </div>
-      </div>
-      <div class="ctl"><span class="lbl">&nbsp;</span><button type="button" id="f-reset" class="primary">Reset filters</button></div>
-    </form>
-    <details class="saved" id="saved-panel">
-      <summary>Saved views</summary>
-      <div class="saved-body">
-        <p class="note">Saved on this computer only (browser storage). A saved view holds filter and page choices, never data.</p>
-        <div class="row">
-          <label for="sv-name" class="sr-only">Name for this view</label>
-          <input type="text" id="sv-name" maxlength="60" placeholder="Name this view">
-          <button type="button" id="sv-save">Save current view</button>
-        </div>
-        <div class="row">
-          <label for="sv-list" class="sr-only">Saved views</label>
-          <select id="sv-list"></select>
-          <button type="button" id="sv-open">Open</button>
-          <button type="button" id="sv-delete" class="ghost">Delete</button>
-        </div>
-      </div>
-    </details>
+  <div class="mode" role="group" aria-labelledby="mode-l">
+    <span class="mode-l" id="mode-l">View</span>
+    <button type="button" id="mode-simple" data-mode="simple" aria-pressed="true">Simple</button>
+    <button type="button" id="mode-advanced" data-mode="advanced" aria-pressed="false">Advanced</button>
   </div>
-</section>
+</header>
+<div class="banner" id="banner" role="note"></div>
 
-<div class="wrap">
-  <div id="active" class="active" role="status" aria-live="polite"></div>
-  <section id="walk" class="walk" hidden aria-labelledby="walk-h" tabindex="-1">
-    <h2 id="walk-h"></h2>
-    <p id="walk-text"></p>
-    <div class="row">
-      <button type="button" id="walk-prev">Previous step</button>
-      <button type="button" id="walk-next" class="primary">Next step</button>
-      <button type="button" id="walk-end" class="ghost">End walkthrough</button>
-      <span id="walk-count" class="note"></span>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Dashboard sections">
+    <nav class="pagenav" aria-label="Dashboard pages"><ul id="nav"></ul></nav>
+    <div class="side-foot">
+      <div class="saved" id="saved-panel">
+        <button type="button" class="sv-toggle" id="sv-toggle" aria-expanded="false" aria-controls="sv-body"><span class="sv-ico" aria-hidden="true">▸</span><span class="sv-t">Saved views</span><span class="sv-count" id="sv-count"></span></button>
+        <div class="saved-body" id="sv-body" role="region" aria-labelledby="sv-toggle" hidden>
+          <div class="sv-head">
+            <p class="note">Saved on this computer only (browser storage). A saved view holds page, filter and chart choices, never data.</p>
+            <button type="button" class="sv-close" id="sv-close" aria-label="Close the saved views panel" title="Close (Escape)">×</button>
+          </div>
+          <label for="sv-name">Name for the current view</label>
+          <div class="row nowrap">
+            <input type="text" id="sv-name" maxlength="60" placeholder="For example: football by division" aria-describedby="sv-hint">
+            <button type="button" id="sv-clear" class="sv-clear" aria-label="Clear the name without saving" disabled>Clear</button>
+          </div>
+          <p class="note" id="sv-hint">Type a name to save. Escape clears an unfinished name.</p>
+          <button type="button" id="sv-save" class="sv-primary" disabled>Save current view</button>
+          <label for="sv-list">Your saved views</label>
+          <select id="sv-list"></select>
+          <div class="row">
+            <button type="button" id="sv-open">Open</button>
+            <button type="button" id="sv-delete" class="danger" aria-label="Delete the selected saved view">Delete</button>
+          </div>
+          <p class="sv-status" id="sv-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
-  </section>
-  <main id="main" tabindex="-1"></main>
-  <footer id="footer"></footer>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="content">
+    <section class="filterbar" id="filterbar" aria-labelledby="filters-h">
+      <div class="filter-head">
+        <h2 id="filters-h" class="filters-title">Filters</h2>
+        <button type="button" class="filters-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="true">Filters <span class="count" id="filters-count"></span></button>
+        <button type="button" id="f-reset" class="reset">Reset filters</button>
+      </div>
+      <form id="filters" onsubmit="return false">
+        <div class="ctl ctl-sport">
+          <span class="lbl" id="f-sport-l">Sport</span>
+          <div class="seg" role="group" aria-labelledby="f-sport-l" id="f-sport"></div>
+        </div>
+        <div class="ctl"><label for="f-year">Season</label><select id="f-year"></select></div>
+        <div class="ctl"><label for="f-division">School division</label><select id="f-division"></select></div>
+        <div class="ctl"><label for="f-group">Economic disadvantage group</label><select id="f-group"></select></div>
+        <div class="ctl adv"><label for="f-scenario">Sample <span class="tag">advanced</span></label><select id="f-scenario"></select></div>
+        <div class="ctl ctl-wide">
+          <label for="f-school">Highlight a school</label>
+          <div class="row nowrap">
+            <input type="search" id="f-school" list="school-list" autocomplete="off" placeholder="Type a school name">
+            <datalist id="school-list"></datalist>
+            <button type="button" id="f-school-go" aria-label="Highlight the school typed in the box">Find</button>
+            <button type="button" id="f-school-clear" class="ghost" aria-label="Clear the highlighted school">Clear</button>
+          </div>
+        </div>
+      </form>
+      <div id="active" class="active" role="status" aria-live="polite"></div>
+    </section>
+
+    <main id="main" tabindex="-1"></main>
+    <footer id="footer"></footer>
+  </div>
 </div>
 
-<script>__PLOTLY_JS__</script>
+<div id="tour-ring" class="tour-ring" hidden aria-hidden="true"></div>
+<div id="tour" class="tour" role="dialog" aria-modal="false" aria-labelledby="tour-h" aria-describedby="tour-text" hidden>
+  <div class="tour-top">
+    <span class="tour-step" id="tour-step"></span>
+    <button type="button" class="tour-close" id="tour-close" aria-label="Close the tour" title="Close the tour (Escape)">×</button>
+  </div>
+  <div class="tour-bar" id="tour-bar" role="progressbar" aria-label="Tour progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><div class="tour-fill" id="tour-fill"></div></div>
+  <h2 id="tour-h" tabindex="-1"></h2>
+  <p id="tour-text"></p>
+  <p class="note" id="tour-missing" hidden>The element this step describes is not visible at this screen size or in this view.</p>
+  <button type="button" class="tour-try" id="tour-try" hidden></button>
+  <p class="tour-done" id="tour-done" tabindex="-1" role="status" aria-live="polite"></p>
+  <div class="tour-nav">
+    <button type="button" class="ghost" id="tour-skip">Skip tour</button>
+    <span class="tour-gap"></span>
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" class="primary" id="tour-next">Next</button>
+    <button type="button" id="tour-restart" hidden>Restart</button>
+    <button type="button" class="primary" id="tour-finish" hidden>Finish</button>
+  </div>
+</div>
+
+<script id="plotly-src">__PLOTLY_JS__</script>
 <script id="dash-data" type="application/json">__PAYLOAD__</script>
 <script>
 __APP_JS__

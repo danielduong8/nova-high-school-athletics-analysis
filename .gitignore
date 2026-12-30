@@ -248,6 +248,14 @@ data/raw/economic_sources/20*/
 data/raw/geographic_sources/20*/
 # (public-domain Census files; re-download with scripts/09_collect_geographic_boundaries.py,
 #  verified against data/raw/geographic_sources/download_manifest.csv)
+# Census tract boundaries and ACS 5-year bulk tables (Section 6.8 neighborhood context)
+data/raw/tract_context_sources/20*/
+# (public-domain Census files; re-download with scripts/11_collect_tract_context.py,
+#  verified against data/raw/tract_context_sources/download_manifest.csv)
+# Official high school attendance boundaries (Section 6.8 final refinement): personal or internal research use only,
+# never redistributed (Fairfax County GIS terms). Re-download with scripts/12_collect_attendance_boundaries.py,
+# verified against data/raw/attendance_boundary_sources/download_manifest.csv
+data/raw/attendance_boundary_sources/20*/
 
 # ---------------------------------------------------------------------------
 # Datasets with UNRESOLVED redistribution permission (Section 2.6 audit)

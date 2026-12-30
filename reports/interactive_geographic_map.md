@@ -1,4 +1,4 @@
-# Section 6.6 — Interactive Geographic Map
+# Section 6.6: Interactive Geographic Map
 
 **Notebook:** `notebooks/04_data_visualization.ipynb`, cells `s66-000` to `s66-031` (saved without outputs)
 **Tracked, data-free assets:** `notebooks/assets/geographic_map_template.html`, `notebooks/assets/geographic_map_test_harness.js`

@@ -27,6 +27,8 @@ How are socioeconomic conditions, school demographics and academic performance a
 | School directory, IDs, race/ethnicity, coordinates | NCES Common Core of Data (ELSI) | `data/raw/school_directory.xls` |
 | County income and poverty; school-district poverty | U.S. Census Bureau SAIPE | `data/raw/county_economic_indicators.csv`, `district_economic_indicators.csv` |
 | School-division boundaries (map only; not attendance zones) | U.S. Census Bureau cartographic boundary file, 2024, Virginia unified school districts (public domain) | `data/raw/geographic_sources/2024/cb_2024_51_unsd_500k.zip` (git-ignored; re-download with script 09) |
+| Neighborhood context: the census tract containing each school (dashboard only; not an analysis input) | U.S. Census Bureau ACS 2020-2024 5-year table-based Summary File (B19013, B17020) and 2024 TIGER/Line census tracts (public domain) | `data/raw/tract_context_sources/2024/` (git-ignored; re-download with script 11) |
+| High school attendance boundaries, Fairfax County only, 2026-27 (local dashboard only, drawn on request; not an analysis input) | Fairfax County GIS, High School Attendance Areas layer; reproduction for internal or personal use only, no redistribution | `data/raw/attendance_boundary_sources/2026_27/` (git-ignored; re-download with script 12) |
 
 The full documentation:
 - [`reports/data_sources.md`](reports/data_sources.md): master source documentation.
@@ -50,14 +52,16 @@ data/raw/                    primary datasets (raw, unmodified)
   athletic_sources/          eligible-school frame, manual records, parsed tables, manifests
   economic_sources/          Census download manifest; bls_cpi_u/ CPI-U reference data (Section 3.4)
   geographic_sources/        Census boundary download manifest (Section 6.6; the zip itself is git-ignored)
+  tract_context_sources/     Census tract and ACS download manifest (Section 6.8 refinement; the files are git-ignored)
+  attendance_boundary_sources/  Fairfax attendance-boundary manifest and school crosswalk (Section 6.8 final refinement; the files are git-ignored)
 data/processed/              Section 3 outputs, git-ignored (local only; see below)
   standardized/ cleaned/ features/ merged/   intermediate stages 3.2-3.5
   final/                     final analysis-ready datasets, schema, manifest, provenance (3.6)
 notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
 notebooks/02-04_*.ipynb       Phase 4 EDA, Phase 5 modelling, Phase 6 visualization (saved without outputs)
 notebooks/assets/             data-free map page template and browser test harness (Section 6.6)
-notebooks/nova_dashboard/     data-free dashboard package: Python modules and web/ template, styles, scripts, test harness (Section 6.7)
-scripts/                     01-09 collection, build and validation scripts; 10 opens the local dashboard (Section 6.7)
+notebooks/nova_dashboard/     data-free dashboard package: Python modules and web/ template, styles, scripts, test harnesses (Sections 6.7-6.8)
+scripts/                     01-09 collection, build and validation scripts; 10 opens the local dashboard (Sections 6.7-6.8); 11 downloads the tract context files; 12 the Fairfax attendance boundaries
 reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
 visuals/                     (empty; later sections)
 ```
@@ -78,9 +82,18 @@ python 04_build_athletic_dataset.py      # needs the hand-transcribed standings 
 python 05_validate_athletic_dataset.py
 python 08_collect_economic_data.py       # independent; optional `pip install xlrd` adds one cross-check
 python 09_collect_geographic_boundaries.py   # independent; Census school-division boundaries for the Section 6.6 map
+python 11_collect_tract_context.py       # independent; Census tracts and ACS 5-year tables for the dashboard's neighborhood context
+python 12_collect_attendance_boundaries.py   # independent; Fairfax 2026-27 high school attendance areas (personal research use only)
 ```
 
-After the notebooks have run, `python scripts/10_open_dashboard.py` checks the Section 6.7 dashboard against its hashes and opens it from the local file (no server, no network request).
+After the notebooks have run, `python scripts/10_open_dashboard.py` checks the dashboard against its hashes and opens it from the local file (no server, no network request).
+
+**Opening the dashboard on Windows with WSL.** Run the script inside WSL, from the repository folder: `python3 scripts/10_open_dashboard.py`.
+- A plain WSL installation has no Linux browser, so the script detects WSL and opens the page in the Windows default browser. It uses the Windows form of the path and tries `wslview` (if installed), `cmd.exe start`, `explorer.exe` and PowerShell in turn.
+- It always prints two addresses: one for Linux browsers and one for Windows browsers (`file://wsl.localhost/...`).
+- If no window opens, paste the Windows address into Chrome, Edge or Firefox, or paste the printed Windows path into File Explorer and double-click the file.
+- `--no-browser` only checks and prints; `--dry-run` shows how the page would be opened; `--method explorer` (or `cmd`, `powershell`, `wslview`, `webbrowser`) forces one method.
+- The local dashboard contains restricted data: keep it on this computer.
 
 Some steps cannot be reproduced by script:
 - The NCES and VDOE files are manual exports.
@@ -144,6 +157,10 @@ Keep the executed copy outside the repository, because its outputs contain restr
 - Woodson High was officially renamed Carter G. Woodson High School (School Board approval 9 Nov 2023). The data files still say "Woodson High"; the standardized data use the new display name with the same identifiers.
 - `school_enrollment.xlsx` overlaps the study period for 2024-25 only. It is recommended not to use it; enrollment for all four years comes from the VDOE total-enrollment file and NCES.
 
+## Writing and presentation conventions
+- Authored text (dashboard text, chart labels, reports, README and notebook Markdown) does not use em dashes. Use periods, commas, colons, semicolons or parentheses instead. Source data, exact quotations and identifiers are left as they are. See [`reports/visualization_accessibility_standard.md`](reports/visualization_accessibility_standard.md) §13.
+- Figures and the dashboard follow the Phase 6 accessibility standard in the same file.
+
 ## Project status
 - **Phase 2 (data collection and documentation): complete** (Sections 2.1-2.6).
 - A build defect that left the basketball champion markers (`novahoops_flags`) empty was corrected on 21 Dec 2026. Only that column changed; see audit §7 and §12.
@@ -162,7 +179,7 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - The method write-ups are [`reports/simple_linear_regression.md`](reports/simple_linear_regression.md), [`reports/multiple_linear_regression.md`](reports/multiple_linear_regression.md), [`reports/fixed_effects_interactions.md`](reports/fixed_effects_interactions.md), [`reports/model_diagnostics_sensitivity.md`](reports/model_diagnostics_sensitivity.md) and [`reports/statistical_interpretation.md`](reports/statistical_interpretation.md). They describe methods only; numerical results are kept locally in the git-ignored `data/processed/modeling/`.
   - Section 5.5 re-verifies the 5.4 multiplicity, bootstrap and fractional-logit procedures; assigns every model to one of twelve roles; builds a master registry of estimates with estimand types, units and sample coverage; assesses the original hypotheses in their original wording; traces every interpretive claim to the registry; and documents nineteen limitations. Hypothesis assessments and other results stay in the git-ignored `data/processed/modeling/statistical_interpretation/` and are provisional associations, not causal findings.
   - The Phase 6 visualization requirements are in [`reports/statistical_visualization_handoff.md`](reports/statistical_visualization_handoff.md).
-- **Phase 6 (data visualization): in progress.**
+- **Phase 6 (data visualization): complete** (Sections 6.1-6.8, finished 30 Dec 2026; all Section 6.8 refinements approved).
   - Section 6.1 (scatterplots and regression lines) is complete in `notebooks/04_data_visualization.ipynb` (saved without outputs). It draws economically disadvantaged share against overall win % by sport, using the validated Phase 5 models:
     - the unadjusted line;
     - the year-standardized year-fixed-effects prediction;
@@ -207,13 +224,30 @@ Keep the executed copy outside the repository, because its outputs contain restr
   - The map is a standalone Plotly page with Plotly.js inlined and no basemap tiles, so it runs offline and makes no network requests (no new dependency). Its JavaScript only displays values precomputed in Python, and rendered interactions are tested in a local headless browser. The map is split into dashboard-ready layers (geography, filtering, measures, rendering, profiles, styling and metadata) for Section 6.7.
   - Two pages are written to the git-ignored `data/processed/visualization/geographic_map/`: a local research page (restricted data; never to be shared) and a public-data-only *candidate* page (not approved for release). The method write-up is [`reports/interactive_geographic_map.md`](reports/interactive_geographic_map.md).
   - Section 6.7 (integrated interactive dashboard) is built in the same notebook. It is a single offline page (no server, no new dependency) produced by the data-free package `notebooks/nova_dashboard/`:
-    - seven pages: overview with guided walkthrough, geographic explorer, economic disadvantage, academics and school traits, changes over time, statistical findings, and methods and limits;
+    - seven pages: overview with a guided walkthrough (replaced by an interactive tour in Section 6.8), geographic explorer, economic disadvantage, academics and school traits, changes over time, statistical findings, and methods and limits;
     - all 33 Section 6.1-6.5 figures are placed (28 as interactive views with the static original as reference, five as static figures); the Section 6.6 map is embedded unchanged and synchronised with the dashboard;
     - shared filters (sport, season, division, ED group, sample, school) follow an explicit compatibility policy: descriptive values are recalculated with the existing 6.2/6.4 functions where supported, model lines, saved estimates and intervals never change with a filter, and unsupported combinations say so;
     - every drawn value is checked against the source tables in a headless browser, which also shows that no network request is made. The address and saved views hold filter choices only.
   - The local dashboard (restricted data) and a public-data-only *candidate* (not approved for release) are written to the git-ignored `data/processed/visualization/dashboard/`. The method write-up is [`reports/integrated_interactive_dashboard.md`](reports/integrated_interactive_dashboard.md).
-- **Next:** Section 6.8 (dashboard testing, design refinement and usability validation), after review and approval of Section 6.7.
-- **Not yet done:** Section 6.8 and Phases 7-8 (see the phase structure below).
+  - Section 6.8 (dashboard testing, design refinement and usability validation) completes Phase 6 in the same notebook. A first-time-visitor audit of the 6.7 page led to a redesign, all of it presentation only (no model, interval, sample or selection rule changes):
+    - seven question-led pages (Home, Explore Schools, Economic Disadvantage and Sports, School Characteristics, Trends Over Time, Research Findings, About the Study) in a collapsible sidebar, with a phone menu and browser Back/Forward;
+    - a homepage with the research question, coverage figures and shortcuts;
+    - simple and advanced viewing modes that draw identical results, with plain-English finding texts derived from the claims table;
+    - the curved basketball line disabled for football, with an automatic fallback;
+    - Trends Over Time with seven measures, eight comparisons, up to five schools and an optional regional benchmark (new yearly values are averages of validated map values, recomputed independently);
+    - narrow-screen map and chart presentation; one copy of Plotly.js instead of two;
+    - a WSL-aware launch script.
+  - The page is tested in headless Chrome and Edge through its controls, at emulated widths from 360 to 1440 px, for speed and for confidentiality. The report separates rendered, simulated and still-manual tests; full accessibility compliance is not claimed. Test records stay in the git-ignored `data/processed/visualization/dashboard_testing/`. The method write-up is [`reports/dashboard_testing_usability_validation.md`](reports/dashboard_testing_usability_validation.md).
+  - **Refinement after the personal review (Section 6.8.R).** Presentation and context only:
+    - authored text no longer uses em dashes (a permanent convention: `CLAUDE.md` and the accessibility standard §13);
+    - an interactive guided tour from the homepage replaces the passive walkthrough. It moves between pages, outlines the real controls, offers optional "Try it" actions (school search, model line, school comparison, robustness view), and supports Back, Next, Skip, Close, Finish, Restart and Escape. When it ends, it restores the earlier state;
+    - the saved-views panel is collapsed by default. It has a Close button, a Clear button for unfinished names, Escape handling, disabled states, save and delete feedback, and an Undo for deletions;
+    - supplementary neighborhood context in each school's map profile (Geographic Explorer): the census tract that contains the school building, with median household income, poverty and child poverty (ACS 2020-2024 5-year), margins of error and coverage notes. An all-schools comparison table sits below the map, collapsed by default. It is kept apart from the dataset and the models (script 11; results in the git-ignored `data/processed/visualization/tract_context/`);
+    - optional attendance boundaries for the 24 Fairfax schools that have one, drawn on request from the school's profile. They are Fairfax County's 2026-27 layer (after the study period, labelled as present-day context), used under the county's personal-use terms, local page only. Prince William, Loudoun, Arlington and Alexandria were deferred (`reports/dashboard_testing_usability_validation.md`, section 12).
+  - **Final wording correction and completion (30 Dec 2026).** The attendance-boundary explanations for the divisions without boundaries now use neutral wording ("Verified attendance boundary data is not currently included for ..."). The page no longer mentions internal development details; the reasons for each deferral stay in the Section 6.8 report (§12.3) and in `reports/data_sources.md` §2.6-2.7. The two full runs of the approved refinement passed 830/830 checks (6.1 51, 6.2 72, 6.3 93, 6.4 102, 6.5 121, 6.6 101, 6.7 134, 6.8 156). The regenerated page was then checked with one validation run (830/830) and targeted wording, boundary and preservation checks (report §13).
+  - The public-data-only candidate remains **not approved for release**, and all redistribution restrictions stay in effect.
+- **Next:** Phase 7 (research report and conclusions) begins only after separate approval.
+- **Not yet done:** the manual tests listed in the Section 6.8 report (usability sessions, real devices, screen readers, Firefox and Safari) and Phases 7-8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
 **Project phases**
@@ -226,4 +260,4 @@ Keep the executed copy outside the repository, because its outputs contain restr
 | 7 | Research Report and Conclusions (7.6 prepare the executive summary) |
 | 8 | Publication and Professional Development |
 
-**Planned visualization scope (recorded 23 Dec 2026; not yet implemented).** The dashboard is planned to support school profiles, socioeconomic comparisons, longitudinal trends, sport comparisons and regression results, with interactive filters. Two versions will be kept distinct while redistribution permissions are unresolved: a **full local research version** (may read the restricted VDOE and athletic data; never committed or published) and a **publication-safe version** (public-domain NCES/SAIPE data, structural counts and approved aggregate results only).
+**Planned visualization scope (recorded 23 Dec 2026; implemented in Sections 6.6-6.8).** The dashboard supports school profiles, socioeconomic comparisons, longitudinal trends, sport comparisons and regression results, with interactive filters. Two versions are kept distinct while redistribution permissions are unresolved: a **full local research version** (may read the restricted VDOE and athletic data; never committed or published) and a **publication-safe version** (public-domain NCES/SAIPE data, structural counts and approved aggregate results only).

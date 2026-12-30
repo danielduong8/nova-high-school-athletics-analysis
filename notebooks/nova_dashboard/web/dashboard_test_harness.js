@@ -1,8 +1,11 @@
-// Section 6.7 rendered-interaction test harness (notebooks/nova_dashboard/web/dashboard_test_harness.js).
+// Section 6.7 rendered-interaction test harness (notebooks/nova_dashboard/web/dashboard_test_harness.js), adapted in Section 6.8:
+// it runs in advanced mode (where every card part, including the original technical wording, is on screen), records the
+// baseline / adjusted / within-school table on the Research Findings page, and compares the map frame with the page rebuilt
+// from the stored template and the shared Plotly bundle. The Section 6.8 checks use their own harness (dashboard_usability_harness.js).
 // Method-only: holds no data. The notebook inserts it, with a JSON test specification, into a COPY of the dashboard page
 // in the git-ignored interaction_tests/ folder and opens that copy in headless Chrome (--dump-dom). It drives the page
 // through its real controls (navigation, filter selects, sport buttons, search box, reset, view selects, saved views,
-// walkthrough buttons, the embedded map's controls and mouse clicks) and records what was rendered. It judges nothing:
+// guided tour buttons, the embedded map's controls and mouse clicks) and records what was rendered. It judges nothing:
 // the notebook compares the record with values computed independently in Python from the source tables.
 (async function () {
   "use strict";
@@ -41,10 +44,11 @@
     if (s.page && D().state.page !== s.page) { document.querySelector('#nav button[data-page="' + s.page + '"]').click(); await settle(); }
     if (s.sport && D().state.sport !== s.sport) { document.querySelector('#f-sport button[data-sport="' + s.sport + '"]').click(); await settle(); }
     for (const [k, id] of [["year", "f-year"], ["division", "f-division"], ["group", "f-group"], ["scenario", "f-scenario"]]) if (k in s) await setSelect(id, s[k]);
-    for (const [k, v] of Object.entries(s.vo || {})) await setSelect("vo-" + k, v);
+    for (const [k, v] of Object.entries(s.vo || {})) { const e = $("vo-" + k); if (e && e.tagName === "SELECT") await setSelect("vo-" + k, v); }
   }
   try {
     await D().ready;
+    D().setMode("advanced"); await settle();
     const T = JSON.parse(document.getElementById("nova-test-spec").textContent);
     R.initial = {hash: location.hash, state: snap()};
     // 1. every page through the navigation buttons
@@ -70,10 +74,12 @@
                 parts: parts, visible: vis(c), width: Math.round(c.getBoundingClientRect().width), height: Math.round(c.getBoundingClientRect().height),
                 button: !!c.querySelector("button[data-go]")};
       }),
-      compare: Array.from(ov.querySelectorAll("table.compare-estimands tbody tr")).map(r => ({sport: r.dataset.sport, visible: vis(r),
-        cells: Array.from(r.querySelectorAll("td")).map(td => ({claim: td.dataset.claim, key: td.dataset.key, text: td.textContent}))})),
       headings: Array.from(ov.querySelectorAll("h3, h4")).map(h => h.tagName + " " + h.textContent),
       supp_heading: (ov.querySelector("section.supp h3") || {}).textContent || null};
+    // 1c. the baseline / adjusted / within-school table (on the Research Findings page since Section 6.8)
+    document.querySelector('#nav button[data-page="findings"]').click(); await settle();
+    R.overview.compare = Array.from(document.querySelectorAll("#page-findings table.compare-estimands tbody tr")).map(r => ({sport: r.dataset.sport, visible: vis(r),
+      cells: Array.from(r.querySelectorAll("td")).map(td => ({claim: td.dataset.claim, key: td.dataset.key, text: td.textContent}))}));
     // 2. filter states through the real controls
     for (const s of T.states) {
       await applyUI(s);
@@ -107,7 +113,7 @@
     document.querySelector('#nav button[data-page="geography"]').click(); await settle(); await wait(1500);
     const fr = $("map-frame"), W = fr.contentWindow, M = W.NOVA_MAP, mm = W.document;
     R.map.srcdoc_len = fr.srcdoc.length; R.map.shim = fr.srcdoc.indexOf('data-dashboard-shim="1"') >= 0;
-    R.map.inner_without_shim_equal = fr.srcdoc.replace(/<script data-dashboard-shim="1">[\s\S]*?<\/script>/, "") === D().payload.map.html;
+    R.map.inner_without_shim_equal = fr.srcdoc.replace(/<script data-dashboard-shim="1">[\s\S]*?<\/script>/, "") === mapHtml();
     R.map.hidden_header = ["banner", "title", "subtitle"].map(id => W.getComputedStyle(mm.getElementById(id)).display);
     R.map.initial = {inner: Object.assign({}, M.state), outer: snap()};
     D().setState({sport: T.map.push.sport, year: T.map.push.year, division: T.map.push.division}); await settle(); await wait(400);
@@ -139,21 +145,24 @@
     R.corr_fix = {before: {hidden: before.hidden, empty: before.empty, status: before.status}, fix_visible: fixVisible, after: {state: snap(), hidden: $("chart-corr").hidden}};
     // 8. saved views (browser storage, filter choices only)
     D().setState({page: "trends", sport: T.saved.sport, year: T.saved.year, division: "all", group: T.saved.group, scenario: "S1", school: T.saved.school}); await settle();
-    $("sv-name").value = "harness view"; $("sv-save").click(); await settle();
+    if ($("sv-body").hidden) $("sv-toggle").click();
+    $("sv-name").value = "harness view"; $("sv-name").dispatchEvent(new Event("input", {bubbles: true})); $("sv-save").click(); await settle();
     const stored = localStorage.getItem("nova_dashboard_saved_views_v1");
     $("f-reset").click(); await settle();
     $("sv-list").value = "harness view"; $("sv-open").click(); await settle();
     R.saved = {restored: snap(), stored_keys: Object.keys(JSON.parse(stored)["harness view"]), stored_state: JSON.parse(stored)["harness view"].state, stored_len: stored.length};
     $("sv-list").value = "harness view"; $("sv-delete").click(); await settle();
     R.saved.after_delete = Object.keys(D().savedViews());
-    // 9. guided walkthrough through its buttons
+    // 9. guided tour through its buttons (Section 6.8 refinement; the detailed tour tests are in dashboard_tour_harness.js)
     document.querySelector('#nav button[data-page="overview"]').click(); await settle();
-    $("walk-start").click(); await settle();
-    for (let i = 0; i < T.walk_steps; i++) {
-      R.walk.push({heading: $("walk-h").textContent, page: D().state.page, vo: Object.assign({}, D().view), visible: !$("walk").hidden});
-      if (i < T.walk_steps - 1) { $("walk-next").click(); await settle(); if (D().state.page === "geography") await wait(800); }
+    $("tour-start").click(); await settle();
+    for (let i = 0; i < T.tour_steps; i++) {
+      if (D().state.page === "geography") await wait(800);
+      R.walk.push({heading: $("tour-h").textContent, step: $("tour-step").textContent, page: D().state.page, vo: Object.assign({}, D().view), visible: !$("tour").hidden,
+                   ring: !$("tour-ring").hidden});
+      if (i < T.tour_steps - 1) { $("tour-next").click(); await settle(); }
     }
-    $("walk-end").click(); await settle();
+    $("tour-finish").click(); await settle();
     // 10. images: open every reference panel so that lazy images load, then count loaded files
     D().resetFilters(); await settle();
     const imgs = [];

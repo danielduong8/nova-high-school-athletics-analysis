@@ -1,4 +1,4 @@
-# Section 5.1 — Simple Linear Regression
+# Section 5.1: Simple Linear Regression
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.1 (saved without outputs)

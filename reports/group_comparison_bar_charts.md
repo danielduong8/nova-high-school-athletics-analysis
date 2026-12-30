@@ -1,4 +1,4 @@
-# Section 6.2 — Group Comparison Bar Charts (method report)
+# Section 6.2: Group Comparison Bar Charts (method report)
 
 **Notebook:** `notebooks/04_data_visualization.ipynb` (cells `s62-000` to `s62-032`, saved without outputs)
 **Local outputs:** `data/processed/visualization/group_comparisons/` (git-ignored)

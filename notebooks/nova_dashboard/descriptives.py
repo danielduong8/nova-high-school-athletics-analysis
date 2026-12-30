@@ -58,3 +58,34 @@ def trend_cube(sports, scenarios, divisions, years, groups, recompute_trend):
                             out.append({"sport": sport, "scenario": scen, "division": div, "group_type": gtype,
                                         "group": "all" if g is None else g, "academic_year": y, **r})
     return pd.DataFrame(out)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Section 6.8: longitudinal comparison values for Trends Over Time.
+# One generic routine averages unit rows (team-seasons or school-years) by division, grouping and season. It is applied
+# first to full-season win % and to the economically disadvantaged share, where Section 6.4 already stored every value:
+# the notebook requires an exact match there before the same routine is used for the other measures.
+# ---------------------------------------------------------------------------------------------------------
+def longitudinal_cube(rows, years, divisions, groups, sport_col="sport"):
+    """Yearly averages of `value` for every sport x division (or "All") x grouping x group x season.
+
+    rows: one row per unit with columns sport, school, division, year, value (never missing: rows without a value are
+          left out before this call), group (that season's frozen economic disadvantage group, or missing) and cohort
+          (the school's 2021-22 group, or missing).
+    Groupings: "none" (all rows), "dynamic" (group of that season), "cohort" (2021-22 group). The average is the plain
+    mean of the unit values (average team for team-seasons, average school for school-years); n counts units and
+    schools counts distinct schools. A cell without rows has no value (never zero)."""
+    out = []
+    for sport, d0 in rows.groupby(sport_col, sort=False):
+        for div in ["All"] + list(divisions):
+            d1 = d0 if div == "All" else d0[d0["division"] == div]
+            for gtype, col, glist in (("none", None, ["all"]), ("dynamic", "group", list(groups)), ("cohort", "cohort", list(groups))):
+                for g in glist:
+                    d2 = d1 if col is None else d1[d1[col] == g]
+                    for y in years:
+                        d3 = d2[d2["year"] == y]
+                        n = int(len(d3))
+                        out.append({"sport": sport, "division": div, "gtype": gtype, "group": g, "year": y,
+                                    "value": float(d3["value"].mean()) if n else np.nan, "n": n,
+                                    "schools": int(d3["school"].nunique()), "support": "observed" if n else "not observed"})
+    return pd.DataFrame(out)

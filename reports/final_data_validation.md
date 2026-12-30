@@ -183,7 +183,7 @@ Each final file was read back using **only** `final_column_types.csv` and compar
 |---|---|---|---|---|
 | `nova_high_schools_cleaned.csv` | 472 × 236 | 14,421 | 52,673 | 52,673 |
 | `school_year_panel.csv` | 236 × 172 | 3,999 | 20,031 | 20,031 |
-| `school_locations.csv` | 59 × 16 | 0 | — | — |
+| `school_locations.csv` | 59 × 16 | 0 | n/a | n/a |
 
 For all three files the following matched exactly:
 

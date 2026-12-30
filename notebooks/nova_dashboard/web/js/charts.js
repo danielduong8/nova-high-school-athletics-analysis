@@ -6,7 +6,7 @@ function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return "rgba(" + (
 function baseLayout(extra) {
   return Object.assign({showlegend: true, font: FONT, paper_bgcolor: "#FFFFFF", plot_bgcolor: "#FFFFFF", hovermode: "closest", margin: {l: 70, r: 20, t: 16, b: 60},
     hoverlabel: {bgcolor: "#FFFFFF", bordercolor: "#1F2933", font: {size: 14, color: "#1F2933"}, align: "left"},
-    legend: {orientation: "h", x: 0, xanchor: "left", y: -0.16, yanchor: "top", font: {size: 13}, itemclick: false, itemdoubleclick: false}}, extra || {});
+    legend: {orientation: "h", x: 0, xanchor: "left", y: -0.16, yanchor: "top", font: {size: NARROW() ? 12 : 13}, itemclick: false, itemdoubleclick: false}}, extra || {});
 }
 // Percent axes run from 0 to 100% (padded slightly so marks at exactly 0% or 100% are not cut by the frame).
 function PCT_AXIS(title, range) {
@@ -50,7 +50,7 @@ function dotTraces(obs, st, xLabel, xFmt) {
   const col = OPT.colors[st.sport], traces = [];
   const tr = (rows, name, marker) => ({type: "scatter", mode: "markers", name: name, x: rows.map(r => r.x), y: rows.map(r => r.win),
     customdata: rows.map(r => r.school), hovertext: rows.map(r => hoverObs(r, xLabel, xFmt)), hoverinfo: "text", marker: marker});
-  if (lo.length) traces.push(tr(lo, "Team-seasons outside the selection", {color: FADED, size: 6, opacity: 0.55, line: {width: 0}}));
+  if (lo.length) traces.push(tr(lo, "Team-seasons outside the selection", {color: FADED_68, size: 6, opacity: 1, line: {width: 0}}));
   const solid = hi.filter(r => !r.flagged), hollow = hi.filter(r => r.flagged);
   if (solid.length) traces.push(tr(solid, active ? "Each dot: one team's season in the selection" : "Each dot: one team's season", {color: col, size: 8, opacity: 0.72, line: {color: "#FFFFFF", width: 0.6}}));
   if (hollow.length) traces.push(tr(hollow, "Hollow: flagged reporting change in the share", {color: col, size: 8, symbol: "circle-open", line: {color: col, width: 1.6}}));
@@ -96,10 +96,11 @@ function buildScatter(st, vo) {
   const obs = rowsOf(DATA.scatter.obs, r => r.sport === st.sport).map(r => Object.assign(r, {x: r.ed}));
   const D = dotTraces(obs, st, "Economically disadvantaged", v => pct(v));
   const pl = pickLine(st, vo), data = [];
-  if (pl.line) data.push(...lineTraces(pl.line, st.sport === "football" ? OPT.colors.football_line : OPT.colors.boys_basketball_line, pl.line.label));
   data.push(...D.traces);
+  // the model line and its band are drawn after (above) the dots, so highlighting a season, group or school never hides a valid line
+  if (pl.line) data.push(...lineTraces(pl.line, st.sport === "football" ? OPT.colors.football_line : OPT.colors.boys_basketball_line, pl.line.label));
   const layout = baseLayout({xaxis: PCT_AXIS("Economically disadvantaged students (% of enrolled)"), yaxis: PCT_AXIS("Win percentage, full season (%)"),
-                             annotations: D.annotations, height: 560, margin: {l: 70, r: 20, t: 16, b: 70}});
+                             annotations: D.annotations, height: NARROW() ? 520 : 560, margin: {l: 64, r: 16, t: 16, b: 70}});
   let summary = "Showing " + plural(obs.length, "team-season") + " of " + SPORT_LABEL[st.sport].toLowerCase() + " from " +
                 plural(new Set(obs.map(r => r.school)).size, "school") + ". ";
   if (D.active) summary += plural(D.hi.length, "team-season") + " from " + plural(new Set(D.hi.map(r => r.school)).size, "school") + " match the selection (" + selectionWords(st) + "). ";
@@ -114,7 +115,7 @@ function buildAcademic(st, vo) {
   const obs = rowsOf(DATA.academic.obs, r => r.sport === st.sport && r.measure === m.id);
   const D = dotTraces(obs, st, m.short, v => pct(v));
   const xs = obs.map(r => r.x), lo = Math.max(0, Math.floor(Math.min(...xs) / 10) * 10);
-  const layout = baseLayout({xaxis: PCT_AXIS(m.axis + (lo > 0 ? " — axis starts at " + lo + "%" : ""), [lo, 100]), yaxis: PCT_AXIS("Win percentage, full season (%)"),
+  const layout = baseLayout({xaxis: PCT_AXIS(m.axis + (lo > 0 ? " (axis starts at " + lo + "%)" : ""), [lo, 100]), yaxis: PCT_AXIS("Win percentage, full season (%)"),
                              annotations: D.annotations, height: 520, margin: {l: 70, r: 20, t: 16, b: 70}});
   let summary = "Showing " + plural(obs.length, "team-season") + " with a published " + m.short.toLowerCase() + " (" + plural(new Set(obs.map(r => r.school)).size, "school") + "). ";
   if (D.active) summary += plural(D.hi.length, "team-season") + " match the selection (" + selectionWords(st) + "). ";
@@ -208,9 +209,14 @@ function buildCorr(st, vo) {
   return {data, layout, summary, empty, cells};
 }
 const TREND_GROUP_SYMBOL = OPT.quartile_symbols, SCEN_STYLE = OPT.scenario_styles;
+// ---------- Trends Over Time (Section 6.8) ----------
+// Every value comes from a validated table: full-season win % from the Section 6.4 recomputation (all weightings), the share by
+// region or division from Section 6.4, and the other measures from the Section 6.6 map values averaged in Python with the
+// Section 6.4 rules. Nothing is averaged, interpolated or filled in here; a season without a value stays a gap.
 function trendSeries(st, vo, sel) {
-  // sel: {division, gtype, group, scenario}; returns rows in season order with the chosen weighting.
-  const rows = rowsOf(DATA.trends.win, r => r.sport === st.sport && r.scenario === sel.scenario && r.division === sel.division &&
+  // sel: {division, gtype, group, scenario, sport}; full-season win % rows in season order (Section 6.4 recomputation)
+  const sport = sel.sport || st.sport;
+  const rows = rowsOf(DATA.trends.win, r => r.sport === sport && r.scenario === sel.scenario && r.division === sel.division &&
                       r.gtype === sel.gtype && r.group === sel.group && r.year !== "All years");
   const by = Object.fromEntries(rows.map(r => [r.year, r]));
   return OPT.years.map(y => by[y]);
@@ -220,105 +226,214 @@ function edSeries(division) {
   const by = Object.fromEntries(rows.map(r => [r.year, r]));
   return OPT.years.map(y => by[y]);
 }
-function trendTrace(series, metric, name, style, showCounts, countKey) {
-  const X = OPT.years.map(y => YEAR_LABEL[y]);
-  const y = series.map(r => (r && r[metric] !== null && r[metric] !== undefined) ? r[metric] : null);
-  const unit = countKey === "school_years" ? "school-year" : "team-season";
-  return Object.assign({type: "scatter", mode: showCounts ? "lines+markers+text" : "lines+markers", name: name, x: X, y: y, connectgaps: false,
-    text: showCounts ? series.map(r => r && r.schools ? plural(r.schools, "school") : "") : undefined, textposition: "top center", textfont: {size: 12, color: "#334155"},
-    hovertext: series.map((r, i) => "<b>" + esc(name) + "</b><br>" + esc(X[i]) + ": " + (y[i] === null ? "not observed" : pct(y[i])) +
-      (r ? "<br>" + plural(r[countKey] || 0, unit) + " · " + plural(r.schools || 0, "school") + "<br>" + esc(r.support) + (r.shift ? "<br>Reporting: " + esc(r.shift) : "") : "")),
-    hoverinfo: "text"}, style);
+function longSeries(metric, sport, division, gtype, group) {
+  const L = DATA.longitudinal;
+  if (!L) return OPT.years.map(() => undefined);
+  const rows = rowsOf(L.cube, r => r.metric === metric && r.sport === sport && r.division === division && r.gtype === gtype && r.group === group);
+  const by = Object.fromEntries(rows.map(r => [r.year, r]));
+  return OPT.years.map(y => by[y]);
+}
+function isTeamMeasure(m) { return TM[m].level === "team"; }
+// One line's points: [{value, n, schools, support, shift}] per season, plus what n counts and how the average is formed.
+function series(st, vo, sel) {
+  const m = vo.trend_measure, sport = sel.sport || st.sport;
+  if (m === "win") {
+    const s = trendSeries(st, vo, Object.assign({sport}, sel)), metric = vo.trend_weight;
+    return {pts: s.map(r => r ? {value: r[metric], n: r.team_seasons, schools: r.schools, support: r.support} : null), unit: "team-season",
+            weight: OPT.trend_weights.win.find(w => w.id === metric).label};
+  }
+  if (m === "ed" && sel.gtype === "none") {
+    const s = edSeries(sel.division), metric = vo.trend_ed_weight;
+    return {pts: s.map(r => r ? {value: r[metric], n: r.school_years, schools: r.schools, support: r.support, shift: r.shift} : null), unit: "school-year",
+            weight: OPT.trend_weights.ed.find(w => w.id === metric).label};
+  }
+  const team = isTeamMeasure(m), s = longSeries(m, team ? sport : "all", sel.division, sel.gtype, sel.group);
+  return {pts: s.map(r => r ? {value: r.value, n: r.n, schools: r.schools, support: r.support} : null), unit: team ? "team-season" : "school-year",
+          weight: team ? "Average team" : "Average school"};
+}
+function weightAvailable(vo) {
+  // which summary choices apply: all four for full-season win %; three for the share by region or division; otherwise the average only
+  const g = vo.trend_grouping;
+  if (g === "schools") return "none";
+  if (vo.trend_measure === "win") return "win";
+  if (vo.trend_measure === "ed" && (g === "region" || g === "division")) return "ed";
+  return "none";
+}
+function trendTrace(S, name, style, opts) {
+  opts = opts || {};
+  const X = OPT.years.map(y => YEAR_LABEL[y]), unitM = TM[opts.measure].unit;
+  const y = S.pts.map(p => (p && p.value !== null && p.value !== undefined) ? p.value : null);
+  return Object.assign({type: "scatter", mode: "lines+markers", name: name, x: X, y: y, connectgaps: false,
+    hovertext: S.pts.map((p, i) => "<b>" + esc(name) + "</b><br>" + esc(X[i]) + ": " + (y[i] === null ? "not observed" : fmtVal(y[i], unitM)) +
+      (p ? "<br>" + plural(p.n || 0, S.unit) + " · " + plural(p.schools || 0, "school") + (opts.weight ? "<br>" + esc(opts.weight) : "") +
+           (p.support && p.support !== "observed" ? "<br>" + esc(p.support) : "") + (p.shift ? "<br>Reporting: " + esc(p.shift) : "") : "")),
+    hoverinfo: "text", meta: {counts: S.pts.map(p => p ? p.schools : null)}}, style);
+}
+function schoolValues(id, vo, sport) {
+  // one school's own values (validated Section 6.6 map values), with the reason for every missing season
+  const m = TM[vo.trend_measure], L = DATA.longitudinal;
+  const rows = L ? rowsOf(L.schools, r => r.school === id && r.metric === m.id && r.sport === (m.level === "team" ? sport : "all")) : [];
+  const by = Object.fromEntries(rows.map(r => [r.year, r]));
+  return OPT.years.map(y => by[y] || null);
+}
+function directLabels(traces, unit) {
+  // a short label at each line's last observed season, nudged apart so that labels never sit on top of each other
+  const ends = traces.map(t => { let i = t.y.length - 1; while (i >= 0 && t.y[i] === null) i--; return i < 0 ? null : {t, i, y: t.y[i]}; }).filter(Boolean);
+  const vals = traces.flatMap(t => t.y.filter(v => v !== null)), span = Math.max(1, Math.max(...vals) - Math.min(...vals));
+  const gap = (unit === "count" ? span : 100) * 0.068;
+  ends.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < gap) ends[k].y = ends[k - 1].y + gap;
+  // dark text for contrast; a swatch in the line's colour ties the label to its line
+  return ends.map(e => ({x: e.t.x[e.i], y: e.y, xanchor: "left", xshift: 12, showarrow: false, align: "left",
+                         text: '<span style="color:' + ((e.t.line && e.t.line.color) || "#334155") + '">■</span> ' + esc((e.t.meta && e.t.meta.short) || e.t.name),
+                         font: {size: 12.5, color: "#1E293B"}}));
 }
 function buildTrends(st, vo) {
-  const isWin = vo.trend_measure === "win", data = [], annotations = [], shapes = [];
-  const metric = isWin ? vo.trend_weight : vo.trend_ed_weight, wLabel = OPT.trend_weights[isWin ? "win" : "ed"].find(w => w.id === metric).label;
-  const X = OPT.years.map(y => YEAR_LABEL[y]), col = isWin ? OPT.colors[st.sport] : OPT.colors.accent;
-  const gtype = st.group === "all" ? "none" : "dynamic", gval = st.group === "all" ? "all" : st.group;
+  const m = TM[vo.trend_measure], grouping = vo.trend_grouping, team = m.level === "team", data = [], shapes = [];
   const regionDiv = st.division === "all" ? "All" : st.division;
-  let grouping = vo.trend_grouping, note = "", empty = null, layoutExtra = {};
-  const unsupported = grouping === "balanced" && (st.division !== "all" || st.group !== "all" || st.scenario !== "S1");
-  const whoWin = (st.group === "all" ? "All teams" : "Teams in the " + GROUP[st.group].label + " group");
-  if (unsupported) {
-    empty = "The same-schools comparison exists for the whole region and the main sample only. Clear the division, group and sample filters, or choose another grouping.";
+  const gtype = st.group === "all" || !team ? "none" : "dynamic", gval = st.group === "all" || !team ? "all" : st.group;
+  const scen = vo.trend_measure === "win" ? st.scenario : "S1";
+  const col = team ? OPT.colors[st.sport] : OPT.colors.accent, nar = NARROW();
+  let empty = null, note = "", notice = "", unsupported = false, direct = false;
+  const whoWin = (gval === "all" ? "All teams" : "Teams in the " + GROUP[gval].label + " group");
+  if (grouping === "balanced" && (st.division !== "all" || st.group !== "all" || st.scenario !== "S1")) {
+    unsupported = true; empty = "The same-schools comparison exists for the whole region and the main sample only. Clear the division, group and sample filters, or choose another comparison.";
+  } else if ((grouping === "balanced" || grouping === "scenario") && vo.trend_measure !== "win") {
+    unsupported = true; empty = "This comparison is available for full-season win % only. Choose that measure, or another comparison.";
+  } else if (grouping === "sport" && !team) {
+    unsupported = true; empty = m.label + " is measured for the school, so it is the same for football and boys' basketball. Choose a win % measure to compare the sports.";
   } else if (grouping === "region") {
-    if (isWin) {
-      const s = trendSeries(st, vo, {division: regionDiv, gtype, group: gval, scenario: st.scenario});
-      data.push(trendTrace(s, metric, whoWin + (st.division === "all" ? ", all divisions" : ", " + st.division), {line: {color: col, width: 3}, marker: {size: 9, color: col}}, true, "team_seasons"));
-      if (s.every(r => !r || r.team_seasons === 0)) empty = "No team-season matches this selection in any season.";
-    } else {
-      const s = edSeries(regionDiv);
-      data.push(trendTrace(s, metric, "Economically disadvantaged share, " + (st.division === "all" ? "all divisions" : st.division), {line: {color: col, width: 3}, marker: {size: 9, color: col}}, true, "school_years"));
-      const flagged = s.map((r, i) => r && r.shift === "flagged division-year" ? i : -1).filter(i => i >= 0);
-      if (flagged.length) data.push({type: "scatter", mode: "markers", name: "Flagged reporting change in this division-year", x: flagged.map(i => X[i]), y: flagged.map(i => s[i][metric]),
+    const S = series(st, vo, {division: regionDiv, gtype, group: gval, scenario: scen});
+    const who = team ? whoWin : "All schools";
+    data.push(Object.assign(trendTrace(S, who + (st.division === "all" ? ", all five divisions" : ", " + st.division), {line: {color: col, width: 3}, marker: {size: 9, color: col}}, {measure: m.id, weight: S.weight})));
+    if (vo.trend_measure === "ed") {
+      const X = OPT.years.map(y => YEAR_LABEL[y]), flagged = S.pts.map((p, i) => p && p.shift === "flagged division-year" ? i : -1).filter(i => i >= 0);
+      if (flagged.length) data.push({type: "scatter", mode: "markers", name: "Flagged reporting change in this division-year", x: flagged.map(i => X[i]), y: flagged.map(i => S.pts[i].value),
         marker: {symbol: "diamond-open", size: 18, color: "#7A3E00", line: {width: 2.5, color: "#7A3E00"}}, hoverinfo: "skip"});
     }
+    if (S.pts.every(p => !p || !p.n)) empty = "No value matches this selection in any season.";
+    note = st.division === "all" ? " The regional average of the study schools." : " The average of the schools in " + st.division + ".";
   } else if (grouping === "division") {
-    const divs = OPT.divisions.map(d => d.name), n = divs.length;
-    layoutExtra.grid = {rows: 1, columns: n, pattern: "independent", xgap: 0.06};
-    divs.forEach((d, k) => {
-      const ax = k === 0 ? "" : String(k + 1);
-      const s = isWin ? trendSeries(st, vo, {division: d, gtype, group: gval, scenario: st.scenario}) : edSeries(d);
-      const r0 = isWin ? trendSeries(st, vo, {division: "All", gtype, group: gval, scenario: st.scenario}) : edSeries("All");
-      const emph = st.division === "all" || st.division === d;
-      data.push(Object.assign(trendTrace(r0, metric, "All five divisions (reference)", {line: {color: "#9AA5B1", width: 2, dash: "dot"}, marker: {size: 5, color: "#9AA5B1"}}, false, isWin ? "team_seasons" : "school_years"),
-                              {xaxis: "x" + ax, yaxis: "y" + ax, showlegend: k === 0, legendgroup: "ref"}));
-      data.push(Object.assign(trendTrace(s, metric, d, {line: {color: col, width: emph ? 3 : 1.5}, marker: {size: 7, color: col}, opacity: emph ? 1 : 0.35}, true, isWin ? "team_seasons" : "school_years"),
-                              {xaxis: "x" + ax, yaxis: "y" + ax, showlegend: k === 0, name: k === 0 ? "Division average (one panel per division)" : d, legendgroup: "div"}));
-      const flagged = s.map((r, i) => r && r.shift === "flagged division-year" ? i : -1).filter(i => i >= 0);
-      if (!isWin && flagged.length) data.push({type: "scatter", mode: "markers", name: "Flagged reporting change in this division-year", x: flagged.map(i => X[i]), y: flagged.map(i => s[i][metric]),
-        xaxis: "x" + ax, yaxis: "y" + ax, showlegend: !data.some(t => t.legendgroup === "flag"), legendgroup: "flag",
-        marker: {symbol: "diamond-open", size: 16, color: "#7A3E00", line: {width: 2.5, color: "#7A3E00"}}, hoverinfo: "skip"});
-      const nS = OPT.divisions[k].n_schools;
-      annotations.push({text: "<b>" + esc(d) + "</b>" + (nS === 1 ? "<br>(one school only)" : ""), xref: "x" + ax + " domain", yref: "y" + ax + " domain", x: 0.5, y: 1.0, yanchor: "bottom", showarrow: false, font: {size: 13}});
-      layoutExtra["xaxis" + ax] = {tickangle: -45, tickfont: {size: 11}, type: "category"};
-      layoutExtra["yaxis" + ax] = Object.assign(PCT_AXIS(k === 0 ? (isWin ? "Win %, full season" : "Economically disadvantaged (%)") : ""), {range: [0, 100], showticklabels: k === 0});
+    OPT.divisions.forEach((d, k) => {
+      const S = series(st, vo, {division: d.name, gtype, group: gval, scenario: scen}), sty = SERIES[k % SERIES.length];
+      const emph = st.division === "all" || st.division === d.name;
+      const t = trendTrace(S, d.name + (d.n_schools === 1 ? " (one school)" : ""), {line: {color: sty.color, width: emph ? 3 : 1.5, dash: sty.dash},
+        marker: {symbol: sty.symbol, size: 9, color: sty.color}, opacity: emph ? 1 : 0.4}, {measure: m.id, weight: S.weight});
+      t.meta.short = d.name.replace(/ (County|City)$/, "");
+      data.push(t);
+      if (vo.trend_measure === "ed") {
+        const X = OPT.years.map(y => YEAR_LABEL[y]), flagged = S.pts.map((p, i) => p && p.shift === "flagged division-year" ? i : -1).filter(i => i >= 0);
+        if (flagged.length) data.push({type: "scatter", mode: "markers", name: "Flagged reporting change in this division-year", x: flagged.map(i => X[i]), y: flagged.map(i => S.pts[i].value),
+          showlegend: !data.some(t => t.legendgroup === "flag"), legendgroup: "flag", marker: {symbol: "diamond-open", size: 16, color: "#7A3E00", line: {width: 2.5, color: "#7A3E00"}}, hoverinfo: "skip"});
+      }
     });
-    note = " Each panel is one division; the dotted grey line repeats the all-division average for comparison.";
+    direct = true;
+    note = " One line per school division; a division with few schools moves more from season to season.";
   } else if (grouping === "dynamic" || grouping === "cohort") {
     for (const g of OPT.groups) {
-      const s = trendSeries(st, vo, {division: regionDiv, gtype: grouping, group: g.key, scenario: st.scenario});
+      const S = series(st, vo, {division: regionDiv, gtype: grouping, group: g.key, scenario: scen});
       const emph = st.group === "all" || st.group === g.key;
-      data.push(trendTrace(s, metric, (grouping === "cohort" ? "Started in the " : "") + g.label + (grouping === "cohort" ? " group in 2021-22" : " group"),
-                           {line: {color: OPT.colors.quartile[g.key], width: emph ? 3 : 1.5}, marker: {symbol: TREND_GROUP_SYMBOL[g.key], size: 10, color: OPT.colors.quartile[g.key]}, opacity: emph ? 1 : 0.35}, false, "team_seasons"));
+      const t = trendTrace(S, (grouping === "cohort" ? "Started in the " : "") + g.label + (grouping === "cohort" ? " group in 2021-22" : " group"),
+                           {line: {color: OPT.colors.quartile[g.key], width: emph ? 3 : 1.5}, marker: {symbol: TREND_GROUP_SYMBOL[g.key], size: 10, color: OPT.colors.quartile[g.key]}, opacity: emph ? 1 : 0.35},
+                           {measure: m.id, weight: S.weight});
+      t.meta.short = g.label;
+      data.push(t);
     }
-    note = grouping === "cohort" ? " Fixed cohorts: each school stays in the group set by its 2021-22 share." : " Groups are re-formed every season, so the schools in a line can change between seasons.";
+    direct = true;
+    note = grouping === "cohort" ? " Fixed groups: each school stays in the group set by its 2021-22 share." : " Groups are re-formed every season, so the schools in a line can change between seasons.";
+    if (vo.trend_measure === "ed") note += " The groups are defined by this share, so the lines are apart by construction.";
+  } else if (grouping === "sport") {
+    for (const sp of OPT.sports) {
+      const S = series(st, vo, {division: regionDiv, gtype, group: gval, scenario: scen, sport: sp});
+      const t = trendTrace(S, SPORT_LABEL[sp] + (st.division === "all" ? ", all five divisions" : ", " + st.division),
+                           {line: {color: OPT.colors[sp], width: 3, dash: sp === "football" ? "solid" : "dash"}, marker: {size: 9, color: OPT.colors[sp], symbol: sp === "football" ? "circle" : "square"}},
+                           {measure: m.id, weight: S.weight});
+      t.meta.short = SPORT_LABEL[sp];
+      data.push(t);
+    }
+    direct = true;
+    note = " Football and boys' basketball side by side; each line is that sport's average for the same selection.";
+  } else if (grouping === "schools") {
+    const ids = vo.trend_schools.filter(id => id in SCHOOL), X = OPT.years.map(y => YEAR_LABEL[y]), missing = [], outside = [];
+    ids.forEach((id, k) => {
+      const s = SCHOOL[id], sty = SERIES[k % SERIES.length], vals = schoolValues(id, vo, st.sport);
+      const out = st.division !== "all" && s.division !== st.division;
+      if (out) outside.push(s.display);
+      const name = s.display + (out ? " (outside the chosen division)" : "");
+      const y = vals.map(r => r && r.value !== null ? r.value : null);
+      const gaps = {};
+      vals.forEach((r, i) => { if (!r || r.value === null) { const why = r && r.missing ? r.missing : "no value"; (gaps[why] = gaps[why] || []).push(X[i].replace(" season", "")); } });
+      for (const [why, ys] of Object.entries(gaps)) missing.push(s.display + " (" + ys.join(", ") + "): " + why);
+      data.push({type: "scatter", mode: "lines+markers", name: name, x: X, y: y, connectgaps: false, customdata: X.map(() => id),
+        line: {color: sty.color, width: 3, dash: sty.dash}, marker: {symbol: sty.symbol, size: 10, color: sty.color}, meta: {short: s.display, school: id},
+        hovertext: vals.map((r, i) => "<b>" + esc(s.display) + "</b> (" + esc(s.division) + ")<br>" + esc(X[i]) + ": " + (y[i] === null ? "no value" : fmtVal(y[i], m.unit)) +
+          (r && r.flag ? "<br>" + esc(r.flag) : "") + "<br>The school's own value, not an average"), hoverinfo: "text"});
+    });
+    if (!ids.length) { empty = "Choose up to " + TXT.max_trend_schools + " schools above to compare their values season by season."; }
+    if (missing.length) note = " Gaps (no value, not filled in): " + missing.join("; ") + ".";
+    if (outside.length) notice = outside.join(", ") + (outside.length === 1 ? " is" : " are") + " outside the chosen division (" + st.division + "). " +
+                                 (outside.length === 1 ? "It stays" : "They stay") + " in the comparison because you chose " + (outside.length === 1 ? "it" : "them") + "; the division filter does not remove chosen schools.";
+    direct = true;
   } else if (grouping === "balanced") {
     for (const [panel, name, dash] of [["all", "All observed schools", "solid"], ["balanced", "Only schools observed in every season", "dash"]]) {
       const rows = rowsOf(DATA.trends.balanced, r => r.sport === st.sport && r.panel === panel && r.year !== "All years");
       const by = Object.fromEntries(rows.map(r => [r.year, r]));
-      data.push(trendTrace(OPT.years.map(y => by[y]), metric, name, {line: {color: col, width: 3, dash: dash}, marker: {size: 9, color: col, symbol: dash === "solid" ? "circle" : "square"}}, true, "team_seasons"));
+      const S = {pts: OPT.years.map(y => by[y] ? {value: by[y][vo.trend_weight], n: by[y].team_seasons, schools: by[y].schools, support: by[y].support} : null), unit: "team-season"};
+      data.push(trendTrace(S, name, {line: {color: col, width: 3, dash: dash}, marker: {size: 9, color: col, symbol: dash === "solid" ? "circle" : "square"}}, {measure: m.id}));
     }
   } else if (grouping === "scenario") {
     for (const sc of OPT.scenarios) {
-      const s = trendSeries(st, vo, {division: regionDiv, gtype, group: gval, scenario: sc.key});
+      const S = series(st, vo, {division: regionDiv, gtype, group: gval, scenario: sc.key});
       const sty = SCEN_STYLE[sc.key], emph = st.scenario === "S1" || st.scenario === sc.key;
-      data.push(trendTrace(s, metric, sc.label, {line: {color: sc.key === "S1" ? col : "#475569", width: emph ? 3 : 1.5, dash: sty.dash}, marker: {symbol: sty.symbol, size: 9, color: sc.key === "S1" ? col : "#475569"}, opacity: emph ? 1 : 0.45}, false, "team_seasons"));
+      data.push(trendTrace(S, sc.label, {line: {color: sc.key === "S1" ? col : "#475569", width: emph ? 3 : 1.5, dash: sty.dash}, marker: {symbol: sty.symbol, size: 9, color: sc.key === "S1" ? col : "#475569"}, opacity: emph ? 1 : 0.45}, {measure: m.id, weight: S.weight}));
     }
   }
-  // the selected school's own values (reference only)
-  if (!empty && st.school !== null && (grouping === "region" || grouping === "dynamic" || grouping === "cohort" || grouping === "scenario" || grouping === "balanced")) {
-    const ys = OPT.years.map(y => {
-      if (isWin) { const r = rowsOf(DATA.scatter.obs, o => o.school === st.school && o.sport === st.sport && o.year === y)[0]; return r ? r.win : null; }
-      const r = rowsOf(DATA.school_years, o => o.school === st.school && o.year === y)[0]; return r ? r.ed : null;
-    });
+  // the optional regional benchmark: actual yearly regional values of the same measure, drawn neutral and dashed
+  let bench = null;
+  if (!unsupported && !empty && vo.trend_benchmark === "on" && grouping !== "region" && grouping !== "sport" && grouping !== "balanced" && grouping !== "scenario") {
+    const S = series(st, Object.assign({}, vo), {division: "All", gtype: "none", group: "all", scenario: "S1"});
+    const name = "Regional benchmark: " + (team ? SPORT_LABEL[st.sport] + ", " : "") + "all five divisions";
+    bench = {measure: m.label, sport: team ? SPORT_LABEL[st.sport] : "both sports (school measure)", scope: "the study schools with a value, all five divisions",
+             weight: S.weight, sample: team ? (vo.trend_measure === "win" ? "main sample (team-seasons with a full-season record and a reported share)" :
+                                                                           "team-seasons with a regular-season record and a reported share") : "every school-year with a value"};
+    const t = trendTrace(S, name, {line: {color: BENCH.color, width: BENCH.width, dash: BENCH.dash}, marker: {size: 6, color: BENCH.color, symbol: "line-ew-open"}}, {measure: m.id, weight: S.weight});
+    t.meta.short = "Regional benchmark"; t.meta.benchmark = true;
+    data.push(t);
+  }
+  // the highlighted school's own values (reference only), unless individual schools are already being compared
+  if (!empty && !unsupported && st.school !== null && grouping !== "schools" && grouping !== "sport") {
+    let ys;
+    if (vo.trend_measure === "win") ys = OPT.years.map(y => { const r = rowsOf(DATA.scatter.obs, o => o.school === st.school && o.sport === st.sport && o.year === y)[0]; return r ? r.win : null; });
+    else if (vo.trend_measure === "ed") ys = OPT.years.map(y => { const r = rowsOf(DATA.school_years, o => o.school === st.school && o.year === y)[0]; return r ? r.ed : null; });
+    else ys = schoolValues(st.school, vo, st.sport).map(r => r && r.value !== null ? r.value : null);
+    const X = OPT.years.map(y => YEAR_LABEL[y]);
     data.push({type: "scatter", mode: "lines+markers", name: SCHOOL[st.school].display + " (its own values, not an average)", x: X, y: ys, connectgaps: false,
                line: {color: SEL_COLOR, width: 2.5, dash: "dash"}, marker: {size: 10, symbol: "circle-open", color: SEL_COLOR, line: {width: 2.5}},
-               hovertext: ys.map((v, i) => "<b>" + esc(SCHOOL[st.school].display) + "</b><br>" + esc(X[i]) + ": " + (v === null ? "no value" : pct(v))), hoverinfo: "text"});
+               hovertext: ys.map((v, i) => "<b>" + esc(SCHOOL[st.school].display) + "</b><br>" + esc(X[i]) + ": " + (v === null ? "no value" : fmtVal(v, m.unit))), hoverinfo: "text"});
   }
-  if (st.year !== "all" && grouping !== "division") {
+  if (st.year !== "all") {
     const i = OPT.years.indexOf(st.year);
-    shapes.push({type: "rect", xref: "x", yref: "paper", x0: i - 0.45, x1: i + 0.45, y0: 0, y1: 1, fillcolor: "rgba(242,184,75,0.18)", line: {width: 0}, layer: "below"});
+    shapes.push({type: "rect", xref: "x", yref: "paper", x0: i - 0.45, x1: i + 0.45, y0: 0, y1: 1, fillcolor: "rgba(242,184,75,0.20)", line: {width: 0}, layer: "below"});
   }
-  const yTitle = isWin ? "Win percentage, full season (%): " + wLabel.toLowerCase() : "Economically disadvantaged students (%): " + wLabel.toLowerCase();
-  const layout = baseLayout(Object.assign({xaxis: {type: "category", tickfont: {size: 13}, title: {text: "Season", font: {size: 14}}},
-                                           yaxis: PCT_AXIS(yTitle), shapes, annotations, height: grouping === "division" ? 470 : 500,
-                                           margin: {l: 70, r: 20, t: grouping === "division" ? 46 : 16, b: grouping === "division" ? 110 : 70},
-                                           legend: {orientation: "h", x: 0, y: grouping === "division" ? -0.36 : -0.18, yanchor: "top", font: {size: 13}, itemclick: false, itemdoubleclick: false}}, layoutExtra));
-  const what = isWin ? SPORT_LABEL[st.sport] + " win %" : "Economically disadvantaged share";
-  let summary = what + ", " + wLabel.toLowerCase() + ", by season. " + (isWin && selectionWords(st) ? "Selection: " + selectionWords(st) + ". " : "") +
-                "Numbers beside points (or in the tooltips) give the schools behind each average." + note;
-  return {data, layout, summary, empty, unsupported};
+  const lines = data.filter(t => t.mode && t.mode.indexOf("lines") === 0 && t.y);
+  const useDirect = direct && !nar && lines.length > 1 && lines.length <= 6;
+  const annotations = useDirect ? directLabels(lines, m.unit) : [];
+  const yaxis = m.unit === "count" ? {title: {text: m.axis, font: {size: 14}}, rangemode: "tozero", gridcolor: OPT.colors.grid, tickfont: {size: 13}, showline: true, linecolor: "#9AA5B1", separatethousands: true}
+                                   : PCT_AXIS(m.axis);
+  const nLeg = data.filter(t => t.showlegend !== false).length;
+  const layout = baseLayout({xaxis: Object.assign({type: "category", tickfont: {size: 13}, title: {text: "Season", font: {size: 14}}, range: [-0.3, OPT.years.length - 0.7]},
+                                    nar ? {tickmode: "array", tickvals: OPT.years.map(y => YEAR_LABEL[y]), ticktext: OPT.years.map(y => YEAR_LABEL[y].replace(/ season$/, "")), tickangle: 0} : {}),
+                             yaxis: yaxis, shapes, annotations, height: (nar ? 380 : 420) + 22 * nLeg * (nar ? 1.4 : 1),
+                             margin: {l: 70, r: useDirect ? 190 : 20, t: 16, b: 70},
+                             legend: {orientation: "h", x: 0, y: -0.14, yanchor: "top", font: {size: nar ? 12 : 13}, itemclick: false, itemdoubleclick: false}});
+  const counts = lines.filter(t => !(t.meta && t.meta.school)).flatMap(t => (t.meta && t.meta.counts) || []).filter(v => v !== null && v !== undefined);
+  const coverage = counts.length ? (grouping === "schools" ? "The regional benchmark rests on " : "Each average rests on ") + (Math.min(...counts) === Math.max(...counts) ? plural(counts[0], "school") : Math.min(...counts) + " to " + plural(Math.max(...counts), "school")) +
+                   " per season; point the cursor at a point (or open the table) for the counts." : "";
+  const what = m.label.replace(/ \(%\)$/, "") + (team && grouping !== "sport" ? " (" + SPORT_LABEL[st.sport].toLowerCase() + ")" : "");
+  const selw = team && grouping !== "schools" ? selectionWords(st) : (st.division !== "all" && grouping !== "schools" ? st.division : "");
+  let summary = what + " by season: " + TC[grouping].label.toLowerCase() + "." + (selw ? " Selection: " + selw + "." : "") + note + (coverage ? " " + coverage : "");
+  if (bench) summary += " The dashed grey line is the regional benchmark (" + bench.weight.toLowerCase() + ", " + bench.sample + ").";
+  return {data, layout, summary, empty, unsupported, notice, bench, coverage};
 }
 function coefRows(st, vo) {
   const fig = vo.coef_figure;

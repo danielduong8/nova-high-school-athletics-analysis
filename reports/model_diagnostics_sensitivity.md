@@ -1,4 +1,4 @@
-# Section 5.4 — Model Diagnostics and Sensitivity Analysis
+# Section 5.4: Model Diagnostics and Sensitivity Analysis
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.4 (saved without outputs)

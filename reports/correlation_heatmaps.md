@@ -1,4 +1,4 @@
-# Section 6.3 — Correlation Heatmap (method report)
+# Section 6.3: Correlation Heatmap (method report)
 
 **Notebook:** `notebooks/04_data_visualization.ipynb` (cells `s63-000` to `s63-041`, saved without outputs)
 **Local outputs:** `data/processed/visualization/correlation_heatmaps/` (git-ignored)

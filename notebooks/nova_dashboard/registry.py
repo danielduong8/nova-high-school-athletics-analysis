@@ -1,4 +1,4 @@
-"""Registry of the dashboard's pages, views, figures, filter policy, glossary and walkthrough.
+"""Registry of the dashboard's pages, views, figures, filter policy, glossary and guided tour.
 
 Method-only text. Nothing here states a result, an estimate, a school name or an identifier: the numbers
 shown on the dashboard come from the validated Section 6.1-6.6 tables at build time. Wording follows
@@ -41,30 +41,36 @@ QUALIFICATIONS = {
 # Pages (the seven areas). Titles are questions; intros are plain English.
 # ---------------------------------------------------------------------------------------------------------
 PAGES = [
-    {"id": "overview", "nav": "1. Overview", "title": "What does this study ask, and what has it found so far?",
-     "intro": "This dashboard brings together the study's figures, its interactive map and its statistical results. It is written for readers "
-              "without statistical training; technical details sit in panels marked “Technical details”. Start with the guided walkthrough, or "
-              "choose a page from the menu."},
-    {"id": "geography", "nav": "2. Geographic explorer", "title": "Where are the study schools, and how do their characteristics vary across the region?",
-     "intro": "The map shows the 59 study high schools inside their five school divisions. Choose a measure, sport and season; click a school "
-              "for its profile, or compare two schools side by side. The map describes places; it does not explain them."},
-    {"id": "socioeconomic", "nav": "3. Economic disadvantage", "title": "Is school economic disadvantage related to how often teams win?",
-     "intro": "These views compare each school's share of economically disadvantaged students with its teams' win percentage. The first view "
-              "shows every team-season with lines from the study's saved models; the second compares four fixed groups of schools."},
-    {"id": "academic", "nav": "4. Academics and school traits", "title": "How do academic measures and other school characteristics relate to win %?",
-     "intro": "These views look at graduation rates, state test pass rates, school size and student composition alongside win percentage. "
-              "They describe how measures move together; they do not separate the influence of one measure from another."},
-    {"id": "trends", "nav": "5. Changes over time", "title": "How did win % and economic disadvantage change across the four seasons?",
-     "intro": "These views follow yearly averages from the 2021-22 season to the 2024-25 season. Lines join observed seasons only. No trend "
-              "line or interval is drawn: the averages are descriptions, and the number of schools behind each point is shown."},
-    {"id": "findings", "nav": "6. Statistical findings", "title": "What do the statistical models estimate, and how stable are the estimates?",
-     "intro": "These views show the study's saved regression estimates with their 95% confidence intervals, how the estimates change as "
-              "other factors are taken into account, and how they hold up under alternative choices. All results are provisional and "
-              "describe associations."},
-    {"id": "methods", "nav": "7. Methods and limits", "title": "How was the study done, and what are its limits?",
-     "intro": "Definitions of every term used on the dashboard, the data sources, the samples, how each filter treats each view, and the "
-              "study's nineteen recorded limitations."},
+    {"id": "overview", "nav": "Home", "kicker": "Research overview",
+     "title": "Does school economic disadvantage relate to how often high school teams win?",
+     "intro": "A research dashboard for 59 Northern Virginia public high schools, four seasons and two sports. It shows what the data "
+              "describe and what the study's statistical models estimate, alongside the uncertainty and limits of each result."},
+    {"id": "geography", "nav": "Explore Schools", "kicker": "Map and school profiles",
+     "title": "Where are the study schools, and how do they compare?",
+     "intro": "The map shows the 59 study high schools inside their five school divisions. Choose a measure to colour the schools, click a "
+              "school for its profile, or compare two schools side by side. The map describes places; it does not explain them."},
+    {"id": "socioeconomic", "nav": "Economic Disadvantage and Sports", "kicker": "The central question",
+     "title": "Do teams at schools with more economically disadvantaged students win less often?",
+     "intro": "Each school's share of economically disadvantaged students compared with how often its teams won. The first chart shows every "
+              "team's season with a line from the study's saved models; the second compares four groups of schools."},
+    {"id": "academic", "nav": "School Characteristics", "kicker": "Academics, size and more",
+     "title": "How do academic results and other school characteristics relate to winning?",
+     "intro": "Graduation rates, state test pass rates, school size and student composition alongside win percentage. These views describe "
+              "how measures move together; they do not separate the influence of one measure from another."},
+    {"id": "trends", "nav": "Trends Over Time", "kicker": "Four seasons, 2021-22 to 2024-25",
+     "title": "How did winning, economic disadvantage and academic results change over four seasons?",
+     "intro": "Follow yearly values for groups of schools, school divisions, the two sports or up to five individual schools. Lines join "
+              "observed seasons only; a missing season stays a gap. These are descriptions: no trend line or model is fitted."},
+    {"id": "findings", "nav": "Research Findings", "kicker": "Statistical results",
+     "title": "What do the statistical models estimate, and how certain are the estimates?",
+     "intro": "The study's saved regression estimates with their 95% confidence intervals, how they change as other factors are taken into "
+              "account, and how they hold up under alternative choices. All results are provisional and describe associations, not causes."},
+    {"id": "methods", "nav": "About the Study", "kicker": "Methods, data and limits",
+     "title": "How was the study done, and what are its limits?",
+     "intro": "Definitions of the terms used on the dashboard, the data sources, the samples, how each filter treats each view, the "
+              "study's nineteen recorded limitations, and the catalogue of all validated figures."},
 ]
+SHORT_TITLE = "NoVA High School Athletics Research"
 PAGE_IDS = [p["id"] for p in PAGES]
 
 # ---------------------------------------------------------------------------------------------------------
@@ -136,18 +142,22 @@ VIEWS = {
         "technical": "Pairwise-complete Pearson and Spearman (Section 4.3 convention); undefined below 3 pairs or with a constant variable; thin "
                      "support below 10 schools. Filtered matrices recomputed in Section 6.3 (dashboard_filtered_correlations.csv)."},
     "trends": {
-        "page": "trends", "title": "How did yearly averages change from season to season?",
-        "nature": "Descriptive yearly averages (no trend line, no interval)",
-        "what": "Each point is a yearly average for the selected group of schools; the number beside it is how many schools it averages. "
-                "Lines join observed seasons only.",
-        "read": "Read each line from left to right. Different lines can contain different schools: a line for a group re-formed every season "
-                "is not the same as a line that follows the same schools.",
-        "included": "Win %: main-sample team-seasons with a full-season record. Economic disadvantage: each school-year once.",
-        "higher": "Higher points = a higher average win % or a higher share of economically disadvantaged students in that season.",
+        "page": "trends", "title": "How did yearly values change from season to season?",
+        "nature": "Descriptive yearly averages and school values (no trend line, no interval)",
+        "what": "Each line follows one group of schools, one division, one sport or one school across the four seasons. A point is that "
+                "season's average (or the school's own value). Lines join observed seasons only.",
+        "read": "Read each line from left to right and compare lines within a season. Lines for groups re-formed every season can contain "
+                "different schools from one season to the next; fixed 2021-22 groups follow the same schools.",
+        "included": "Win %: team-seasons with a record and a reported economically disadvantaged share. School measures: each school-year "
+                    "once, whatever the sport. Missing values stay gaps; nothing is filled in.",
+        "higher": "Higher points = a higher win %, share, pass rate, graduation rate or enrollment in that season.",
         "quals": ["assoc", "coverage", "flags", "relative", "eye", "local"],
         "equivalents": ["F6.4-01", "F6.4-02", "F6.4-03", "F6.4-04", "F6.4-05", "F6.4-06", "F6.4-07"],
-        "technical": "Win summaries recomputed with recompute_trend (Section 6.4; frozen cut points; fixed cohort = 2021-22 group). "
-                     "ED summaries from longitudinal_long.csv. Weightings are never mixed on one line."},
+        "technical": "Full-season win %: recompute_trend (Section 6.4; frozen cut points; fixed cohort = 2021-22 group), all four weightings. "
+                     "Economic disadvantage by region or division: longitudinal_long.csv. Regular-season win % and school measures by group, "
+                     "division or region: averages of the validated Section 6.6 map values (map_records.csv) with the Section 6.4 rules "
+                     "(average team for win %, average school for school measures), checked to reproduce the stored Section 6.4 values exactly. "
+                     "School lines: the school's own Section 6.6 values. Weightings are never mixed on one line."},
     "coef": {
         "page": "findings", "title": "How large is the estimated association, and how does it change across models?",
         "nature": "Saved Phase 5 model estimates with 95% confidence intervals",
@@ -250,11 +260,17 @@ SPECIAL_RULES = [
      "Correlations are recalculated for one season or one division at a time (the Section 6.3 design). With both chosen, the view asks you to pick one."),
     ("trends", "Same-schools comparison with a division, group or alternative sample", "unsupported",
      "The same-schools (balanced) comparison exists for the whole region and the main sample only."),
-    ("trends", "Economic disadvantage share with a group or alternative sample", "not_applicable",
-     "The share is summarised for every school-year; groups and alternative samples are defined on team-seasons."),
+    ("trends", "A school measure (share, graduation, reading, math, enrollment) with the sport, a group or an alternative sample", "not_applicable",
+     "School measures have one value per school-year, the same for both sports; the group filter applies only when lines are economic disadvantage groups (it then highlights), and alternative samples are defined for full-season win % only."),
+    ("trends", "Regular-season win % with an alternative sample", "not_applicable", "Alternative samples are defined for full-season win % only."),
+    ("trends", "Individual schools with a division, group or sample filter", "not_applicable",
+     "Chosen schools are always drawn; a school outside the chosen division is labelled as outside it. Group and sample filters do not select schools."),
+    ("trends", "Football vs boys' basketball", "not_applicable", "Both sports are drawn, so the sport filter does not apply; school measures cannot be compared by sport."),
+    ("trends", "School divisions with a division filter", "highlights", "Emphasises that division's line; the other divisions stay for comparison."),
     ("ed_groups", "Alternative sample with a season or division", "recomputes",
      "Both are applied: the alternative sample's team-seasons are kept, then filtered; no interval is shown."),
-    ("ed_scatter", "Curved line", "selects", "The exploratory curved line exists for boys' basketball only, within its supported range."),
+    ("ed_scatter", "Curved line", "selects", "The exploratory curved line exists for boys' basketball only, within its supported range. With football "
+     "selected the option is unavailable; switching to football while it is chosen changes the line to the season-adjusted straight line and says so."),
 ]
 
 # ---------------------------------------------------------------------------------------------------------
@@ -372,28 +388,115 @@ GLOSSARY = [
 ]
 
 # ---------------------------------------------------------------------------------------------------------
-# Guided walkthrough: each step opens a page and a view state, then explains what to look at.
+# Trends Over Time (Section 6.8): measures and comparison types. Text only; values come from validated tables.
+# level "team" = differs by sport (team-season); level "school" = one value per school-year, the same for both sports.
 # ---------------------------------------------------------------------------------------------------------
-WALKTHROUGH = [
-    {"title": "The central question", "page": "overview", "state": {},
-     "text": "The study asks whether school economic disadvantage, academic performance and size are associated with how often a school's "
-             "football and boys' basketball teams win. It describes associations in 59 Northern Virginia public high schools over four seasons."},
-    {"title": "The raw pattern", "page": "socioeconomic", "view": "ed_scatter", "state": {"sport": "football", "line": "unadjusted"},
-     "text": "Each dot is one team's season. The line is the study's simplest saved model, with its 95% band for the average. Look at the "
-             "direction of the line and at how widely the dots spread around it."},
-    {"title": "Four fixed groups", "page": "socioeconomic", "view": "ed_groups", "state": {"sport": "football"},
-     "text": "The same team-seasons, placed in four groups by their share. The bars show each group's average; the counts show how many "
-             "team-seasons each bar rests on."},
-    {"title": "Taking other factors into account", "page": "findings", "view": "coef", "state": {"coef_figure": "F6.5-01"},
-     "text": "Each row is a saved estimate from a model that takes more factors into account. Compare the rows' positions and whether their "
-             "intervals cross zero. Models with more factors answer a different question, so a change is not a correction."},
-    {"title": "Robustness", "page": "findings", "view": "coef", "state": {"coef_figure": "F6.5-06"},
-     "text": "The estimate recalculated in pre-specified alternative samples and measures. Stable rows mean the estimate did not depend on one "
-             "choice; they do not make the association causal."},
-    {"title": "Geographic context", "page": "geography", "view": "map", "state": {},
-     "text": "The map shows where the schools are and how measures vary across the five divisions. Similar colours close together are not a "
-             "statistical pattern, and area values (‡) describe whole counties or districts."},
+TREND_MEASURES = [
+    {"id": "win", "map_metric": "win_overall", "label": "Win %, full season", "axis": "Win percentage, full season (%)", "level": "team", "unit": "pct",
+     "avg": "average team (mean of team-season win percentages)", "plain": "Share of games won, regular season and postseason, ties as half."},
+    {"id": "win_regular", "map_metric": "win_regular", "label": "Win %, regular season", "axis": "Win percentage, regular season (%)", "level": "team", "unit": "pct",
+     "avg": "average team (mean of team-season win percentages)", "plain": "Share of regular-season games won, ties as half."},
+    {"id": "ed", "map_metric": "ed_share", "label": "Economically disadvantaged students (%)", "axis": "Economically disadvantaged students (%)", "level": "school", "unit": "pct",
+     "avg": "average school (each school-year counted once)", "plain": "Share of a school's enrolled students classified as economically disadvantaged."},
+    {"id": "grad", "map_metric": "graduation", "label": "Graduation rate (%)", "axis": "Graduation rate (%)", "level": "school", "unit": "pct",
+     "avg": "average school (each school-year counted once)", "plain": "Share of the four-year cohort graduating on time."},
+    {"id": "read", "map_metric": "reading", "label": "Reading Standards of Learning pass rate (%)", "axis": "Reading SOL pass rate (%)", "level": "school", "unit": "pct",
+     "avg": "average school (each school-year counted once)", "plain": "Share of Virginia reading tests passed."},
+    {"id": "math", "map_metric": "math", "label": "Math Standards of Learning composite (%)", "axis": "Math SOL composite pass rate (%)", "level": "school", "unit": "pct",
+     "avg": "average school (each school-year counted once)", "plain": "Share of Algebra I, Geometry and Algebra II tests passed (all three needed)."},
+    {"id": "enroll", "map_metric": "enrollment", "label": "Enrollment, grades 9-12", "axis": "Enrollment, grades 9-12 (students)", "level": "school", "unit": "count",
+     "avg": "average school (each school-year counted once)", "plain": "Students in grades 9-12 (NCES count)."},
 ]
+TREND_COMPARISONS = [
+    {"id": "dynamic", "label": "Economic disadvantage groups (re-formed each season)", "advanced": False,
+     "text": "Four groups by each school's share in that season, with the fixed Section 4.2 cut points. A school can change group between seasons."},
+    {"id": "cohort", "label": "Economic disadvantage groups (fixed by 2021-22 share)", "advanced": False,
+     "text": "Each school stays in the group set by its 2021-22 share, so every line follows the same schools."},
+    {"id": "schools", "label": "Individual schools (up to 5)", "advanced": False,
+     "text": "Each chosen school's own values, season by season. A school's line is a description, not an estimate."},
+    {"id": "division", "label": "School divisions", "advanced": False,
+     "text": "One line per school division (the average of its schools). One division has a single study school."},
+    {"id": "sport", "label": "Football vs boys' basketball", "advanced": False,
+     "text": "The two sports side by side, for team measures only. School measures are the same for both sports."},
+    {"id": "region", "label": "Regional or selected-division average", "advanced": False,
+     "text": "One line: the average of all study schools, or of the division chosen in the filters."},
+    {"id": "balanced", "label": "All schools vs the same schools every season", "advanced": True,
+     "text": "Full-season win % for all observed schools and for the schools observed in every season (main sample, whole region)."},
+    {"id": "scenario", "label": "Main sample vs alternative samples", "advanced": True,
+     "text": "Full-season win % in the main sample and the three pre-specified alternative samples."},
+]
+MAX_TREND_SCHOOLS = 5
+BENCHMARK_TEXT = ("Games between study schools produce one win and one loss, so the regional average win % tends to stay near 50%. "
+                  "It is a reference level, not a measure of absolute athletic quality, and it is drawn from the actual yearly values, not a fixed 50%.")
+# ---------------------------------------------------------------------------------------------------------
+# Guided tour (Section 6.8 refinement): an interactive, contextual tour. Each step opens a page, scrolls to one real
+# element of the interface, highlights it and explains it in a small panel placed next to it. "targets" lists CSS
+# selectors in order of preference: the first one visible on the screen is highlighted (so narrow screens, where the
+# menu is folded away, highlight the menu button instead). "action" names an optional "Try it" interaction that the
+# page performs through its normal controls; every change the tour makes is undone when the tour ends.
+# Text only: no data, no school names (the example school is chosen in the page from the school list).
+# ---------------------------------------------------------------------------------------------------------
+TOUR = [
+    {"id": "welcome", "page": "overview", "targets": ["#ph-overview"],
+     "title": "Welcome",
+     "text": "This dashboard describes how school economic disadvantage, academic results and size relate to how often football "
+             "and boys' basketball teams win, in 59 Northern Virginia public high schools over four seasons. The tour shows where "
+             "things are. Use Next and Back, or the arrow keys while the tour panel has focus. Press Escape to close the tour at "
+             "any time; the dashboard then returns to where you were."},
+    {"id": "nav", "page": "overview", "targets": ["#nav", "#menu-btn"],
+     "title": "Move between pages",
+     "text": "The section menu lists the seven pages. On a small screen it is folded into the menu button at the top left.",
+     "narrow_text": "On a small screen the seven pages are in this menu button. Open it to move between pages."},
+    {"id": "mode", "page": "overview", "targets": [".mode"],
+     "title": "Simple or advanced view",
+     "text": "Simple view shows plain-language summaries. Advanced view adds technical details, model identifiers and filter rules. "
+             "The essential limitations and uncertainty stay visible in both."},
+    {"id": "filters", "page": "socioeconomic", "targets": ["#filters", "#filters-toggle"], "open_filters": True,
+     "title": "Filters apply across pages",
+     "text": "Choose the sport, season, school division and economic disadvantage group here. Each chart says what the filters do "
+             "to it, and filters never refit a statistical model."},
+    {"id": "search", "page": "socioeconomic", "targets": [".ctl-wide", "#filters-toggle"], "open_filters": True, "action": "search",
+     "title": "Find a school",
+     "text": "Type a school name to highlight that school's seasons on every page. Highlighting marks a school among all the others; "
+             "nothing is calculated for one school."},
+    {"id": "scatter", "page": "socioeconomic", "view": "ed_scatter", "targets": ["#chart-ed_scatter"],
+     "title": "Each dot is one team's season",
+     "text": "The horizontal position is the school's share of economically disadvantaged students; the height is the team's "
+             "full-season win percentage. Look at the direction of the line and at how widely the dots spread around it."},
+    {"id": "model", "page": "socioeconomic", "view": "ed_scatter", "targets": ["#vo-scatter_line"], "action": "model",
+     "title": "Choose the model line",
+     "text": "The line is one of the study's saved models, with a 95% band for the average. Switching the line shows a different "
+             "saved model; nothing is refitted."},
+    {"id": "groups", "page": "socioeconomic", "view": "ed_groups", "targets": ["#chart-ed_groups"],
+     "title": "Four fixed groups",
+     "text": "The same team-seasons in four groups of economic disadvantage. Each bar is a group's average, and the counts say how "
+             "many team-seasons each bar rests on."},
+    {"id": "compare", "page": "trends", "view": "trends", "targets": ["#vo-trend_grouping"], "action": "compare",
+     "title": "Compare over time",
+     "text": "Choose what to compare across the four seasons: groups of schools, divisions, the two sports, or up to five chosen "
+             "schools. The regional average is a reference level, not a measure of quality."},
+    {"id": "findings", "page": "findings", "view": "coef", "targets": ["#vo-coef_figure"], "action": "robust",
+     "title": "Statistical estimates",
+     "text": "Each row is a saved estimate with its 95% interval. Models that take more factors into account answer a different "
+             "question, so a change between rows is not a correction. The robustness view repeats an estimate in pre-specified "
+             "alternative samples."},
+    {"id": "map", "page": "geography", "view": "map", "targets": ["#map-host"],
+     "title": "Schools on the map",
+     "text": "The map shows where the schools are and how measures vary across the five divisions. Click a school for its profile. "
+             "Similar colours close together are not a statistical pattern."},
+    {"id": "saved", "page": "geography", "targets": ["#sv-toggle", "#collapse-btn", "#menu-btn"],
+     "title": "Save a view, then explore",
+     "text": "Saved views keep your page, filter and chart choices on this computer only. Open the panel at the bottom of the "
+             "section menu to save or reopen one. You can restart this tour from the Overview page at any time.",
+     "narrow_text": "Saved views keep your page, filter and chart choices on this computer only. They are at the bottom of the section "
+                    "menu (open this menu button first). You can restart this tour from the Overview page at any time."},
+]
+TOUR_ACTIONS = {
+    "search": {"label": "Try it: highlight an example school", "done": "Highlighted {school}. Its seasons are now marked on every page."},
+    "model": {"label": "Try it: show the season-adjusted line", "done": "The line now allows for differences between seasons."},
+    "compare": {"label": "Try it: compare two example schools", "done": "Comparing {schools} over the four seasons."},
+    "robust": {"label": "Try it: show the robustness checks", "done": "The chart now shows the robustness checks."},
+}
 
 # Overview: which Phase 5 claims may be shown as selected findings (rules, not a list of results).
 # Statistical significance plays no part in the selection: inconclusive claims are selected exactly like the others.
@@ -402,7 +505,7 @@ FINDING_RULE = ("Primary findings: claims from the Section 5.5 claims-traceabili
                 "flag is false. Statistical significance is not used to select them. Each card shows, without opening anything: the kind of "
                 "estimate, the provisional assessment of its hypothesis, the claim's limiting or contradictory results, its robustness "
                 "category explained in plain words (with the original Section 5.4 label where the two differ), and its caveats.")
-SUPPLEMENTARY_RULE = ("Supplementary insight: the exploratory curved-pattern claim for H1 ('H1 (functional form)') that is eligible for "
+SUPPLEMENTARY_RULE = ("Selection rule: the exploratory curved-pattern claim for H1 ('H1 (functional form)') that is eligible for "
                       "publication review. It is shown apart from the primary findings, with the same parts, because it is exploratory "
                       "(suggested by the Phase 4 descriptive analysis) and is not a test of a hypothesis.")
 COMPARISON_RULE = ("Baseline, adjusted and within-school comparisons answer different questions. The H1 baseline claims are shown next to "
@@ -455,7 +558,81 @@ DATA_SOURCES = [
     ("School directory, locations, enrollment (grades 9-12)", "NCES Common Core of Data", "public"),
     ("County income and poverty; school-district child poverty", "U.S. Census Bureau SAIPE (model-based estimates)", "public"),
     ("School-division boundaries (map only)", "U.S. Census Bureau 2024 cartographic boundary file", "public domain"),
+    ("Neighborhood context: the census tract containing each school (local version only, not used in any analysis)",
+     "U.S. Census Bureau American Community Survey 2020-2024 5-year estimates; 2024 TIGER/Line census tracts", "public domain"),
 ]
+
+# ---------------------------------------------------------------------------------------------------------
+# Neighborhood context (Section 6.8 refinement): supplementary description of the census tract that contains each
+# school's location. Shown on the Explore Schools page only. It is not part of the analytic dataset, no model uses it,
+# and the page draws no conclusion from it.
+# ---------------------------------------------------------------------------------------------------------
+TRACT_TEXT = {
+    "title": "Neighborhood context: the census tract containing each school",
+    "badge": "Supplementary context (not used in the analysis)",
+    "what": "Census figures for the small statistical area (census tract) in which each school building stands. A tract usually has "
+            "1,200 to 8,000 residents. The figures describe the residents of that tract. They do not describe the school's students, "
+            "and a school's students usually come from a much larger area than one tract.",
+    "measures": [
+        {"id": "income", "label": "Median household income", "unit": "dollars (2024 dollars)",
+         "text": "Half of the tract's households had a higher income in the past 12 months and half a lower one."},
+        {"id": "poverty", "label": "Poverty rate", "unit": "% of residents",
+         "text": "Share of the tract's residents (for whom poverty status is determined) whose family income was below the federal poverty level."},
+        {"id": "child", "label": "Child poverty rate", "unit": "% of residents under 18",
+         "text": "The same share for residents under 18 years old."},
+    ],
+    "uncertainty": "Each figure is a survey estimate. The range shown (plus or minus) is the Census Bureau's 90% margin of error; for the two "
+                   "rates it is an approximation computed from the published counts with the Bureau's documented formulas. Small tracts can "
+                   "have wide ranges, so small differences between schools mean little.",
+    "keep": ["These are characteristics of the tract around the school building, not of the school's students or its attendance area.",
+             "Several schools can share one tract; they then show the same figures.",
+             "The figures are 2020-2024 averages for 2020 census tracts. They are not matched to individual study seasons.",
+             "They are not part of the study's dataset, no statistical model uses them, and no conclusion is drawn from them here.",
+             "The county and school-division measures used in the study stay on the map and in the study's results."],
+    "method": "Each school's NCES 2024-25 coordinate was tested against the 2024 TIGER/Line census tract polygons for Virginia (even-odd "
+              "point-in-polygon rule); every school falls in exactly one tract. Median household income is ACS table B19013; the poverty "
+              "rates are derived from table B17020 (poverty status by age). Source files and their SHA-256 hashes are listed in "
+              "data/raw/tract_context_sources/download_manifest.csv.",
+    "zones": "Official high school attendance boundaries are shown only for Fairfax County Public Schools, and only on request in a "
+             "school's map profile. They are the 2026-27 boundaries (after the study period), drawn as present-day context. "
+             "Verified attendance boundary data is not currently included for the other school divisions. Boundary data is not "
+             "included in any shared version of this dashboard, because the Fairfax terms allow internal or personal use but not "
+             "redistribution.",
+    "profile_note": "These figures describe the residents of the census tract (neighborhood) that contains the school building. They do "
+                    "not necessarily describe the school's students or its attendance area.",
+    "area_note": "Different from the county and school-division measures marked ‡ in this profile: those are single values for a whole "
+                 "county or division. The tract figures are supplementary and are not used in any analysis.",
+    "estimates": "American Community Survey 2020-2024 5-year estimates (U.S. Census Bureau); 2020 census tract",
+}
+
+# ---------------------------------------------------------------------------------------------------------
+# Official high school attendance boundaries (Section 6.8 final refinement): local page only, drawn on request.
+# Fairfax County Public Schools only; the 2026-27 layer, after the study period, labelled as present-day context.
+# The reasons the other divisions are deferred are documented in reports/dashboard_testing_usability_validation.md
+# (Section 12.3) and the notebook (cell s68-a00); the page itself uses neutral wording.
+# ---------------------------------------------------------------------------------------------------------
+ATTEND_TEXT = {
+    "title": "Attendance boundary",
+    "show": "Show attendance boundary",
+    "hide": "Hide attendance boundary",
+    "vintage": "Fairfax County Public Schools high school attendance area for the 2026-27 school year. This is after the study period "
+               "(2021-22 to 2024-25): it is present-day context, not the boundary that applied in the study seasons.",
+    "source": "Source: Fairfax County GIS, High School Attendance Areas layer (2026-27), downloaded 29 Dec 2026 for personal research "
+              "use under the county's GIS terms. The county describes the areas as illustrative; its official records are kept by FCPS "
+              "Facilities Planning.",
+    "drawn": "When shown, the area is shaded light teal with a dark teal outline beneath the school markers. Markers stay clickable.",
+    "students": "An attendance boundary is the area assigned to a school. It does not describe where every enrolled student lives "
+                "(transfers, specialty programs and other placements).",
+    "none_magnet": "No attendance boundary: this is a regional selective magnet school. It admits students by application from "
+                   "several divisions and has no residential attendance area.",
+    "none_division": {
+        "Prince William County": "Verified attendance boundary data is not currently included for Prince William County Public Schools.",
+        "Loudoun County": "Verified attendance boundary data is not currently included for Loudoun County Public Schools.",
+        "Arlington County": "Verified attendance boundary data is not currently included for Arlington Public Schools.",
+        "Alexandria City": "Verified attendance boundary data is not currently included for Alexandria City Public Schools.",
+    },
+}
+
 
 # How to read the figures that stay static (no interactive equivalent), and the nature of each figure family.
 STATIC_READING = {
@@ -478,3 +655,59 @@ NATURE = {
 }
 NATURE_BY_SECTION = {"6.2": "Descriptive group averages", "6.3": "Descriptive correlations", "6.4": "Descriptive yearly averages",
                      "6.5": "Saved Phase 5 model estimates with 95% intervals"}
+
+# ---------------------------------------------------------------------------------------------------------
+# Section 6.8: plain-English versions of the claims table's limiting results and caveats. Phrase rules (regular
+# expressions) rather than whole texts, so no result value is written here; a number in the source text is carried
+# over by a back-reference. Simple mode shows the plain version; advanced mode also shows the original wording.
+# ---------------------------------------------------------------------------------------------------------
+# Phrase rules: generic caveat phrases of the Phase 5 claims table (no result, number or school), matched with \s between words
+# so that no claims-table sentence is stored verbatim in tracked code; the turning point is carried over by back-reference.
+LIMITING_PLAIN = [
+    (r"combined\smodels\sgive\sa\sdifferently\sconditioned,\sopposite-signed\scoefficient",
+     "models that also hold several overlapping school measures fixed (academic results and student make-up) give an estimate in the "
+     "opposite direction; those models answer a different question"),
+    (r"within-school\sestimate\sinconclusive", "comparing each school with itself across seasons gives an unclear result"),
+    (r"conditional\son\sED\sthe\sblock\sadds\slittle",
+     "once the economically disadvantaged share is taken into account, the academic measures add little"),
+    (r"the\smodel\sadjusted\sfor\sseveral\soverlapping\smeasures\sconditions\son\sacademics\sand\sdemographics\sand\sanswers\sa\sdifferent\squestion",
+     "a model that also holds academic and demographic measures fixed answers a different question, so it neither confirms nor contradicts this result"),
+    (r"separate-sport\ssignificance\sdiffers,\swhich\sis\snot\sa\stest\sof\sa\sdifference",
+     "one sport's estimate is clearer than the other's, but that alone does not show that the sports differ"),
+    (r"combined-model\sturning\spoint\s([0-9.]+)\sis\sUNSUPPORTED\sby\sdata",
+     r"in the model with more factors, the point where the curve would turn (a share of about \1%) lies outside the range the data can support"),
+]
+CAVEAT_PLAIN = [
+    (r"association between schools", "it compares schools with each other"),
+    (r"not causal", "it does not mean that one factor produces the other"),
+    (r"ED\sreporting\sshifts\sunresolved", "some reported economic disadvantage shares changed abruptly for reasons that are unknown"),
+    (r"interval\sincludes\szero:\spresent\sas\sinconclusive,\snot\sas\sa\sfinding\sof\sno\sassociation",
+     "the uncertainty range includes zero, so the result is inconclusive, which is not evidence of no relationship"),
+    (r"interval includes zero", "the uncertainty range includes zero, so the result is inconclusive"),
+    (r"academic\sand\sED\sprofiles\soverlap\sstrongly", "schools' academic results and economic disadvantage go closely together"),
+    (r"multicollinearity", "their separate contributions are hard to tell apart statistically"),
+    (r"derived test", "the test is built from other saved models"),
+    (r"enrollment\sadjusts\sfor\sschool\ssize\sonly,\snot\sschedule\sstrength\sor\sprogram\sresources",
+     "enrollment accounts for school size only, not for schedule strength or program resources"),
+    (r"linear contrast only", "it compares straight-line patterns only"),
+    (r"basketball\srelationship\smay\sbe\snonlinear", "the basketball pattern may be curved"),
+    (r"not an equivalence test", "it does not test whether the sports are the same"),
+    (r"absence\sof\sevidence\sis\snot\sevidence\sof\sequivalence", "no clear difference is not proof that the sports are equal"),
+    (r"exploratory specification", "the model form was chosen after looking at the data"),
+    (r"motivated by Phase 4", "suggested by the study's earlier descriptive analysis"),
+    (r"turning\spoint\sis\snot\sa\sthreshold", "the curve's turning point is not a threshold"),
+    (r"(?<!turning\spoint\sis\s)not\sa\sthreshold", "the curve does not mark a threshold"),
+    (r"^exploratory(?=;)", "exploratory, not a test of a hypothesis"),
+]
+PLAIN_FORBIDDEN = r"coefficient|condition(ed|al|s on)|opposite-signed|UNSUPPORTED|significance|multicollinearity|estimand|\bED\b|Phase 4|derived test"
+
+
+def plain_text(text, rules):
+    """Apply phrase rules in order; returns the plain version with a capital first letter. Unmatched text is left as it is
+    (the notebook checks that no technical term in PLAIN_FORBIDDEN remains)."""
+    import re
+    out = text
+    for pat, rep in rules:
+        out = re.sub(pat, rep, out)
+    out = "; ".join(dict.fromkeys(p.strip() for p in out.split(";") if p.strip()))     # a repeated clause is shown once
+    return out[:1].upper() + out[1:] + ("" if out.endswith(".") else ".")

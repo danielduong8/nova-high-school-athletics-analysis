@@ -1,4 +1,4 @@
-# Section 6.4 — Longitudinal Trend Visualizations
+# Section 6.4: Longitudinal Trend Visualizations
 
 **Notebook:** `notebooks/04_data_visualization.ipynb`, cells `s64-000` to `s64-034` (saved without outputs)
 **Local outputs:** `data/processed/visualization/longitudinal_trends/` (git-ignored)
@@ -72,7 +72,7 @@ Where Phase 4 and Phase 5 use different units or rows, the difference is documen
 | game-weighted win % | game | (wins + ½ ties) / games, pooled over team-seasons |
 | unweighted school mean (ED) | school-year | the Phase 4 `mean` |
 | student-weighted share (ED) | student | pooled published counts; equals the enrollment-weighted mean of school shares |
-| median | — | the middle school-year or team-season |
+| median | n/a | the middle school-year or team-season |
 
 These are different estimands and are never combined in one line. The identities in the table are verified numerically.
 

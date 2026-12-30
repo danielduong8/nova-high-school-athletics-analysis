@@ -1,4 +1,4 @@
-# Section 6.7 — Integrated Interactive Dashboard
+# Section 6.7: Integrated Interactive Dashboard
 
 **Notebook:** `notebooks/04_data_visualization.ipynb`, cells `s67-000` to `s67-024` (saved without outputs)
 **Tracked, data-free code:** `notebooks/nova_dashboard/` (Python package and `web/` assets, including the browser test harness)
@@ -6,6 +6,8 @@
 **Local outputs:** `data/processed/visualization/dashboard/` (git-ignored)
 
 > **Confidentiality.** This report describes methods only. It contains no school values, no school names, no identifiers and no statistical results, and it does not say what the dashboard shows. The local dashboard embeds VDOE and athletic data whose redistribution permission is unresolved, so it stays on the research computer. Nothing here approves publication, deployment or hosting of any page, including the publication-safe candidate.
+
+> **Section 6.8 update.** Section 6.8 refined this dashboard. It renamed the pages, added a collapsible sidebar and phone menu, a homepage, simple and advanced views and plain-English finding texts, expanded Trends Over Time, stored the map without its second copy of Plotly.js, and moved the baseline/adjusted/within-school table to Research Findings. The page architecture, the filter compatibility policy and every value described here are unchanged; where this report and `reports/dashboard_testing_usability_validation.md` differ on presentation, the Section 6.8 report describes the current page.
 
 ---
 
@@ -34,15 +36,15 @@ Usability, cross-browser, screen-reader and accessibility evaluation is Section 
 
 | Concern | Python | Browser |
 |---|---|---|
-| layout and navigation | — | `web/dashboard_template.html`, `web/js/app.js`, `web/js/pages.js` |
+| layout and navigation | n/a | `web/dashboard_template.html`, `web/js/app.js`, `web/js/pages.js` |
 | data loading (schema-aware, hash-verified) | `loading.py` | `web/js/core.js` |
 | filtering and state | `state.py` (reference twin) | `web/js/state.js` |
-| descriptive statistics | `descriptives.py` (calls the 6.2/6.4 functions) | — |
-| chart rendering | — | `web/js/charts.js` (pure builders: state → figure) |
-| mapping | — | `web/js/map_bridge.js` |
-| page text, metric metadata, filter policy, glossary, walkthrough | `registry.py` | — |
-| styling | — | `web/dashboard.css` |
-| payload and page assembly | `payload.py`, `build.py` | — |
+| descriptive statistics | `descriptives.py` (calls the 6.2/6.4 functions) | n/a |
+| chart rendering | n/a | `web/js/charts.js` (pure builders: state → figure) |
+| mapping | n/a | `web/js/map_bridge.js` |
+| page text, metric metadata, filter policy, glossary, guided tour (a walkthrough until the Section 6.8 refinement) | `registry.py` | n/a |
+| styling | n/a | `web/dashboard.css` |
+| payload and page assembly | `payload.py`, `build.py` | n/a |
 | validation | `confidentiality.py` | `web/dashboard_test_harness.js` |
 
 **Map integration.** The Section 6.6 page is embedded unchanged as a same-origin `srcdoc` frame. The dashboard reads and sets the map's state through the map's own API (`NOVA_MAP.state`, `NOVA_MAP.setState`), so no map logic is duplicated. Two presentation-only changes are made at run time. First, the frame's duplicate title rows are hidden with CSS. Second, a one-line shim is inserted before the map's scripts. Inside a `srcdoc` frame, the map's address-bar update (`history.replaceState`) resolves against the parent's `file:` address and the browser refuses it, which would stop the map's start-up; the shim turns that refused call into a no-op. A test confirms the frame's document equals the validated 6.6 page with only the shim removed.
@@ -133,7 +135,7 @@ The dashboard follows `reports/visualization_accessibility_standard.md`. It uses
 | `figure_placement.csv` | yes (local paths) | yes |
 | `interaction_tests.csv`, `interaction_tests/` (specification, results, Chrome net logs) | yes | no |
 | `previews/` | yes, except the candidate preview | no |
-| `validation_results.csv`, `output_manifest.csv`, `output_hashes.csv` | yes | — |
+| `validation_results.csv`, `output_manifest.csv`, `output_hashes.csv` | yes | n/a |
 
 The public candidate contains the overview's design counts, the Section 6.6 public-candidate map and the methods page. The other pages say they are not available in that version.
 

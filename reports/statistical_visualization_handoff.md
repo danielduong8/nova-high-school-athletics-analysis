@@ -1,4 +1,4 @@
-# Phase 6 Handoff — Statistical Visualization Requirements
+# Phase 6 Handoff: Statistical Visualization Requirements
 
 **Prepared in:** Section 5.5, `notebooks/03_statistical_modeling.ipynb`
 **Local specification tables:** `data/processed/modeling/statistical_interpretation/visualization_requirements.csv` and `dashboard_page_plan.csv` (git-ignored)

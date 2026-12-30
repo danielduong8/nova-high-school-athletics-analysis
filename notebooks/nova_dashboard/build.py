@@ -5,13 +5,32 @@ stylesheet, the scripts in a fixed order, Plotly.js inlined and one JSON payload
 makes no network request. The validated static figures are not copied: the page refers to them by relative
 path, so it must stay in data/processed/visualization/dashboard/.
 """
+import hashlib
 import html
 import json
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent / "web"
-SCRIPTS = ["js/core.js", "js/state.js", "js/charts.js", "js/map_bridge.js", "js/pages.js", "js/app.js"]
+SCRIPTS = ["js/core.js", "js/state.js", "js/charts.js", "js/map_bridge.js", "js/pages.js", "js/tour.js", "js/app.js"]
 PLACEHOLDERS = ("__PAGE_TITLE__", "__STYLES__", "__PLOTLY_JS__", "__APP_JS__", "__PAYLOAD__")
+
+
+PLOTLY_MARKER = "__NOVA_DASHBOARD_PLOTLY_JS__"
+
+
+def map_block(map_html, plotly_js):
+    """Section 6.8: the embedded Section 6.6 page without its second copy of Plotly.js.
+
+    The 6.6 page inlines the same Plotly.js release as the dashboard. The payload keeps the page with that one inlined copy
+    replaced by a marker; the browser puts the dashboard's copy back (map_bridge.js). Raises unless the bundle occurs exactly
+    once and the rebuilt text equals the original exactly."""
+    if map_html.count(plotly_js) != 1 or PLOTLY_MARKER in map_html:
+        raise ValueError("the map page does not contain the dashboard's Plotly.js bundle exactly once")
+    template = map_html.replace(plotly_js, PLOTLY_MARKER)
+    if template.replace(PLOTLY_MARKER, plotly_js) != map_html:
+        raise ValueError("the map page cannot be rebuilt exactly")
+    return {"template": template, "plotly_marker": PLOTLY_MARKER,
+            "sha256": hashlib.sha256(map_html.encode("utf-8")).hexdigest()}
 
 
 def payload_json(P):

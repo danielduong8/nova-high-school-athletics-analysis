@@ -1,4 +1,4 @@
-# Section 5.5 — Interpretation of Statistical Results
+# Section 5.5: Interpretation of Statistical Results
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Notebook:** `notebooks/03_statistical_modeling.ipynb`, Section 5.5 (saved without outputs)

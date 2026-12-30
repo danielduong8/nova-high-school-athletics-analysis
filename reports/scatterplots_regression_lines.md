@@ -1,4 +1,4 @@
-# Section 6.1 — Scatterplots and Regression Lines (method report)
+# Section 6.1: Scatterplots and Regression Lines (method report)
 
 **Notebook:** `notebooks/04_data_visualization.ipynb` (cells `s61-000` to `s61-037`, saved without outputs)
 **Local outputs:** `data/processed/visualization/scatterplots_regression/` (git-ignored)

@@ -180,6 +180,20 @@ Possible future sources, all unverified:
 - the participating divisions' tuition contracts and invoices;
 - a request to FCPS for aggregate counts. Only aggregate counts by division and year are acceptable, never student records.
 
+### 2.6 Census tract neighborhood context (Section 6.8 refinement; supplementary, not an analysis input)
+
+| Field | Value |
+|---|---|
+| Provider / URLs | U.S. Census Bureau. 2024 TIGER/Line census tracts for Virginia (`tl_2024_51_tract.zip`, 2020 tract geography); American Community Survey 2020-2024 5-year table-based Summary File, tables B19013 and B17020 (all geographies); the 2024 5-year table shells. All four URLs, sizes and SHA-256 hashes are in `data/raw/tract_context_sources/download_manifest.csv` |
+| Method / date | `scripts/11_collect_tract_context.py`: links discovered from the Census directory listings, robots.txt-checked, at least 4 s between requests, 30 Dec 2026 (UTC, manifest). The Census Data API now requires a registered key, which the project does not have, so the official keyless bulk files are used |
+| Coverage / unit | One census tract per school: the tract whose polygon contains the school's NCES 2024-25 coordinate (all 59 schools; 59 distinct tracts). Values are 2020-2024 five-year estimates, not matched to individual study seasons |
+| Key variables | Median household income (B19013_001, 2024 dollars, published 90% MOE); poverty rate (B17020_002 / B17020_001) and child poverty rate (under-18 lines of B17020), with approximate 90% MOEs from the Census Bureau's documented formulas. Top-coded medians (250,000 dollars or more) are labelled, not used as numbers |
+| Limitations | Characteristics of the tract around the school building, not of the school's students or attendance area; survey estimates with wide margins in small tracts; current coordinates applied to the whole study period |
+| Redistribution | Public-domain U.S. Government works (**low risk**). The raw files are git-ignored (re-download with script 11); the manifest is meant to be committed. The derived per-school table stays in the git-ignored `data/processed/visualization/tract_context/` with the other dashboard outputs |
+| Role | **Dashboard context only** (Explore Schools page of the local dashboard). Not part of the analytic dataset; no Phase 5 model uses it |
+
+**Attendance-zone boundaries: evaluated and deferred (30 Dec 2026).** Official high school attendance-area layers exist on the county GIS services of Fairfax, Loudoun, Prince William and Arlington; Alexandria has one comprehensive high school and no high school zone layer. All four are current geography (Prince William states 2026-27; Arlington labels its layer 2022-23), with no historical study-period versions. Their terms do not clearly allow redistribution: Fairfax reserves all rights except internal or personal use, Prince William and Loudoun give disclaimers without a redistribution grant, and Arlington's current terms page could not be verified. The NCES School Attendance Boundary Survey ended with 2015-16. Under the project's rules (uncertain permissions, post-study boundaries), no zone layer was added and no tract values were aggregated to zones. *Update (Section 6.8 final refinement):* the Fairfax 2026-27 layer was later added to the local dashboard only, under the county's internal or personal use terms, as present-day context (§2.7). The other divisions remain deferred, and no tract values are aggregated to zones.
+
 ## 3. Redistribution summary
 
 | Category | Basis | Recommendation |
@@ -193,6 +207,9 @@ Possible future sources, all unverified:
 | Remaining athletic source files: `eligible_schools.csv`, `independent_crosscheck_sample.csv`, `manual/exceptional_circumstances.csv`, `manual/football_records_manual.csv`, the Hatfield and NOVA Hoops `download_manifest.csv` files, `hatfield_football_parse_issues.csv` | Athletic facts, third-party URLs or study-frame details derived from restricted sources; no explicit permission | **Kept local: git-ignored at the Phase 3 checkpoint (22 Dec 2026).** Files retained unchanged; revisit with the athletic permission decision |
 | Processed and final datasets (`data/processed/`, Sections 3.2-3.6) | Derived from the VDOE exports and athletic data, so they inherit the unresolved status | **Keep local** (git-ignored); reports and definitions-only dictionaries are committed |
 | BLS CPI-U reference files (`data/raw/economic_sources/bls_cpi_u/`) | Public domain (U.S. Government); unauthenticated API request, no key or personal data | Commit |
+| Census tract boundaries and ACS 5-year bulk tables (`data/raw/tract_context_sources/`) | Public domain (U.S. Government) | Commit the manifest; the raw files stay git-ignored and can be re-downloaded by script 11 |
+| County attendance-zone layers (Loudoun, Prince William, Arlington, Alexandria; not downloaded) | Terms reserve rights or do not address redistribution | Not used (see §2.6) |
+| Fairfax County attendance areas, 2026-27 (`data/raw/attendance_boundary_sources/`) | Internal or personal use granted; all other rights reserved | Local dashboard only; geometry git-ignored, never redistributed; manifest and crosswalk committed (see §2.7) |
 
 ## 4. Citations
 
@@ -204,3 +221,16 @@ Possible future sources, all unverified:
 - Fairfax County Public Schools, "Woodson community celebrates new namesake, reflects on history at Carter G. Woodson dedication", October 2024, https://www.fcps.edu/news/woodson-community-celebrates-new-namesake-reflects-history-carter-g-woodson-dedication (search-verified, 21 Dec 2026).
 - Fairfax County Public Schools, School Profiles: Thomas Jefferson High School for Science and Technology; "TJHSST Registration and Transportation Information"; "TJHSST Eligibility Requirements" (accessed 21 Dec 2026).
 - U.S. Census Bureau, Small Area Income and Poverty Estimates, 2021-2024 state/county and school-district estimates, dataset pages https://www.census.gov/data/datasets/<year>/demo/saipe/<year>-state-and-county.html and .../<year>-school-districts.html (accessed 21 Dec 2026).
+- U.S. Census Bureau, American Community Survey 2020-2024 5-Year Estimates, table-based Summary File, tables B19013 and B17020, https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/ (accessed 30 Dec 2026); 2024 TIGER/Line Shapefiles, census tracts, Virginia, https://www2.census.gov/geo/tiger/TIGER2024/TRACT/ (accessed 30 Dec 2026).
+
+### 2.7 High school attendance boundaries (Section 6.8 final refinement; local dashboard only, not an analysis input)
+
+| Item | Detail |
+|---|---|
+| Source | Fairfax County GIS, "High_School_Attendance_Areas" ArcGIS feature layer (Fairfax County Public Schools data), layer 0, queried as GeoJSON with server-side projection to WGS 84 |
+| Vintage | 2026-27 school year (`SCH_YR = 2026_27` on all 24 features); after the study period, shown only as present-day context |
+| Terms | The item license refers to the Fairfax County GIS disclaimer, which grants reproduction "for internal or personal use" and reserves all other rights. The layer is described as illustrative; official records are kept by FCPS Facilities Planning |
+| Use here | Private local research dashboard only. Not committed, not published, not in the public candidate |
+| Files | `data/raw/attendance_boundary_sources/2026_27/` (git-ignored); `download_manifest.csv` (URL, bytes, SHA-256, time) and `school_crosswalk.csv` (FCPS school id to NCES id, with the public school names used to check the match) are tracked; they hold no geometry |
+| Coverage | 24 of 25 Fairfax study schools; the regional selective magnet school has no attendance area. No other division (see `reports/dashboard_testing_usability_validation.md` §12.3) |
+| Script | `scripts/12_collect_attendance_boundaries.py` (downloads once; re-verifies hashes; never overwrites) |

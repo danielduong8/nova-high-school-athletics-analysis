@@ -32,6 +32,38 @@ def is_active(state, f):
     return state[f] is not None if f == "school" else state[f] != DEFAULTS[f]
 
 
+SCHOOL_MEASURES = ("ed", "grad", "read", "math", "enroll")
+
+
+def trend_rule(f, status, text, state, vo):
+    """Trends Over Time: what filter f does for the chosen measure and comparison (Section 6.8; mirrors trendRule in state.js)."""
+    measure, grouping = vo.get("measure", "win"), vo.get("grouping", "dynamic")
+    school_level = measure in SCHOOL_MEASURES
+    if school_level and f in ("group", "scenario", "sport"):
+        status, text = "not_applicable", ("School measures have one value per school-year, the same for both sports; groups and alternative "
+                                          "samples are defined on team-seasons.")
+    if measure == "win_regular" and f == "scenario":
+        status, text = "not_applicable", "Alternative samples are defined for full-season win % only."
+    if grouping == "balanced" and f in ("division", "group", "scenario") and is_active(state, f):
+        status, text = "unsupported", "The same-schools comparison exists for the whole region and the main sample only."
+    if grouping in ("dynamic", "cohort") and f == "group":
+        status, text = "highlights", "Emphasises that group's line; the other groups stay for comparison."
+    if grouping == "division" and f == "division":
+        status, text = "highlights", "Emphasises that division's line; the other divisions stay for comparison."
+    if measure == "win" and grouping == "scenario" and f == "scenario":
+        status, text = "highlights", "Emphasises that sample's line; all four samples stay for comparison."
+    if grouping == "sport" and f == "sport":
+        status, text = "not_applicable", "Both sports are drawn side by side, so the sport filter does not apply."
+    if grouping == "schools":
+        if f == "division":
+            status, text = "not_applicable", "Chosen schools are always drawn; a school outside the chosen division is labelled as outside it."
+        elif f in ("group", "scenario"):
+            status, text = "not_applicable", "Group and sample filters do not select individual schools; each line is one school's own values."
+        elif f == "school":
+            status, text = "not_applicable", "Add the highlighted school to the comparison with the button above the chart."
+    return status, text
+
+
 def filter_status(view, state, view_options=None):
     """List of {filter, active, status, label, text} for one view. view_options carries view-local choices
     (trend measure and grouping), which some rules depend on."""
@@ -43,17 +75,6 @@ def filter_status(view, state, view_options=None):
             status, text = "unsupported", ("Correlations are recalculated for one season or one division at a time. "
                                            "Clear the season or the division to see a recalculated table.")
         if view == "trends":
-            measure, grouping = vo.get("measure", "win"), vo.get("grouping", "region")
-            if measure == "ed" and f in ("group", "scenario", "sport"):
-                status, text = "not_applicable", ("The economically disadvantaged share is summarised for every school-year, the same for both "
-                                                  "sports; groups and alternative samples are defined on team-seasons.")
-            if grouping == "balanced" and f in ("division", "group", "scenario") and is_active(state, f):
-                status, text = "unsupported", "The same-schools comparison exists for the whole region and the main sample only."
-            if measure == "win" and grouping in ("dynamic", "cohort") and f == "group":
-                status, text = "highlights", "Emphasises that group's line; the other groups stay for comparison."
-            if grouping == "division" and f == "division":
-                status, text = "highlights", "Emphasises that division's line; the other divisions stay for comparison."
-            if measure == "win" and grouping == "scenario" and f == "scenario":
-                status, text = "highlights", "Emphasises that sample's line; all four samples stay for comparison."
+            status, text = trend_rule(f, status, text, state, vo)
         out.append({"filter": f, "active": is_active(state, f), "status": status, "label": STATUS[status], "text": text})
     return out
