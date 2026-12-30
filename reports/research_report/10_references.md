@@ -53,6 +53,7 @@ These would strengthen the report. None has been verified yet, so none is cited 
 - Published research on socioeconomic status and participation in interscholastic athletics.
 - Published research on school-level socioeconomic composition and competitive athletic success.
 - Research or official reports on the measurement of economically disadvantaged students in Virginia, including direct certification and the Community Eligibility Provision.
+- Topics raised in the Section 7.4 discussion, where the report currently names possible mechanisms without citing evidence: household costs of youth sports (equipment, fees, club and off-season training); transportation and time constraints on participation; school athletic budgets, booster funding and facilities; differences in roster size and resource needs between team sports; and the use of public administrative data to study institutional inequality in schools.
 
 **Methodological references for procedures already used.** Standard references exist for the following methods; their bibliographic details have not yet been verified for this report:
 - Holm's step-down multiple-testing procedure and the Benjamini-Hochberg false discovery rate procedure;

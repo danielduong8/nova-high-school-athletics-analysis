@@ -517,7 +517,7 @@ I did not use any sensitivity analysis to choose the final sample or model.
 
 ## 3.10 Limitations and departures from the plan
 
-This section lists the limitations you need to understand the design. Chapter 6 discusses how each one bears on the interpretation of the results [PLACEHOLDER: Section 7.4]. The full list of nineteen limitations is in `reports/statistical_interpretation.md` §10.
+This section lists the limitations you need to understand the design. Chapter 6 discusses how they bear on the interpretation of the results. The full list of nineteen limitations is in `reports/statistical_interpretation.md` §10.
 
 ### 3.10.1 Limitations of the design
 
