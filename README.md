@@ -54,7 +54,7 @@ data/raw/                    primary datasets (raw, unmodified)
   geographic_sources/        Census boundary download manifest (Section 6.6; the zip itself is git-ignored)
   tract_context_sources/     Census tract and ACS download manifest (Section 6.8 refinement; the files are git-ignored)
   attendance_boundary_sources/  Fairfax attendance-boundary manifest and school crosswalk (Section 6.8 final refinement; the files are git-ignored)
-data/processed/              Section 3 outputs, git-ignored (local only; see below)
+data/processed/              all derived data, results, figures, dashboard builds and the full report, git-ignored (local only; see below)
   standardized/ cleaned/ features/ merged/   intermediate stages 3.2-3.5
   final/                     final analysis-ready datasets, schema, manifest, provenance (3.6)
 notebooks/01_data_cleaning.ipynb   Phase 3 pipeline (Sections 3.1-3.6), saved without outputs
@@ -62,8 +62,9 @@ notebooks/02-04_*.ipynb       Phase 4 EDA, Phase 5 modelling, Phase 6 visualizat
 notebooks/assets/             data-free map page template and browser test harness (Section 6.6)
 notebooks/nova_dashboard/     data-free dashboard package: Python modules and web/ template, styles, scripts, test harnesses (Sections 6.7-6.8)
 scripts/                     01-09 collection, build and validation scripts; 10 opens the local dashboard (Sections 6.7-6.8); 11 downloads the tract context files; 12 the Fairfax attendance boundaries
-reports/                     research plan, source documentation, dictionaries, audits, Section 3 reports
-visuals/                     (empty; later sections)
+reports/                     research plan, source documentation, dictionaries, audits, one method write-up per section
+  research_report/           method-only report chapters and outline (the full report is local only)
+  repository_guide.md        navigation, publication readiness and reproducibility notes (Section 8.1)
 ```
 
 ## Reproducing the data collection
@@ -257,7 +258,9 @@ I designed this study, made its methodological decisions and reviewed and approv
   - Section 7.4 (discuss implications and limitations) drafts Chapter 5 (discussion), Chapter 6 (limitations) and a provisional Chapter 7 (future research and conclusion; final integration in Section 7.5). It interprets the approved findings without new analysis, separates measured evidence from possible mechanisms, and frames implications as questions rather than recommendations. Because these chapters discuss restricted results, they are kept only in the git-ignored `data/processed/synthesis/research_report/`; the tracked report outline describes their structure, and `reports/research_report/10_references.md` §R.4 lists the literature topics they raise. No model, dataset, notebook, figure or dashboard was changed.
   - Section 7.5 (finalize research report) consolidates the chapters into one condensed report (about 6,800 main-narrative words) with an abstract, a short verified literature review (seven sources, `reports/research_report/10_references.md` §R.3), an AI assistance acknowledgment and technical appendices A to I, and renders it to PDF and Word. Because it contains restricted results, the final report and its build and verification scripts are kept only in the git-ignored `data/processed/synthesis/research_report/final/`; the tracked outline (`reports/research_report/00_report_structure.md` §6) describes it. No model, dataset, notebook, figure or dashboard was changed.
   - Section 7.6 (develop executive summary) condenses the final report into a standalone two-page summary (about 650 words) for non-specialist readers: the question, scope, data and method, four main findings (the football association, the inconclusive basketball and academic results, and the sensitivity to demographic controls), limitations and a conclusion, with one existing validated figure (F6.2-03). It is rendered to PDF and Word with the Section 7.5 pipeline. Because it states restricted results, the summary and its renderer are kept only in the git-ignored `data/processed/synthesis/research_report/executive_summary/`; the tracked outline (`reports/research_report/00_report_structure.md` §7) describes it. No model, dataset, notebook, figure or dashboard was changed.
-- **Next:** Phase 8 begins only after separate approval.
+- **Phase 8 (publication and professional development): in progress.**
+  - Section 8.1 (organize and verify repository) audited the tracked files and the full Git history for restricted data, credentials and local paths (none found), corrected the repository structure above and added [`reports/repository_guide.md`](reports/repository_guide.md) (navigation, publication readiness inventory and reproducibility notes). No research output, dataset, notebook or dashboard was changed, and nothing was pushed or published.
+- **Next:** Section 8.2 begins only after separate approval.
 - **Not yet done:** the manual tests listed in the Section 6.8 report (usability sessions, real devices, screen readers, Firefox and Safari) and Phase 8 (see the phase structure below).
 - **Open:** VDOE and athletic redistribution permissions (`reports/data_sources.md` §3); the cause of the ED reporting shifts; a rebuild of the master datasets with the basketball game-classification correction (deferred; Section 5.4 uses a local analytical variant; a few team-seasons remain unresolved). Public release of any result needs separate approval.
 
