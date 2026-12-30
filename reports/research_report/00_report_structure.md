@@ -2,7 +2,7 @@
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Prepared in:** Section 7.2 (Write Introduction and Methodology)
-**Status:** The introduction, the research questions and hypotheses, and the data and methodology chapter are drafted (Section 7.2). The statistical results chapter is drafted in the local master only (Section 7.3), as are the discussion, the limitations chapter and a provisional conclusion (Section 7.4). Everything else is a placeholder for Sections 7.5 and 7.6.
+**Status:** Finalized in Section 7.5. The method-only chapters in this folder (Section 7.2, with the literature review added in 7.5) are the comprehensive drafts. The final research report, which condenses them, adds the results, discussion, limitations, conclusion and technical appendices, and is rendered to PDF and Word, is kept locally in the git-ignored folder `data/processed/synthesis/research_report/final/` (see §6). The standalone executive summary is Section 7.6.
 
 This folder holds the parts of the report that describe methods only. The full master report, which will also hold the results, discussion and conclusions, is assembled locally in the git-ignored folder `data/processed/synthesis/research_report/` (see §5).
 
@@ -12,17 +12,17 @@ This folder holds the parts of the report that describe methods only. The full m
 
 | Part | Section | Status | File (tracked) | Completed in |
 |---|---|---|---|---|
-| Front matter | Title, author, affiliation, date | drafted (date to be added) | this file, §2 | 7.6 |
-| Front matter | Abstract | **placeholder** | n/a | 7.6 |
-| 1 | Introduction | **drafted** (literature review outstanding) | `01_introduction.md` | 7.2 |
+| Front matter | Title, author, affiliation, date | **final** (December 2026) | this file, §2 | 7.5 |
+| Front matter | Abstract | **final, local only** (states results) | n/a | 7.5 |
+| 1 | Introduction | **drafted**; verified literature review added | `01_introduction.md` | 7.2, 7.5 |
 | 2 | Research questions and hypotheses | **drafted** | `02_research_questions_and_hypotheses.md` | 7.2 |
 | 3 | Data and methodology | **drafted** | `03_data_and_methodology.md` | 7.2 |
 | 4 | Statistical results | **drafted, local only** (restricted values; git-ignored) | n/a (`data/processed/synthesis/research_report/04_statistical_results_local.md`) | 7.3 |
 | 5 | Discussion | **drafted, local only** (interprets restricted results; git-ignored) | n/a (`data/processed/synthesis/research_report/05_discussion_local.md`) | 7.4 |
 | 6 | Limitations | **drafted, local only**; design limitations are also listed in §3.10 | n/a (`data/processed/synthesis/research_report/06_limitations_local.md`) | 7.4 |
 | 7 | Conclusion | **provisional draft, local only** (future research and a provisional conclusion; final integration in 7.5) | n/a (`data/processed/synthesis/research_report/07_conclusion_draft_local.md`) | 7.4, finalised in 7.5 |
-| R | References | **drafted** (literature still to be added) | `10_references.md` | 7.2, extended later |
-| A | Appendices | **placeholder** (candidates in §3) | n/a | 7.3 to 7.6 |
+| R | References | **final** (APA 7; literature verified) | `10_references.md` | 7.2, 7.5 |
+| A | Appendices A to I | **final, local only** | n/a | 7.5 |
 
 Section numbers inside the chapters follow this outline. For example, §3.6 is "Variables and measurement" in Chapter 3.
 
@@ -33,11 +33,11 @@ Section numbers inside the chapters follow this outline. For example, §3.6 is "
 > Daniel Duong
 > University of Virginia, Data Science and Economics
 > Independent undergraduate research project
-> [PLACEHOLDER: date of the final version]
+> December 2026
 >
-> **Abstract.** [PLACEHOLDER: written in Section 7.6, once the results, discussion and conclusions are final. About 200 to 250 words covering the question, setting, data, methods, main findings (as associations) and main limitations.]
+> **Abstract.** Written in Section 7.5. Because it states results, it appears only in the local final report.
 
-This is an independent project. It is not supervised, sponsored or endorsed by the University of Virginia and is not completed for academic credit.
+This is an independent project. It is not supervised, sponsored or endorsed by the University of Virginia, was not completed for academic credit, and has not been peer reviewed or formally published.
 
 ## 3. Placeholders for later sections
 
@@ -48,7 +48,9 @@ This is an independent project. It is not supervised, sponsored or endorsed by t
 - **Length.** Chapters 5 to 7 together run to about 3,500 words, above the 1,500 to 2,500 target for Section 7.4. They are part of the Section 7.5 length review.
 - **[PLACEHOLDER A: Appendices, Sections 7.3 to 7.6.]** Candidates: (A1) variable dictionary extract; (A2) estimation-sample accounting by model; (A3) full model specification and coefficient tables (including the VHSL class models); (A4) robustness scenario catalogue with the robustness-matrix and fractional-logit figures (F6.5-07, F6.5-09); (A5) data provenance and redistribution summary; (A6) reproduction instructions. Appendices with restricted values stay in the local master.
 
-**Outstanding before the report is final.**
+**Resolved in Section 7.5.** The literature review was added (§1.1; seven verified sources in `10_references.md` §R.3), the report was condensed to about 6,800 main-narrative words with technical detail moved to appendices, and the VDOE provenance limitation was kept as stated below.
+
+**Previously outstanding (kept for the record).**
 - A short, verified literature review for the introduction (§1.1 placeholder; candidate topics in `10_references.md` §R.4).
 - The exact VDOE download tool, filters and dates, if they can be confirmed (`10_references.md` §R.1).
 - **Length review in Section 7.5.** The main report should end up around 6,000 to 9,000 words, not counting appendices, references and the abstract. This is a flexible target. In 7.5, long technical tables, secondary model details and supporting procedures from Chapter 3 should move to appendices where that helps readability.
@@ -76,3 +78,12 @@ This is an independent project. It is not supervised, sponsored or endorsed by t
 **Note on the Section 7.1 verification outputs.** During a Section 7.3 regression check I reran the read-only Section 7.1 verifier (`verify_7_1.py`), which passed all its checks. That script regenerates two of its local, git-ignored outputs, `claims_inventory_corrected.csv` and `verification_checks.csv`. The regenerated files have the same byte sizes as before, but I could not establish byte-level equality with the previous versions because no copy of those versions was kept. I do not claim they are byte-identical. No dataset, model output, earlier finding, figure or dashboard file was regenerated or changed.
 
 No PDF or publication package is produced in Section 7.2.
+
+## 6. Final report (Section 7.5)
+
+The final report lives in the git-ignored folder `data/processed/synthesis/research_report/final/` and is never committed, because it contains restricted results. It consists of:
+- editable sources (`report_body_local.md`, `lit_review_local.md`, `references_local.md`, `appendix_manual_local.md`), joined by `assemble_final_7_5.py` into `research_report_final_local.md`;
+- `render_final_7_5.py`, which renders the HTML, the PDF (headless Chrome, two passes for table-of-contents page numbers; equations drawn offline with matplotlib) and a Word version (Microsoft Word conversion of the HTML);
+- `verify_7_5.py`, a read-only targeted check (numbers traced to the verified chapters, hypothesis wording, the six approved assessments, citations, figures, required limitations, writing rules and tracked-file confidentiality), and `wordcount_7_5.py`.
+
+Structure: title page, contents, abstract; 1 Introduction (with a short verified literature review); 2 Research questions and hypotheses; 3 Data and methodology; 4 Results; 5 Discussion; 6 Limitations; 7 Conclusion and future research; acknowledgments and AI assistance; references; Appendices A (variables), B (sources and provenance), C (schools and samples), D (cleaning and validation), E (model specifications), F (supplementary results), G (diagnostics and robustness), H (departures from the plan, timing, design limitations) and I (supplementary figures). It reuses ten existing validated figures without changing them. The pre-7.5 drafts are preserved unchanged in the git-ignored `data/processed/synthesis/research_report/drafts_pre_7_5/`.

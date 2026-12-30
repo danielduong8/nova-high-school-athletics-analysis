@@ -1,6 +1,6 @@
 # References
 
-The list has four parts: data sources and official documents (§R.1), my project documentation (§R.2), methodological literature (§R.3), and literature that would strengthen the report but is not yet verified (§R.4). The §R.1 entries come from the verified source documentation in `reports/data_sources.md` §4, the README and the Phase 3 feature report. Nothing in §R.4 is cited in the text.
+The list has four parts: data sources and official documents (§R.1), my project documentation (§R.2), academic and methodological literature verified in Sections 7.2 and 7.5 (§R.3), and remaining literature gaps (§R.4). The §R.1 entries come from the verified source documentation in `reports/data_sources.md` §4, the README and the Phase 3 feature report. Nothing in §R.4 is cited in the text.
 
 ## R.1 Data sources and official documents
 
@@ -39,26 +39,31 @@ Cited in the text by file path and section. The principal documents are:
 - Visualization (Phase 6): `reports/visualization_accessibility_standard.md` and the Section 6.1 to 6.8 method reports.
 - Findings verification (Section 7.1): `reports/findings_hypothesis_verification.md`.
 
-## R.3 Methodological literature
+## R.3 Academic literature and institutional reports
+
+Verified on 30 December 2026 in Section 7.5 against Crossref records and the publishers' or issuing agencies' pages. Each source is cited only for what its abstract or official summary states. Moulton (1990): Crossref confirms the start page (334); the end page (338) follows the standard citation.
 
 Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. *Journal of Human Resources, 50*(2), 317-372. https://doi.org/10.3368/jhr.50.2.317 (Bibliographic details verified on 30 December 2026 against the publisher's record and RePEc. Cited for the school fixed-effects covariance convention, as in `reports/fixed_effects_interactions.md` §6.)
 
-Software. The analysis uses Python 3.14, pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2, Plotly 7.2.0 and pypdf 7.4.2 (`requirements.txt`). [PLACEHOLDER: formal software citations, following each project's recommended citation, may be added in Section 7.6.]
+Goldsmith, P. R., & Abel, R. (2022). The dice are loaded: Schools' social class composition and athletic contests. *Socius: Sociological Research for a Dynamic World, 8*, Article 23780231211069423. https://doi.org/10.1177/23780231211069423
 
-## R.4 Potential future improvements (not yet verified; not cited)
+Moulton, B. R. (1990). An illustration of a pitfall in estimating the effects of aggregate variables on micro units. *The Review of Economics and Statistics, 72*(2), 334-338. https://doi.org/10.2307/2109724
 
-These would strengthen the report. None has been verified yet, so none is cited in the text. Each would need to be found, read and checked before use.
+Sirin, S. R. (2005). Socioeconomic status and academic achievement: A meta-analytic review of research. *Review of Educational Research, 75*(3), 417-453. https://doi.org/10.3102/00346543075003417
 
-**Substantive literature (outstanding: a short, verified review must be added to §1.1 before the report is final).**
-- Published research on socioeconomic status and participation in interscholastic athletics.
-- Published research on school-level socioeconomic composition and competitive athletic success.
-- Research or official reports on the measurement of economically disadvantaged students in Virginia, including direct certification and the Community Eligibility Provision.
-- Topics raised in the Section 7.4 discussion, where the report currently names possible mechanisms without citing evidence: household costs of youth sports (equipment, fees, club and off-season training); transportation and time constraints on participation; school athletic budgets, booster funding and facilities; differences in roster size and resource needs between team sports; and the use of public administrative data to study institutional inequality in schools.
+Snellman, K., Silva, J. M., Frederick, C. B., & Putnam, R. D. (2015). The engagement gap: Social mobility and extracurricular participation among American youth. *The ANNALS of the American Academy of Political and Social Science, 657*(1), 194-207. https://doi.org/10.1177/0002716214548398
 
-**Methodological references for procedures already used.** Standard references exist for the following methods; their bibliographic details have not yet been verified for this report:
-- Holm's step-down multiple-testing procedure and the Benjamini-Hochberg false discovery rate procedure;
-- fractional response (fractional logit) models estimated by quasi-maximum likelihood;
-- the wild cluster bootstrap with few clusters;
-- the Mundlak device for within-between decompositions;
-- the Breusch-Pagan test and Koenker's studentized version;
-- regression influence diagnostics (Cook's distance, DFFITS, DFBETAS).
+U.S. Government Accountability Office. (2017). *K-12 education: High school sports access and participation* (GAO-17-754R). https://www.gao.gov/products/gao-17-754r
+
+Veliz, P., Snyder, M., & Sabo, D. (2019). *The state of high school sports in America: An evaluation of the nation's most popular extracurricular activity*. Women's Sports Foundation. https://www.womenssportsfoundation.org/wp-content/uploads/2019/10/state-of-high-school-sports-report-final.pdf (foundation report, not peer reviewed)
+
+Software. The analysis uses Python 3.14, pandas 3.1.2, NumPy 2.5.5, SciPy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2, Plotly 7.2.0 and pypdf 7.4.2 (`requirements.txt`). Formal software citations were not added; package names and versions are listed here.
+
+## R.4 Remaining literature gaps (not cited)
+
+The short literature review in §1.1 resolves the outstanding item from Sections 7.2 and 7.4. These gaps remain, and nothing below is cited in the text:
+- peer-reviewed research on competitive athletic success in Virginia specifically;
+- research or official reports on how economically disadvantaged students are identified in Virginia (direct certification, the Community Eligibility Provision);
+- evidence on the specific mechanisms named in the discussion (household costs of youth sports, transportation, school athletic budgets and booster funding, roster-size differences between sports);
+- an Aspen Institute Project Play income-gap figure, which could not be verified numerically and is therefore not cited;
+- standard references for Holm and Benjamini-Hochberg adjustments, fractional logit models, the wild cluster bootstrap, the Mundlak device, the Breusch-Pagan/Koenker test and influence diagnostics, whose bibliographic details were not verified within the Section 7.5 time limit.
