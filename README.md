@@ -123,8 +123,3 @@ Being free to view online does not make data free to redistribute. Full reproduc
 
 The original source code in this repository (the Python scripts, notebook code, dashboard package and web code) is released under the [MIT License](LICENSE). The license does not cover the research report, executive summary, figures, written documentation or any data; those remain my copyright or that of their original providers. The dashboard page bundles Plotly.js, which keeps its own MIT license notice. See [NOTICE.md](NOTICE.md) for credits.
 
-## AI assistance
-
-I designed the study, made the methodological decisions and reviewed and approved each stage. AI tools, chiefly Anthropic's Claude used through Claude Code, helped extensively with writing and debugging code, drafting documentation and report text, and building validation checks. I did not write all of the code by hand. Any remaining errors are mine.
-
-This is an independent project. It is not affiliated with, endorsed by or reviewed by the University of Virginia or any data provider.
