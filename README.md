@@ -2,6 +2,12 @@
 
 An independent research project on how a school's economic, academic and demographic makeup relates to its football and boys' basketball records across Northern Virginia public high schools, 2021-22 to 2024-25.
 
+**Portfolio website:** [https://danielduong8.github.io/nova-high-school-athletics-analysis/](https://danielduong8.github.io/nova-high-school-athletics-analysis/)
+
+- [Interactive dashboard](https://danielduong8.github.io/nova-high-school-athletics-analysis/dashboard/) (seven pages, guided tour, school profiles and comparisons)
+- [Figure gallery](https://danielduong8.github.io/nova-high-school-athletics-analysis/gallery.html) (33 figures in PNG, SVG and PDF)
+- [Research report](https://danielduong8.github.io/nova-high-school-athletics-analysis/reports/Duong_NoVA_Athletics_Research_Report.pdf) and [executive summary](https://danielduong8.github.io/nova-high-school-athletics-analysis/reports/Duong_NoVA_Athletics_Executive_Summary.pdf) (PDF)
+
 ## Why I did this
 
 I attended a predominantly low-income high school in Fairfax County and saw that neighboring schools had different resources and opportunities. This project is my attempt to test that impression with public data and standard statistical methods instead of anecdotes.
@@ -25,7 +31,7 @@ This is an observational study. It describes associations and checks how sturdy 
 | Main predictor | Share of students the state classifies as economically disadvantaged |
 | Other measures | Graduation and state test (SOL) results, enrollment, racial and ethnic composition, county and district income and poverty |
 
-I tested three hypotheses: whether economic disadvantage is linked to lower win percentages, whether stronger academics are linked to higher ones, and whether the economic link holds after accounting for school size. The results are not published here (see [Data and results](#data-and-results-that-stay-local)).
+I tested three hypotheses: whether economic disadvantage is linked to lower win percentages, whether stronger academics are linked to higher ones, and whether the economic link holds after accounting for school size. The findings are in the report, the executive summary and the dashboard on the portfolio website.
 
 ## What I built
 
@@ -55,15 +61,17 @@ I tested three hypotheses: whether economic disadvantage is linked to lower win 
 | Method write-ups for every section | `reports/` | Yes, methods only |
 | Report chapters on the introduction and methodology | `reports/research_report/` | Yes, methods only |
 | Report and summary renderers | `scripts/report_rendering/` | Yes, no data inside |
-| Static figures, the interactive dashboard and map | `data/processed/visualization/` | No, local only |
-| Full research report and executive summary | `data/processed/synthesis/research_report/` | No, local only |
+| Public website: dashboard, map, 33 figures, report and summary | `docs/` (served by GitHub Pages) | Yes, public edition |
+| Website builder | `scripts/13_build_public_site.py` | Yes |
+| Local research versions of the dashboard, figures and report, and all datasets | `data/processed/` | No, local only |
 
-Everything in the table is complete. Right now, only the "Yes" rows could be shared, and the repository itself is private.
+The public edition is built from the local dashboard by script 13. It changes only what cannot be published: the Fairfax attendance boundary map layer is replaced by a link to the official FCPS Boundary Locator, the "local version" notices are replaced, and 19 figures are redrawn without their local-only footer.
 
 ## Repository map
 
 ```
-scripts/                     data collection (01-09, 11-12), dashboard launcher (10), report renderers
+docs/                        public website (GitHub Pages): landing page, dashboard, figures, report PDFs
+scripts/                     data collection (01-09, 11-12), dashboard launcher (10), public site builder (13), report renderers
 notebooks/                   01 cleaning, 02 exploratory analysis, 03 modeling, 04 visualization
   nova_dashboard/            dashboard build package, web template and browser test harnesses
   assets/                    map page template
@@ -100,16 +108,20 @@ Then open the dashboard (it checks the page's hash first and needs no server): `
 
 The local report and executive summary are in `data/processed/synthesis/research_report/final/` and `.../executive_summary/`. To re-render them, run `python scripts/report_rendering/render_final_report.py` or `render_executive_summary.py`. They need WSL with Windows Chrome and Microsoft Word.
 
-## Data and results that stay local
+## Data that stays local
 
-The code, method documentation and public-domain NCES, Census and BLS files could be released later. These stay local:
+The website shows school-season values (each school's economic disadvantage share, graduation and test results, enrollment and season record) with source attribution, for non-commercial research use. I have not received redistribution permission from the Virginia Department of Education, NOVA Hoops or Hatfield Sports, so none of the following is in this repository or on the website:
 
-- **State education data (VDOE).** The terms allow non-commercial use but do not address redistribution, and the download source still has to be recorded.
-- **Athletic records** from NOVA Hoops and Hatfield Sports. They are public facts, but I have not yet received permission to redistribute the compiled data.
-- **Everything derived from those**, including all numerical results, figures, the dashboard, the report and the summary.
-- **Fairfax County attendance boundaries**, whose terms allow internal or personal use only.
+- **State education data files (VDOE).** The terms allow non-commercial use but do not address redistribution, and the download source still has to be recorded.
+- **Athletic source files and compiled datasets** from NOVA Hoops and Hatfield Sports: game logs, ratings tables, downloaded pages and the athletic dataset itself.
+- **The processed and analysis datasets** and the executed notebooks, which contain both.
+- **Fairfax County attendance boundaries.** The county's terms allow internal or personal use only, so the geometry is not drawn on the website.
 
-Being free to view online does not make data free to redistribute. Until these questions are settled, full reproduction needs separate data access. Details are in [`reports/data_sources.md`](reports/data_sources.md) §3 and the [repository guide](reports/repository_guide.md).
+Being free to view online does not make data free to redistribute. Full reproduction therefore needs separate data access. Details are in [`reports/data_sources.md`](reports/data_sources.md) §3 and the [repository guide](reports/repository_guide.md).
+
+## License
+
+The original source code in this repository (the Python scripts, notebook code, dashboard package and web code) is released under the [MIT License](LICENSE). The license does not cover the research report, executive summary, figures, written documentation or any data; those remain my copyright or that of their original providers. The dashboard page bundles Plotly.js, which keeps its own MIT license notice. See [NOTICE.md](NOTICE.md) for credits.
 
 ## AI assistance
 

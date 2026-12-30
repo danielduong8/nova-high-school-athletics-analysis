@@ -211,6 +211,14 @@ Possible future sources, all unverified:
 | County attendance-zone layers (Loudoun, Prince William, Arlington, Alexandria; not downloaded) | Terms reserve rights or do not address redistribution | Not used (see §2.6) |
 | Fairfax County attendance areas, 2026-27 (`data/raw/attendance_boundary_sources/`) | Internal or personal use granted; all other rights reserved | Local dashboard only; geometry git-ignored, never redistributed; manifest and crosswalk committed (see §2.7) |
 
+### 3.1 Public website determination (Section 8.3, 30 December 2026)
+
+The public website (`docs/`, https://danielduong8.github.io/nova-high-school-athletics-analysis/) shows, for each of the 59 schools and each study season, the economically disadvantaged share, graduation and SOL results (VDOE), enrollment and location (NCES), Census context, and each team's season record and win percentage (compiled from NOVA Hoops and Hatfield Sports). It also shows the figures, findings, report and summary built from those values.
+
+- **Basis.** This is my own determination as the researcher, recorded here after I reviewed the public preview. It rests on three points: the values are facts at the school-season level, shown with source attribution; the site is non-commercial research, which the VDOE School Quality Profiles terms allow; and no source file, game log, ratings table, downloaded page or compiled dataset is published.
+- **Not permission.** No written permission has been obtained from VDOE, NOVA Hoops or Hatfield Sports. My approval to publish is not third-party permission. If a provider objects, the affected values will be removed from the website.
+- **Unchanged.** Every git-ignore rule above stays in force: the VDOE exports, the athletic dataset and source files, `data/processed/` and the Fairfax attendance-boundary geometry remain local. The public dashboard links to the official FCPS Boundary Locator instead of drawing the Fairfax layer.
+
 ## 4. Citations
 
 - NOVA Hoops, "Final <year> Boys Results" and "Final <year> Boys Standings", https://novahoops.com/boys-past-seasons/ (accessed 21 Dec 2026).
