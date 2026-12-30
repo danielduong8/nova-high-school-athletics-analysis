@@ -2,7 +2,7 @@
 
 **Project:** *Socioeconomic Disparities in Northern Virginia High School Athletics*
 **Prepared in:** Section 7.2 (Write Introduction and Methodology)
-**Status:** Finalized in Section 7.5. The method-only chapters in this folder (Section 7.2, with the literature review added in 7.5) are the comprehensive drafts. The final research report, which condenses them, adds the results, discussion, limitations, conclusion and technical appendices, and is rendered to PDF and Word, is kept locally in the git-ignored folder `data/processed/synthesis/research_report/final/` (see §6). The standalone executive summary is Section 7.6.
+**Status:** Finalized in Section 7.5. The method-only chapters in this folder (Section 7.2, with the literature review added in 7.5) are the comprehensive drafts. The final research report, which condenses them, adds the results, discussion, limitations, conclusion and technical appendices, and is rendered to PDF and Word, is kept locally in the git-ignored folder `data/processed/synthesis/research_report/final/` (see §6). The standalone executive summary (Section 7.6) is kept in the git-ignored folder `data/processed/synthesis/research_report/executive_summary/` (see §7). Phase 7 is complete.
 
 This folder holds the parts of the report that describe methods only. The full master report, which will also hold the results, discussion and conclusions, is assembled locally in the git-ignored folder `data/processed/synthesis/research_report/` (see §5).
 
@@ -87,3 +87,9 @@ The final report lives in the git-ignored folder `data/processed/synthesis/resea
 - `verify_7_5.py`, a read-only targeted check (numbers traced to the verified chapters, hypothesis wording, the six approved assessments, citations, figures, required limitations, writing rules and tracked-file confidentiality), and `wordcount_7_5.py`.
 
 Structure: title page, contents, abstract; 1 Introduction (with a short verified literature review); 2 Research questions and hypotheses; 3 Data and methodology; 4 Results; 5 Discussion; 6 Limitations; 7 Conclusion and future research; acknowledgments and AI assistance; references; Appendices A (variables), B (sources and provenance), C (schools and samples), D (cleaning and validation), E (model specifications), F (supplementary results), G (diagnostics and robustness), H (departures from the plan, timing, design limitations) and I (supplementary figures). It reuses ten existing validated figures without changing them. The pre-7.5 drafts are preserved unchanged in the git-ignored `data/processed/synthesis/research_report/drafts_pre_7_5/`.
+
+## 7. Executive summary (Section 7.6)
+
+The executive summary lives in the git-ignored folder `data/processed/synthesis/research_report/executive_summary/` and is never committed, because it states restricted results. It consists of `executive_summary_local.md` (editable source), `render_exec_summary_7_6.py` (which reuses the Section 7.5 staging, Chrome PDF and Word conversion steps) and the rendered PDF and Word files.
+
+It is a standalone two-page summary of about 650 words for readers without a statistics background: research question and motivation; scope (59 schools, five divisions, two sports, four seasons); data and method in plain terms; four findings (the football association and its practical size, the inconclusive basketball and academic results, and the sign change under demographic controls); limitations; conclusion; and the AI assistance acknowledgment, consistent with the final report. It reuses one validated figure (F6.2-03) without changing it. All numbers are taken from the final report and the approved Section 7.1 assessments; no analysis was rerun.
